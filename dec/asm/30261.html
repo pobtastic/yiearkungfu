@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 30261</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 30261. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 30261" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 30261. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/30261.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/30261.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 30261",
+"name": "Yie Ar Kung-Fu: Routine at 30261",
+"description": "Yie Ar Kung-Fu: Routine at 30261. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/30261.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 30261"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/30261.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30213.html">30213</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30261">Map</a></td>
+<td class="next">
+Next: <a href="30301.html">30301</a>
+</td>
+</tr>
+</table>
+<div class="description">30261: Update High Score</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="29468.html">StartGame</a>.
+</div>
+<div class="paragraph">
+Checks the scores of both players against the high score.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateHighScore</td>
+<td class="address-2"><span id="30261"></span>30261</td>
+<td class="instruction">LD HL,62212</td>
+<td class="comment-1" rowspan="2">Call <a href="30261.html#30270">UpdateHighScore_TestScore</a> for *<a href="62205.html#62212">PlayerOne_Score</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30264"></span>30264</td>
+<td class="instruction">CALL <a href="30261.html#30270">UpdateHighScore_TestScore</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30267"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on into the same check for player two. In a one player game this score is always zero, so it changes nothing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30267"></span>30267</td>
+<td class="instruction">LD HL,62223</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="62205.html#62223">PlayerTwo_Score</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30270"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the score at <span class="register">HL</span> with the high score, starting with the first digit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateHighScore_TestScore</td>
+<td class="address-2"><span id="30270"></span>30270</td>
+<td class="instruction">LD DE,30301</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="30301.html">HighScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30273"></span>30273</td>
+<td class="instruction">LD (30308),HL</td>
+<td class="comment-1" rowspan="1">Write the address of the score to *<a href="30308.html">ScorePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30276"></span>30276</td>
+<td class="instruction">LD B,7</td>
+<td class="comment-1" rowspan="1">Set a counter for the seven digits.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30278"></span>
+<div class="comments">
+<div class="paragraph">
+The first digit which is different decides which score is higher.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateHighScore_Loop</td>
+<td class="address-2"><span id="30278"></span>30278</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="2">Compare this digit of the high score with the same digit of the score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30279"></span>30279</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30280"></span>30280</td>
+<td class="instruction">JR Z,<a href="30261.html#30283">UpdateHighScore_TestHigher</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="30261.html#30283">UpdateHighScore_TestHigher</a> if they are the same.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30282"></span>30282</td>
+<td class="instruction">RET NC</td>
+<td class="comment-1" rowspan="1">Return if the high score is higher.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30283"></span>
+<div class="comments">
+<div class="paragraph">
+Either both digits are the same, or the score has the higher one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateHighScore_TestHigher</td>
+<td class="address-2"><span id="30283"></span>30283</td>
+<td class="instruction">JR C,<a href="30261.html#30289">UpdateHighScore_Store</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="30261.html#30289">UpdateHighScore_Store</a> if the high score is lower.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30285"></span>30285</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="2">Move on to the next digit of both scores.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30286"></span>30286</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30287"></span>30287</td>
+<td class="instruction">DJNZ <a href="30261.html#30278">UpdateHighScore_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the digit counter by one and loop back to <a href="30261.html#30278">UpdateHighScore_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30289"></span>
+<div class="comments">
+<div class="paragraph">
+This is a new high score. The code also gets here if the scores are the same, but then the copy makes no difference.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateHighScore_Store</td>
+<td class="address-2"><span id="30289"></span>30289</td>
+<td class="instruction">LD HL,(30308)</td>
+<td class="comment-1" rowspan="4">Copy all seven digits of the score to *<a href="30301.html">HighScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30292"></span>30292</td>
+<td class="instruction">LD DE,30301</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30295"></span>30295</td>
+<td class="instruction">LD BC,7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30298"></span>30298</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30300"></span>30300</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/bank7/63716.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/dec/asm/53357.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30213.html">30213</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30261">Map</a></td>
+<td class="next">
+Next: <a href="30301.html">30301</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/7635.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

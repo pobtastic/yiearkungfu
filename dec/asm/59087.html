@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 59087</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 59087. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 59087" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 59087. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59087.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59087.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 59087",
+"name": "Yie Ar Kung-Fu: Routine at 59087",
+"description": "Yie Ar Kung-Fu: Routine at 59087. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59087.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 59087"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59087.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59004.html">59004</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59087">Map</a></td>
+<td class="next">
+Next: <a href="59466.html">59466</a>
+</td>
+</tr>
+</table>
+<div class="description">59087: Draw Fighters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="30213.html">InitialiseFighters</a>, <a href="58252.html">FightLoop</a>, <a href="61409.html">HandleHit</a> and <a href="61611.html">DropFighter</a>.
+</div>
+<div class="paragraph">
+Draws both fighters, with the one who is attacking on top, and then moves any projectile. The fighters are put together in the buffers at <a href="31744.html">FighterBuffers</a> first, so that they don't flicker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59087"></span>
+<div class="comments">
+<div class="paragraph">
+The player goes on top, unless only the opponent is attacking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters</td>
+<td class="address-2"><span id="59087"></span>59087</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59087.html#59103">DrawFighters_TestOpponent</a> if the player isn't attacking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59091"></span>59091</td>
+<td class="instruction">BIT 7,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59095"></span>59095</td>
+<td class="instruction">JR Z,<a href="59087.html#59103">DrawFighters_TestOpponent</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59097"></span>
+<div class="comments">
+<div class="paragraph">
+This is also used when neither of the fighters is attacking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_PlayerOnTop</td>
+<td class="address-2"><span id="59097"></span>59097</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="60774.html#60804">Drawing_Order</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59098"></span>59098</td>
+<td class="instruction">LD (60804),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59101"></span>59101</td>
+<td class="instruction">JR <a href="59087.html#59118">DrawFighters_StorePositions</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59087.html#59118">DrawFighters_StorePositions</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59103"></span>
+<div class="comments">
+<div class="paragraph">
+The player isn't attacking, so check the opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_TestOpponent</td>
+<td class="address-2"><span id="59103"></span>59103</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59087.html#59097">DrawFighters_PlayerOnTop</a> if the opponent isn't attacking either.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59107"></span>59107</td>
+<td class="instruction">BIT 7,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59111"></span>59111</td>
+<td class="instruction">JR Z,<a href="59087.html#59097">DrawFighters_PlayerOnTop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59113"></span>59113</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="60774.html#60804">Drawing_Order</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59115"></span>59115</td>
+<td class="instruction">LD (60804),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59118"></span>
+<div class="comments">
+<div class="paragraph">
+Store the positions of the fighters, in the order that they will be drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_StorePositions</td>
+<td class="address-2"><span id="59118"></span>59118</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="59087.html#59137">DrawFighters_StoreOpponentFirst</a> if the player goes on top.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59119"></span>59119</td>
+<td class="instruction">JR Z,<a href="59087.html#59137">DrawFighters_StoreOpponentFirst</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59121"></span>59121</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="2">Call <a href="59087.html#59153">StoreFirstPosition</a> for <a href="31020.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59125"></span>59125</td>
+<td class="instruction">CALL <a href="59087.html#59153">StoreFirstPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59128"></span>59128</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="2">Call <a href="59087.html#59174">StoreSecondPosition</a> for <a href="31030.html">OpponentState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59132"></span>59132</td>
+<td class="instruction">CALL <a href="59087.html#59174">StoreSecondPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59135"></span>59135</td>
+<td class="instruction">JR <a href="59087.html#59195">DrawFighters_FillBuffers</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59087.html#59195">DrawFighters_FillBuffers</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59137"></span>
+<div class="comments">
+<div class="paragraph">
+The player goes on top, so the opponent is drawn first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_StoreOpponentFirst</td>
+<td class="address-2"><span id="59137"></span>59137</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="2">Call <a href="59087.html#59153">StoreFirstPosition</a> for <a href="31030.html">OpponentState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59141"></span>59141</td>
+<td class="instruction">CALL <a href="59087.html#59153">StoreFirstPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59144"></span>59144</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="2">Call <a href="59087.html#59174">StoreSecondPosition</a> for <a href="31020.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59148"></span>59148</td>
+<td class="instruction">CALL <a href="59087.html#59174">StoreSecondPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59151"></span>59151</td>
+<td class="instruction">JR <a href="59087.html#59195">DrawFighters_FillBuffers</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59087.html#59195">DrawFighters_FillBuffers</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59153"></span>
+<div class="comments">
+<div class="paragraph">
+Store the position of the fighter at <span class="register">IX</span>, who is drawn first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StoreFirstPosition</td>
+<td class="address-2"><span id="59153"></span>59153</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="4">Convert the horizontal position to a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59156"></span>59156</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59158"></span>59158</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59160"></span>59160</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59162"></span>59162</td>
+<td class="instruction">LD (60805),A</td>
+<td class="comment-1" rowspan="1">Write the column to *<a href="60774.html#60805">Overlap_FirstColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59165"></span>59165</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="3">Write the height to *<a href="60774.html#60807">Overlap_FirstHeight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59168"></span>59168</td>
+<td class="instruction">SUB 55</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59170"></span>59170</td>
+<td class="instruction">LD (60807),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59173"></span>59173</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59174"></span>
+<div class="comments">
+<div class="paragraph">
+Store the position of the fighter at <span class="register">IX</span>, who is drawn second.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StoreSecondPosition</td>
+<td class="address-2"><span id="59174"></span>59174</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="4">Convert the horizontal position to a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59177"></span>59177</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59179"></span>59179</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59181"></span>59181</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59183"></span>59183</td>
+<td class="instruction">LD (60806),A</td>
+<td class="comment-1" rowspan="1">Write the column to *<a href="60774.html#60806">Overlap_SecondColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59186"></span>59186</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="3">Write the height to *<a href="60774.html#60808">Overlap_SecondHeight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59189"></span>59189</td>
+<td class="instruction">SUB 55</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59191"></span>59191</td>
+<td class="instruction">LD (60808),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59194"></span>59194</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59195"></span>
+<div class="comments">
+<div class="paragraph">
+Draw both fighters into the buffers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_FillBuffers</td>
+<td class="address-2"><span id="59195"></span>59195</td>
+<td class="instruction">LD A,(60804)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59087.html#59274">DrawFighters_FillBuffersPlayerFirst</a> if the opponent goes on top.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59198"></span>59198</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59199"></span>59199</td>
+<td class="instruction">JR NZ,<a href="59087.html#59274">DrawFighters_FillBuffersPlayerFirst</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59201"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is drawn first, over a copy of the backdrop. The top eight rows of the buffer aren't used by the frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59201"></span>59201</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="31030.html">OpponentState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59205"></span>59205</td>
+<td class="instruction">CALL <a href="59500.html">FindFrame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59500.html">FindFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59208"></span>59208</td>
+<td class="instruction">LD (60817),DE</td>
+<td class="comment-1" rowspan="1">Write the frame address to *<a href="60774.html#60817">Opponent_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59212"></span>59212</td>
+<td class="instruction">CALL <a href="59538.html">FindBackdrop</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59538.html">FindBackdrop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59215"></span>59215</td>
+<td class="instruction">LD DE,31744</td>
+<td class="comment-1" rowspan="2">Copy the backdrop to <a href="31744.html">FighterBuffers</a> using <a href="59575.html">CopyBackdropToBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59218"></span>59218</td>
+<td class="instruction">CALL <a href="59575.html">CopyBackdropToBuffer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59221"></span>59221</td>
+<td class="instruction">LD HL,31744</td>
+<td class="comment-1" rowspan="4">Point <span class="register">DE</span> at the ninth row of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59224"></span>59224</td>
+<td class="instruction">LD DE,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59227"></span>59227</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59228"></span>59228</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59229"></span>59229</td>
+<td class="instruction">LD HL,(60817)</td>
+<td class="comment-1" rowspan="2">Draw the frame using <a href="59596.html">DrawFrameToBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59232"></span>59232</td>
+<td class="instruction">CALL <a href="59596.html">DrawFrameToBuffer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59235"></span>
+<div class="comments">
+<div class="paragraph">
+Now draw the player, starting with their own piece of the backdrop. Any part of the opponent which is in the way is copied over it, before the frame is drawn on top.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59235"></span>59235</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="31020.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59239"></span>59239</td>
+<td class="instruction">CALL <a href="59500.html">FindFrame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59500.html">FindFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59242"></span>59242</td>
+<td class="instruction">LD (60815),DE</td>
+<td class="comment-1" rowspan="1">Write the frame address to *<a href="60774.html#60815">Player_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59246"></span>59246</td>
+<td class="instruction">CALL <a href="59538.html">FindBackdrop</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59538.html">FindBackdrop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59249"></span>59249</td>
+<td class="instruction">LD DE,32256</td>
+<td class="comment-1" rowspan="2">Copy the backdrop to <a href="31744.html#32256">FighterBuffers_Front</a> using <a href="59575.html">CopyBackdropToBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59252"></span>59252</td>
+<td class="instruction">CALL <a href="59575.html">CopyBackdropToBuffer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59255"></span>59255</td>
+<td class="instruction">CALL <a href="59865.html">MergeFighters</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59865.html">MergeFighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59258"></span>59258</td>
+<td class="instruction">LD HL,32256</td>
+<td class="comment-1" rowspan="4">Point <span class="register">DE</span> at the ninth row of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59261"></span>59261</td>
+<td class="instruction">LD DE,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59264"></span>59264</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59265"></span>59265</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59266"></span>59266</td>
+<td class="instruction">LD HL,(60815)</td>
+<td class="comment-1" rowspan="2">Draw the frame using <a href="59596.html">DrawFrameToBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59269"></span>59269</td>
+<td class="instruction">CALL <a href="59596.html">DrawFrameToBuffer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59272"></span>59272</td>
+<td class="instruction">JR <a href="59087.html#59345">DrawFighters_CopyToScreen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59087.html#59345">DrawFighters_CopyToScreen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59274"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent goes on top, so do the same with the player drawn first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_FillBuffersPlayerFirst</td>
+<td class="address-2"><span id="59274"></span>59274</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="31020.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59278"></span>59278</td>
+<td class="instruction">CALL <a href="59500.html">FindFrame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59500.html">FindFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59281"></span>59281</td>
+<td class="instruction">LD (60815),DE</td>
+<td class="comment-1" rowspan="1">Write the frame address to *<a href="60774.html#60815">Player_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59285"></span>59285</td>
+<td class="instruction">CALL <a href="59538.html">FindBackdrop</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59538.html">FindBackdrop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59288"></span>59288</td>
+<td class="instruction">LD DE,31744</td>
+<td class="comment-1" rowspan="2">Copy the backdrop to <a href="31744.html">FighterBuffers</a> using <a href="59575.html">CopyBackdropToBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59291"></span>59291</td>
+<td class="instruction">CALL <a href="59575.html">CopyBackdropToBuffer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59294"></span>59294</td>
+<td class="instruction">LD HL,31744</td>
+<td class="comment-1" rowspan="4">Point <span class="register">DE</span> at the ninth row of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59297"></span>59297</td>
+<td class="instruction">LD DE,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59300"></span>59300</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59301"></span>59301</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59302"></span>59302</td>
+<td class="instruction">LD HL,(60815)</td>
+<td class="comment-1" rowspan="2">Draw the frame using <a href="59596.html">DrawFrameToBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59305"></span>59305</td>
+<td class="instruction">CALL <a href="59596.html">DrawFrameToBuffer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59308"></span>
+<div class="comments">
+<div class="paragraph">
+Now draw the opponent, starting with their own piece of the backdrop. Any part of the player which is in the way is copied over it, before the frame is drawn on top.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59308"></span>59308</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="31030.html">OpponentState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59312"></span>59312</td>
+<td class="instruction">CALL <a href="59500.html">FindFrame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59500.html">FindFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59315"></span>59315</td>
+<td class="instruction">LD (60817),DE</td>
+<td class="comment-1" rowspan="1">Write the frame address to *<a href="60774.html#60817">Opponent_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59319"></span>59319</td>
+<td class="instruction">CALL <a href="59538.html">FindBackdrop</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59538.html">FindBackdrop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59322"></span>59322</td>
+<td class="instruction">LD DE,32256</td>
+<td class="comment-1" rowspan="2">Copy the backdrop to <a href="31744.html#32256">FighterBuffers_Front</a> using <a href="59575.html">CopyBackdropToBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59325"></span>59325</td>
+<td class="instruction">CALL <a href="59575.html">CopyBackdropToBuffer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59328"></span>59328</td>
+<td class="instruction">CALL <a href="59865.html">MergeFighters</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59865.html">MergeFighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59331"></span>59331</td>
+<td class="instruction">LD HL,32256</td>
+<td class="comment-1" rowspan="4">Point <span class="register">DE</span> at the ninth row of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59334"></span>59334</td>
+<td class="instruction">LD DE,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59337"></span>59337</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59338"></span>59338</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59339"></span>59339</td>
+<td class="instruction">LD HL,(60817)</td>
+<td class="comment-1" rowspan="2">Draw the frame using <a href="59596.html">DrawFrameToBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59342"></span>59342</td>
+<td class="instruction">CALL <a href="59596.html">DrawFrameToBuffer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59345"></span>
+<div class="comments">
+<div class="paragraph">
+Both fighters are ready. Wait for the start of a frame so that they can be copied to the screen smoothly. Interrupts have to be off, as the stack pointer is used to read the row addresses.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_CopyToScreen</td>
+<td class="address-2"><span id="59345"></span>59345</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59346"></span>59346</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59347"></span>59347</td>
+<td class="instruction">LD A,(60778)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59087.html#59356">DrawFighters_TestOrder</a> if *<a href="60774.html#60778">Projectile_State</a> shows that there is no projectile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59350"></span>59350</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59351"></span>59351</td>
+<td class="instruction">JR Z,<a href="59087.html#59356">DrawFighters_TestOrder</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59353"></span>
+<div class="comments">
+<div class="paragraph">
+The projectile is drawn using XOR, so drawing it again removes it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59353"></span>59353</td>
+<td class="instruction">CALL <a href="61850.html">DrawProjectile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61850.html">DrawProjectile</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59356"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the fighters to the screen in the same order that they were drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_TestOrder</td>
+<td class="address-2"><span id="59356"></span>59356</td>
+<td class="instruction">LD A,(60804)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59087.html#59390">DrawFighters_CopyOpponentFirst</a> if the player goes on top.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59359"></span>59359</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59360"></span>59360</td>
+<td class="instruction">JR Z,<a href="59087.html#59390">DrawFighters_CopyOpponentFirst</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59362"></span>59362</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="2">Call <a href="59828.html">FindFighterPosition</a> for <a href="31020.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59366"></span>59366</td>
+<td class="instruction">CALL <a href="59828.html">FindFighterPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59369"></span>59369</td>
+<td class="instruction">LD HL,31744</td>
+<td class="comment-1" rowspan="2">Copy <a href="31744.html">FighterBuffers</a> to the screen using <a href="59466.html">CopyBufferToScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59372"></span>59372</td>
+<td class="instruction">CALL <a href="59466.html">CopyBufferToScreen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59375"></span>59375</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="2">Call <a href="59828.html">FindFighterPosition</a> for <a href="31030.html">OpponentState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59379"></span>59379</td>
+<td class="instruction">CALL <a href="59828.html">FindFighterPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59382"></span>59382</td>
+<td class="instruction">LD HL,32256</td>
+<td class="comment-1" rowspan="2">Copy <a href="31744.html#32256">FighterBuffers_Front</a> to the screen using <a href="59466.html">CopyBufferToScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59385"></span>59385</td>
+<td class="instruction">CALL <a href="59466.html">CopyBufferToScreen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59388"></span>59388</td>
+<td class="instruction">JR <a href="59087.html#59416">MoveProjectile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59087.html#59416">MoveProjectile</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59390"></span>
+<div class="comments">
+<div class="paragraph">
+The player goes on top, so copy the opponent first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFighters_CopyOpponentFirst</td>
+<td class="address-2"><span id="59390"></span>59390</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="2">Call <a href="59828.html">FindFighterPosition</a> for <a href="31030.html">OpponentState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59394"></span>59394</td>
+<td class="instruction">CALL <a href="59828.html">FindFighterPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59397"></span>59397</td>
+<td class="instruction">LD HL,31744</td>
+<td class="comment-1" rowspan="2">Copy <a href="31744.html">FighterBuffers</a> to the screen using <a href="59466.html">CopyBufferToScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59400"></span>59400</td>
+<td class="instruction">CALL <a href="59466.html">CopyBufferToScreen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59403"></span>59403</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="2">Call <a href="59828.html">FindFighterPosition</a> for <a href="31020.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59407"></span>59407</td>
+<td class="instruction">CALL <a href="59828.html">FindFighterPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59410"></span>59410</td>
+<td class="instruction">LD HL,32256</td>
+<td class="comment-1" rowspan="2">Copy <a href="31744.html#32256">FighterBuffers_Front</a> to the screen using <a href="59466.html">CopyBufferToScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59413"></span>59413</td>
+<td class="instruction">CALL <a href="59466.html">CopyBufferToScreen</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59416"></span>
+<div class="comments">
+<div class="paragraph">
+Now move the projectile, if there is one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveProjectile</td>
+<td class="address-2"><span id="59416"></span>59416</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59417"></span>59417</td>
+<td class="instruction">LD A,(60778)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="60774.html#60778">Projectile_State</a> shows that there is no projectile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59420"></span>59420</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59421"></span>59421</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59422"></span>59422</td>
+<td class="instruction">LD HL,(60779)</td>
+<td class="comment-1" rowspan="1">Fetch the position in the path from *<a href="60774.html#60779">Projectile_Path</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59425"></span>59425</td>
+<td class="instruction">LD A,(60774)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="60774.html">FightVariables</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59428"></span>
+<div class="comments">
+<div class="paragraph">
+Bit 7 in the path sends the projectile back the other way, which only the fan does. The jump here is changed between "JR NZ" and "JR Z" by <a href="61753.html#61781">PlaceProjectile</a>, depending on which way the opponent was facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59428"></span>59428</td>
+<td class="instruction">BIT 7,(HL)</td>
+<td class="comment-1" rowspan="1">Test bit 7 of the path.</td>
+</tr>
+<tr>
+<td class="asm-label">MoveProjectile_TestDirection</td>
+<td class="address-1"><span id="59430"></span>59430</td>
+<td class="instruction">JR NZ,<a href="59087.html#59435">MoveProjectile_Left</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59087.html#59435">MoveProjectile_Left</a> if the projectile is moving to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59432"></span>59432</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Move one column to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59433"></span>59433</td>
+<td class="instruction">JR <a href="59087.html#59436">MoveProjectile_TestEdges</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59087.html#59436">MoveProjectile_TestEdges</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59435"></span>
+<div class="comments">
+<div class="paragraph">
+The projectile is moving to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveProjectile_Left</td>
+<td class="address-2"><span id="59435"></span>59435</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Move one column to the left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59436"></span>
+<div class="comments">
+<div class="paragraph">
+Get rid of the projectile when it reaches either edge of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveProjectile_TestEdges</td>
+<td class="address-2"><span id="59436"></span>59436</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="2">Jump to <a href="59087.html#59445">MoveProjectile_TestRightEdge</a> if this isn't the left edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59438"></span>59438</td>
+<td class="instruction">JR NC,<a href="59087.html#59445">MoveProjectile_TestRightEdge</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59440"></span>
+<div class="comments">
+<div class="paragraph">
+The projectile has reached one of the edges. It has already been removed from the screen, so just mark it as gone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveProjectile_Remove</td>
+<td class="address-2"><span id="59440"></span>59440</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="60774.html#60778">Projectile_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59441"></span>59441</td>
+<td class="instruction">LD (60778),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59444"></span>59444</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59445"></span>
+<div class="comments">
+<div class="paragraph">
+The projectile isn't at the left edge, so check the right edge too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveProjectile_TestRightEdge</td>
+<td class="address-2"><span id="59445"></span>59445</td>
+<td class="instruction">CP 31</td>
+<td class="comment-1" rowspan="2">Jump to <a href="59087.html#59440">MoveProjectile_Remove</a> if this is the right edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59447"></span>59447</td>
+<td class="instruction">JR NC,<a href="59087.html#59440">MoveProjectile_Remove</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59449"></span>59449</td>
+<td class="instruction">LD (60774),A</td>
+<td class="comment-1" rowspan="1">Write the new column to *<a href="60774.html">FightVariables</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59452"></span>59452</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Write the next row in the path to *<a href="60774.html#60775">Projectile_Row</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59453"></span>59453</td>
+<td class="instruction">AND %01111111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59455"></span>59455</td>
+<td class="instruction">LD (60775),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59458"></span>59458</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next step in the path, and write it to *<a href="60774.html#60779">Projectile_Path</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59459"></span>59459</td>
+<td class="instruction">LD (60779),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59462"></span>59462</td>
+<td class="instruction">CALL <a href="61850.html">DrawProjectile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61850.html">DrawProjectile</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59465"></span>59465</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/asm/46115.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/62205.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/62644.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/dec/asm/51929.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59004.html">59004</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59087">Map</a></td>
+<td class="next">
+Next: <a href="59466.html">59466</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/E6CF.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

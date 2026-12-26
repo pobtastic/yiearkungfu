@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Data at 7274</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Data at 7274. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Data at 7274" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Data at 7274. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7274.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7274.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Data at 7274",
+"name": "Yie Ar Kung-Fu: Data at 7274",
+"description": "Yie Ar Kung-Fu: Data at 7274. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7274.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 7274"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7274.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7213.html">7213</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7274">Map</a></td>
+<td class="next">
+Next: <a href="72AD.html">72AD</a>
+</td>
+</tr>
+</table>
+<div class="description">7274: Jingle: Stage Start</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Played before a fight begins.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Jingle_StageStart</td>
+<td class="address-1"><span id="7274"></span>7274</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1">Number of notes: 0E.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7275"></span>
+<div class="comments">
+<div class="paragraph">
+Each note has a pitch (two bytes), a duration and a repeat count.
+</div>
+<div class="paragraph">
+Note 01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7275"></span>7275</td>
+<td class="instruction">DEFW $016C</td>
+<td class="comment-1" rowspan="1">Pitch: 016C (C#6).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7277"></span>7277</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1">Duration: 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7278"></span>7278</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1">Times to play it: 0C.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7279"></span>
+<div class="comments">
+<div class="paragraph">
+Note 02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7279"></span>7279</td>
+<td class="instruction">DEFW $0141</td>
+<td class="comment-1" rowspan="1">Pitch: 0141 (D#6).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="727b"></span>727B</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1">Duration: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="727c"></span>727C</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Times to play it: 03.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="727d"></span>
+<div class="comments">
+<div class="paragraph">
+Note 03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="727d"></span>727D</td>
+<td class="instruction">DEFW $016C</td>
+<td class="comment-1" rowspan="1">Pitch: 016C (C#6).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="727f"></span>727F</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1">Duration: 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7280"></span>7280</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Times to play it: 03.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7281"></span>
+<div class="comments">
+<div class="paragraph">
+Note 04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7281"></span>7281</td>
+<td class="instruction">DEFW $01B7</td>
+<td class="comment-1" rowspan="1">Pitch: 01B7 (A#5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7283"></span>7283</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1">Duration: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7284"></span>7284</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Times to play it: 06.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7285"></span>
+<div class="comments">
+<div class="paragraph">
+Note 05.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7285"></span>7285</td>
+<td class="instruction">DEFW $01F1</td>
+<td class="comment-1" rowspan="1">Pitch: 01F1 (G#5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7287"></span>7287</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Duration: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7288"></span>7288</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Times to play it: 06.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7289"></span>
+<div class="comments">
+<div class="paragraph">
+Note 06.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7289"></span>7289</td>
+<td class="instruction">DEFW $01B7</td>
+<td class="comment-1" rowspan="1">Pitch: 01B7 (A#5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="728b"></span>728B</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1">Duration: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="728c"></span>728C</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Times to play it: 06.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="728d"></span>
+<div class="comments">
+<div class="paragraph">
+Note 07.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="728d"></span>728D</td>
+<td class="instruction">DEFW $016C</td>
+<td class="comment-1" rowspan="1">Pitch: 016C (C#6).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="728f"></span>728F</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1">Duration: 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7290"></span>7290</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Times to play it: 06.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7291"></span>
+<div class="comments">
+<div class="paragraph">
+Note 08.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7291"></span>7291</td>
+<td class="instruction">DEFW $01F1</td>
+<td class="comment-1" rowspan="1">Pitch: 01F1 (G#5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7293"></span>7293</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Duration: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7294"></span>7294</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Times to play it: 03.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7295"></span>
+<div class="comments">
+<div class="paragraph">
+Note 09.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7295"></span>7295</td>
+<td class="instruction">DEFW $01B7</td>
+<td class="comment-1" rowspan="1">Pitch: 01B7 (A#5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7297"></span>7297</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1">Duration: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7298"></span>7298</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Times to play it: 03.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7299"></span>
+<div class="comments">
+<div class="paragraph">
+Note 0A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7299"></span>7299</td>
+<td class="instruction">DEFW $01F1</td>
+<td class="comment-1" rowspan="1">Pitch: 01F1 (G#5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="729b"></span>729B</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Duration: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="729c"></span>729C</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Times to play it: 03.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="729d"></span>
+<div class="comments">
+<div class="paragraph">
+Note 0B.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="729d"></span>729D</td>
+<td class="instruction">DEFW $0231</td>
+<td class="comment-1" rowspan="1">Pitch: 0231 (F#5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="729f"></span>729F</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Duration: 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="72a0"></span>72A0</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Times to play it: 03.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="72a1"></span>
+<div class="comments">
+<div class="paragraph">
+Note 0C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="72a1"></span>72A1</td>
+<td class="instruction">DEFW $02A1</td>
+<td class="comment-1" rowspan="1">Pitch: 02A1 (D#5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="72a3"></span>72A3</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Duration: 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="72a4"></span>72A4</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Times to play it: 06.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="72a5"></span>
+<div class="comments">
+<div class="paragraph">
+Note 0D.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="72a5"></span>72A5</td>
+<td class="instruction">DEFW $0231</td>
+<td class="comment-1" rowspan="1">Pitch: 0231 (F#5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="72a7"></span>72A7</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Duration: 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="72a8"></span>72A8</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1">Times to play it: 0C.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="72a9"></span>
+<div class="comments">
+<div class="paragraph">
+Note 0E.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="72a9"></span>72A9</td>
+<td class="instruction">DEFW $0231</td>
+<td class="comment-1" rowspan="1">Pitch: 0231 (F#5).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="72ab"></span>72AB</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Duration: 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="72ac"></span>72AC</td>
+<td class="instruction">DEFB $18</td>
+<td class="comment-1" rowspan="1">Times to play it: 18.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu128k/bank1/D003.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7213.html">7213</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7274">Map</a></td>
+<td class="next">
+Next: <a href="72AD.html">72AD</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/29300.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

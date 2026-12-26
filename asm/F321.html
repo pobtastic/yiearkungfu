@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at F321</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at F321. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at F321" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at F321. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F321.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F321.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at F321",
+"name": "Yie Ar Kung-Fu: Routine at F321",
+"description": "Yie Ar Kung-Fu: Routine at F321. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F321.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at F321"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F321.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F2FD.html">F2FD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f321">Map</a></td>
+<td class="next">
+Next: <a href="F399.html">F399</a>
+</td>
+</tr>
+</table>
+<div class="description">F321: Award Extra Life</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="F290.html">AddPoints</a>.
+</div>
+<div class="paragraph">
+Gives the current player an extra life for every 20,000 points.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AwardExtraLife</td>
+<td class="address-2"><span id="f321"></span>F321</td>
+<td class="instruction">LD A,($F2FF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F321.html#f377">AwardExtraLife_PlayerTwo</a> if *<a href="F2FD.html#f2ff">Current_Player</a> isn't player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f324"></span>F324</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f326"></span>F326</td>
+<td class="instruction">JR NZ,<a href="F321.html#f377">AwardExtraLife_PlayerTwo</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f328"></span>
+<div class="comments">
+<div class="paragraph">
+Look at the digit of the score which counts tens of thousands.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f328"></span>F328</td>
+<td class="instruction">LD A,($F31D)</td>
+<td class="comment-1" rowspan="5">Return if this digit isn't the same as *<a href="F2FD.html#f31d">PlayerOne_ExtraLife</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f32b"></span>F32B</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f32c"></span>F32C</td>
+<td class="instruction">LD A,($F306)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f32f"></span>F32F</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f330"></span>F330</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f331"></span>F331</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="5">Add 02 to the digit for the next extra life, and jump to <a href="F321.html#f339">AwardExtraLife_StoreNext</a> if it still fits in one digit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f332"></span>F332</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f333"></span>F333</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f334"></span>F334</td>
+<td class="instruction">CP $0A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f336"></span>F336</td>
+<td class="instruction">JR NZ,<a href="F321.html#f339">AwardExtraLife_StoreNext</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f338"></span>F338</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Go back to 00.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f339"></span>
+<div class="comments">
+<div class="paragraph">
+The next extra life comes when the score reaches this digit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AwardExtraLife_StoreNext</td>
+<td class="address-2"><span id="f339"></span>F339</td>
+<td class="instruction">LD ($F31D),A</td>
+<td class="comment-1" rowspan="1">Write the digit to *<a href="F2FD.html#f31d">PlayerOne_ExtraLife</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f33c"></span>F33C</td>
+<td class="instruction">LD A,($F303)</td>
+<td class="comment-1" rowspan="4">Add one to *<a href="F2FD.html#f303">PlayerOne_Lives</a>, and jump to <a href="F321.html#f344">AwardExtraLife_StoreLives</a> if this hasn't gone past FF.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f33f"></span>F33F</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f340"></span>F340</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f341"></span>F341</td>
+<td class="instruction">JR NZ,<a href="F321.html#f344">AwardExtraLife_StoreLives</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f343"></span>F343</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Go back to FF.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f344"></span>
+<div class="comments">
+<div class="paragraph">
+This stops the lives at FF instead of going back to zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AwardExtraLife_StoreLives</td>
+<td class="address-2"><span id="f344"></span>F344</td>
+<td class="instruction">LD ($F303),A</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="F2FD.html#f303">PlayerOne_Lives</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f347"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="7418.html">PrepareStage</a>.
+</div>
+<div class="paragraph">
+Show the lives for each player. This doesn't count the life being used, and there is only room to show eight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShowLives</td>
+<td class="address-2"><span id="f347"></span>F347</td>
+<td class="instruction">LD HL,$5841</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 5841 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f34a"></span>F34A</td>
+<td class="instruction">LD A,($F303)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F321.html#f353">ShowLives_PlayerOne</a> if *<a href="F2FD.html#f303">PlayerOne_Lives</a> is less than 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f34d"></span>F34D</td>
+<td class="instruction">CP $0A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f34f"></span>F34F</td>
+<td class="instruction">JR C,<a href="F321.html#f353">ShowLives_PlayerOne</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f351"></span>F351</td>
+<td class="instruction">LD A,$09</td>
+<td class="comment-1" rowspan="1">Use 09 as the limit.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f353"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the number of lives, up to the limit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShowLives_PlayerOne</td>
+<td class="address-2"><span id="f353"></span>F353</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="3">Take away the life being used, and jump to <a href="F321.html#f35c">ShowLives_TestPlayers</a> if there are none left to show.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f354"></span>F354</td>
+<td class="instruction">JR Z,<a href="F321.html#f35c">ShowLives_TestPlayers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f356"></span>F356</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">ShowLives_PlayerOne_Loop</td>
+<td class="address-2"><span id="f357"></span>F357</td>
+<td class="instruction">LD (HL),$32</td>
+<td class="comment-1" rowspan="1">Write INK:
+RED,
+PAPER:
+YELLOW
+
+ to the attribute buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f359"></span>F359</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move one column to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f35a"></span>F35A</td>
+<td class="instruction">DJNZ <a href="F321.html#f357">ShowLives_PlayerOne_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="F321.html#f357">ShowLives_PlayerOne_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f35c"></span>
+<div class="comments">
+<div class="paragraph">
+Player one is finished, so see if there is a player two.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShowLives_TestPlayers</td>
+<td class="address-2"><span id="f35c"></span>F35C</td>
+<td class="instruction">LD A,($F2FE)</td>
+<td class="comment-1" rowspan="3">Return if this is a one player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f35f"></span>F35F</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f361"></span>F361</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f362"></span>
+<div class="comments">
+<div class="paragraph">
+The lives for player two start on the right and work backwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f362"></span>F362</td>
+<td class="instruction">LD HL,$585E</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 585E (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f365"></span>F365</td>
+<td class="instruction">LD A,($F30E)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F321.html#f36e">ShowLives_PlayerTwo</a> if *<a href="F2FD.html#f30e">PlayerTwo_Lives</a> is less than 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f368"></span>F368</td>
+<td class="instruction">CP $0A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f36a"></span>F36A</td>
+<td class="instruction">JR C,<a href="F321.html#f36e">ShowLives_PlayerTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f36c"></span>F36C</td>
+<td class="instruction">LD A,$09</td>
+<td class="comment-1" rowspan="1">Use 09 as the limit.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f36e"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the number of lives, up to the limit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShowLives_PlayerTwo</td>
+<td class="address-2"><span id="f36e"></span>F36E</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="3">Take away the life being used, and return if there are none left to show.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f36f"></span>F36F</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f370"></span>F370</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">ShowLives_PlayerTwo_Loop</td>
+<td class="address-2"><span id="f371"></span>F371</td>
+<td class="instruction">LD (HL),$32</td>
+<td class="comment-1" rowspan="1">Write INK:
+RED,
+PAPER:
+YELLOW
+
+ to the attribute buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f373"></span>F373</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Move one column to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f374"></span>F374</td>
+<td class="instruction">DJNZ <a href="F321.html#f371">ShowLives_PlayerTwo_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="F321.html#f371">ShowLives_PlayerTwo_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f376"></span>F376</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f377"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for player two.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AwardExtraLife_PlayerTwo</td>
+<td class="address-2"><span id="f377"></span>F377</td>
+<td class="instruction">LD A,($F31E)</td>
+<td class="comment-1" rowspan="5">Return if this digit of the score isn't the same as *<a href="F2FD.html#f31e">PlayerTwo_ExtraLife</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f37a"></span>F37A</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f37b"></span>F37B</td>
+<td class="instruction">LD A,($F311)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f37e"></span>F37E</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f37f"></span>F37F</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f380"></span>F380</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="5">Add 02 to the digit for the next extra life, and jump to <a href="F321.html#f388">AwardExtraLife_StoreNextPlayerTwo</a> if it still fits in one digit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f381"></span>F381</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f382"></span>F382</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f383"></span>F383</td>
+<td class="instruction">CP $0A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f385"></span>F385</td>
+<td class="instruction">JR NZ,<a href="F321.html#f388">AwardExtraLife_StoreNextPlayerTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f387"></span>F387</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Go back to 00.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f388"></span>
+<div class="comments">
+<div class="paragraph">
+The next extra life comes when the score reaches this digit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AwardExtraLife_StoreNextPlayerTwo</td>
+<td class="address-2"><span id="f388"></span>F388</td>
+<td class="instruction">LD ($F31E),A</td>
+<td class="comment-1" rowspan="1">Write the digit to *<a href="F2FD.html#f31e">PlayerTwo_ExtraLife</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f38b"></span>F38B</td>
+<td class="instruction">LD A,($F30E)</td>
+<td class="comment-1" rowspan="4">Add one to *<a href="F2FD.html#f30e">PlayerTwo_Lives</a>, and jump to <a href="F321.html#f393">AwardExtraLife_StoreLivesPlayerTwo</a> if this hasn't gone past FF.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f38e"></span>F38E</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f38f"></span>F38F</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f390"></span>F390</td>
+<td class="instruction">JR NZ,<a href="F321.html#f393">AwardExtraLife_StoreLivesPlayerTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f392"></span>F392</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Go back to FF.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f393"></span>
+<div class="comments">
+<div class="paragraph">
+This stops the lives at FF instead of going back to zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AwardExtraLife_StoreLivesPlayerTwo</td>
+<td class="address-2"><span id="f393"></span>F393</td>
+<td class="instruction">LD ($F30E),A</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="F2FD.html#f30e">PlayerTwo_Lives</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f396"></span>F396</td>
+<td class="instruction">JP <a href="F321.html#f347">ShowLives</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F321.html#f347">ShowLives</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/bank0/C1D9.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/asm/D06D.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F2FD.html">F2FD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f321">Map</a></td>
+<td class="next">
+Next: <a href="F399.html">F399</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/62241.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

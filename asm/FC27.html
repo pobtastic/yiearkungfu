@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at FC27</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at FC27. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at FC27" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at FC27. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/FC27.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/FC27.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at FC27",
+"name": "Yie Ar Kung-Fu: Routine at FC27",
+"description": "Yie Ar Kung-Fu: Routine at FC27. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/FC27.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at FC27"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/FC27.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FC0C.html">FC0C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#fc27">Map</a></td>
+<td class="next">
+Next: <a href="FD11.html">FD11</a>
+</td>
+</tr>
+</table>
+<div class="description">FC27: Load Block</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="FD11.html">TestTapeSignal</a> and <a href="FD85.html">StartTapeLoader</a>.
+</div>
+<div class="paragraph">
+Loads a block from the tape. This is based on <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0556.html">LD_BYTES</a> in the ROM, but the start of the block is different. If anything goes wrong, <a href="FDBF.html">RestoreBorder</a> wipes the memory.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Number of bytes to load</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Where to put them</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock</td>
+<td class="address-2"><span id="fc27"></span>FC27</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc28"></span>FC28</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="2">This changes the zero flag, but nothing uses it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc29"></span>FC29</td>
+<td class="instruction">DEC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc2a"></span>FC2A</td>
+<td class="instruction">LD A,$0F</td>
+<td class="comment-1" rowspan="2">Set the border colour to WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc2c"></span>FC2C</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc2e"></span>FC2E</td>
+<td class="instruction">LD HL,$FDBF</td>
+<td class="comment-1" rowspan="2">Return to <a href="FDBF.html">RestoreBorder</a> when this is finished, by putting it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc31"></span>FC31</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc32"></span>FC32</td>
+<td class="instruction">IN A,($FE)</td>
+<td class="comment-1" rowspan="5">Store the current state of the signal in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc34"></span>FC34</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc35"></span>FC35</td>
+<td class="instruction">AND %00100000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc37"></span>FC37</td>
+<td class="instruction">OR %00000010</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc39"></span>FC39</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc3a"></span>FC3A</td>
+<td class="instruction">CP A</td>
+<td class="comment-1" rowspan="1">This sets the zero flag, but nothing uses it.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fc3b"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for any signal at all. Everything starts again from here if the signal stops too early.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_FindSignal</td>
+<td class="address-2"><span id="fc3b"></span>FC3B</td>
+<td class="instruction">CALL <a href="FC0C.html">FindTapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="FC0C.html">FindTapeEdge</a>, and jump back to <a href="FC27.html#fc3b">LoadBlock_FindSignal</a> until there is a change.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc3e"></span>FC3E</td>
+<td class="instruction">JR NC,<a href="FC27.html#fc3b">LoadBlock_FindSignal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc40"></span>FC40</td>
+<td class="instruction">LD HL,$0415</td>
+<td class="comment-1" rowspan="1">Set a counter for a delay of about a second.</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_Delay_Loop</td>
+<td class="address-2"><span id="fc43"></span>FC43</td>
+<td class="instruction">DJNZ <a href="FC27.html#fc43">LoadBlock_Delay_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease <span class="register">B</span> by one and loop back to <a href="FC27.html#fc43">LoadBlock_Delay_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc45"></span>FC45</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="4">Decrease the delay by one and loop back to <a href="FC27.html#fc43">LoadBlock_Delay_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc46"></span>FC46</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc47"></span>FC47</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc48"></span>FC48</td>
+<td class="instruction">JR NZ,<a href="FC27.html#fc43">LoadBlock_Delay_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc4a"></span>FC4A</td>
+<td class="instruction">LD A,$0A</td>
+<td class="comment-1" rowspan="3">Call <a href="FC0C.html">FindTapeEdge</a>, and jump back to <a href="FC27.html#fc3b">LoadBlock_FindSignal</a> if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc4c"></span>FC4C</td>
+<td class="instruction">CALL <a href="FC0C.html">FindTapeEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc4f"></span>FC4F</td>
+<td class="instruction">JR NC,<a href="FC27.html#fc3b">LoadBlock_FindSignal</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fc51"></span>
+<div class="comments">
+<div class="paragraph">
+Look for two short pulses, one after the other. The time counter counts upwards, so a higher value is a longer pulse.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_FindShortPulses</td>
+<td class="address-2"><span id="fc51"></span>FC51</td>
+<td class="instruction">LD B,$C4</td>
+<td class="comment-1" rowspan="4">Time one pulse using <a href="FC0C.html">FindTapeEdge</a>, and jump back to <a href="FC27.html#fc3b">LoadBlock_FindSignal</a> if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc53"></span>FC53</td>
+<td class="instruction">LD A,$16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc55"></span>FC55</td>
+<td class="instruction">CALL <a href="FC0C.html">FindTapeEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc58"></span>FC58</td>
+<td class="instruction">JR NC,<a href="FC27.html#fc3b">LoadBlock_FindSignal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc5a"></span>FC5A</td>
+<td class="instruction">LD A,$D6</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="FC27.html#fc51">LoadBlock_FindShortPulses</a> if this is a long pulse.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc5c"></span>FC5C</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc5d"></span>FC5D</td>
+<td class="instruction">JR C,<a href="FC27.html#fc51">LoadBlock_FindShortPulses</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fc5f"></span>
+<div class="comments">
+<div class="paragraph">
+A short pulse has just been found, so see if another one follows it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_NextShortPulse</td>
+<td class="address-2"><span id="fc5f"></span>FC5F</td>
+<td class="instruction">LD B,$C4</td>
+<td class="comment-1" rowspan="4">Time the next pulse using <a href="FC0C.html">FindTapeEdge</a>, and jump back to <a href="FC27.html#fc3b">LoadBlock_FindSignal</a> if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc61"></span>FC61</td>
+<td class="instruction">LD A,$16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc63"></span>FC63</td>
+<td class="instruction">CALL <a href="FC0C.html">FindTapeEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc66"></span>FC66</td>
+<td class="instruction">JR NC,<a href="FC27.html#fc3b">LoadBlock_FindSignal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc68"></span>FC68</td>
+<td class="instruction">LD A,$DF</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="FC27.html#fc51">LoadBlock_FindShortPulses</a> if this is a long pulse.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc6a"></span>FC6A</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc6b"></span>FC6B</td>
+<td class="instruction">JR C,<a href="FC27.html#fc51">LoadBlock_FindShortPulses</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fc6d"></span>
+<div class="comments">
+<div class="paragraph">
+The start of a block is made of groups of long pulses, in a pattern which repeats until the data begins.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_StartPattern</td>
+<td class="address-2"><span id="fc6d"></span>FC6D</td>
+<td class="instruction">LD IY,$FDCF</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="FDCF.html">Table_LeaderPattern</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fc71"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">IY</span> points at the current group in the pattern.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_NextGroup</td>
+<td class="address-2"><span id="fc71"></span>FC71</td>
+<td class="instruction">LD H,(IY+$00)</td>
+<td class="comment-1" rowspan="1">Fetch the number of long pulses to look for.</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_LongPulse_Loop</td>
+<td class="address-2"><span id="fc74"></span>FC74</td>
+<td class="instruction">LD B,$C4</td>
+<td class="comment-1" rowspan="4">Time one pulse using <a href="FC0C.html">FindTapeEdge</a>, and jump back to <a href="FC27.html#fc3b">LoadBlock_FindSignal</a> if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc76"></span>FC76</td>
+<td class="instruction">LD A,$16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc78"></span>FC78</td>
+<td class="instruction">CALL <a href="FC0C.html">FindTapeEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc7b"></span>FC7B</td>
+<td class="instruction">JR NC,<a href="FC27.html#fc3b">LoadBlock_FindSignal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc7d"></span>FC7D</td>
+<td class="instruction">LD A,$CD</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="FC27.html#fc5f">LoadBlock_NextShortPulse</a> if this is a short pulse, which doesn't belong in a group.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc7f"></span>FC7F</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc80"></span>FC80</td>
+<td class="instruction">JR NC,<a href="FC27.html#fc5f">LoadBlock_NextShortPulse</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc82"></span>FC82</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="2">Count this pulse, and loop back to <a href="FC27.html#fc74">LoadBlock_LongPulse_Loop</a> until all of them have been found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc83"></span>FC83</td>
+<td class="instruction">JR NZ,<a href="FC27.html#fc74">LoadBlock_LongPulse_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fc85"></span>
+<div class="comments">
+<div class="paragraph">
+The two pulses after each group are timed together. If they take long enough, the pattern has finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc85"></span>FC85</td>
+<td class="instruction">LD B,$60</td>
+<td class="comment-1" rowspan="4">Time one pulse using <a href="FC0C.html">FindTapeEdge</a>, and jump back to <a href="FC27.html#fc3b">LoadBlock_FindSignal</a> if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc87"></span>FC87</td>
+<td class="instruction">LD A,$16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc89"></span>FC89</td>
+<td class="instruction">CALL <a href="FC0C.html">FindTapeEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc8c"></span>FC8C</td>
+<td class="instruction">JR NC,<a href="FC27.html#fc3b">LoadBlock_FindSignal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc8e"></span>FC8E</td>
+<td class="instruction">LD A,$16</td>
+<td class="comment-1" rowspan="3">Carry on timing for another pulse, and jump back to <a href="FC27.html#fc3b">LoadBlock_FindSignal</a> if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc90"></span>FC90</td>
+<td class="instruction">CALL <a href="FC0C.html">FindTapeEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc93"></span>FC93</td>
+<td class="instruction">JR NC,<a href="FC27.html#fc3b">LoadBlock_FindSignal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc95"></span>FC95</td>
+<td class="instruction">LD A,$AB</td>
+<td class="comment-1" rowspan="3">Jump to <a href="FC27.html#fca4">LoadBlock_ReadMarker</a> if this is the end of the pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc97"></span>FC97</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc98"></span>FC98</td>
+<td class="instruction">JR C,<a href="FC27.html#fca4">LoadBlock_ReadMarker</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc9a"></span>FC9A</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="1">Move on to the next group in <a href="FDCF.html">Table_LeaderPattern</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc9c"></span>FC9C</td>
+<td class="instruction">LD A,IYl</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="FC27.html#fc71">LoadBlock_NextGroup</a> if this isn't the end of the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fc9e"></span>FC9E</td>
+<td class="instruction">CP $D3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fca0"></span>FCA0</td>
+<td class="instruction">JR NZ,<a href="FC27.html#fc71">LoadBlock_NextGroup</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fca2"></span>FCA2</td>
+<td class="instruction">JR <a href="FC27.html#fc6d">LoadBlock_StartPattern</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="FC27.html#fc6d">LoadBlock_StartPattern</a> to start the pattern again.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fca4"></span>
+<div class="comments">
+<div class="paragraph">
+The data comes next, so use different border colours.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_ReadMarker</td>
+<td class="address-2"><span id="fca4"></span>FCA4</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Change the border colours.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fca5"></span>FCA5</td>
+<td class="instruction">XOR %00000011</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fca7"></span>FCA7</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fca8"></span>
+<div class="comments">
+<div class="paragraph">
+There is a marker before the data, which is only six bits long. Bit 2 of <span class="register">L</span> comes out at the other end when all six have been read.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fca8"></span>FCA8</td>
+<td class="instruction">LD B,$B0</td>
+<td class="comment-1" rowspan="1">Set the time counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcaa"></span>FCAA</td>
+<td class="instruction">LD L,$04</td>
+<td class="comment-1" rowspan="1">Set up <span class="register">L</span> to receive six bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcac"></span>FCAC</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="1">Set the delay for the first pulse.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcae"></span>FCAE</td>
+<td class="instruction">JR <a href="FC27.html#fcb2">LoadBlock_ReadMarkerBit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FC27.html#fcb2">LoadBlock_ReadMarkerBit</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fcb0"></span>
+<div class="comments">
+<div class="paragraph">
+Read the next bit, which is made of two pulses.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_ReadMarker_Loop</td>
+<td class="address-2"><span id="fcb0"></span>FCB0</td>
+<td class="instruction">LD A,$0C</td>
+<td class="comment-1" rowspan="1">Set the delay for the first pulse.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fcb2"></span>
+<div class="comments">
+<div class="paragraph">
+The first bit joins here, as it uses a slightly shorter delay.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_ReadMarkerBit</td>
+<td class="address-2"><span id="fcb2"></span>FCB2</td>
+<td class="instruction">CALL <a href="FC0C.html">FindTapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="FC0C.html">FindTapeEdge</a>, and return if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcb5"></span>FCB5</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcb6"></span>FCB6</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Store the time in the shadow <span class="register">AF</span>, although nothing uses it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcb7"></span>FCB7</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcb8"></span>FCB8</td>
+<td class="instruction">LD A,$0E</td>
+<td class="comment-1" rowspan="3">Time the second pulse using <a href="FC0C.html">FindTapeEdge</a>, and return if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcba"></span>FCBA</td>
+<td class="instruction">CALL <a href="FC0C.html">FindTapeEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcbd"></span>FCBD</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcbe"></span>FCBE</td>
+<td class="instruction">LD A,$13</td>
+<td class="comment-1" rowspan="1">This has no effect.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcc0"></span>FCC0</td>
+<td class="instruction">LD A,$C3</td>
+<td class="comment-1" rowspan="2">Compare the time with C3, which sets the carry flag for a long bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcc2"></span>FCC2</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcc3"></span>FCC3</td>
+<td class="instruction">RL L</td>
+<td class="comment-1" rowspan="1">Move the bit into <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcc5"></span>FCC5</td>
+<td class="instruction">LD B,$B0</td>
+<td class="comment-1" rowspan="2">Set the time counter again, and loop back to <a href="FC27.html#fcb0">LoadBlock_ReadMarker_Loop</a> until there are six bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcc7"></span>FCC7</td>
+<td class="instruction">JP NC,<a href="FC27.html#fcb0">LoadBlock_ReadMarker_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcca"></span>FCCA</td>
+<td class="instruction">LD A,$3A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="FC00.html">WipeMemory</a> if the marker isn't 3A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fccc"></span>FCCC</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fccd"></span>FCCD</td>
+<td class="instruction">JP NZ,<a href="FC00.html">WipeMemory</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fcd0"></span>
+<div class="comments">
+<div class="paragraph">
+The marker is right, so load the data. All of the bytes are combined in <span class="register">H</span>, to check for errors.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcd0"></span>FCD0</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="2">These have no effect.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcd1"></span>FCD1</td>
+<td class="instruction">LD H,$86</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcd3"></span>FCD3</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1">Start the error check at 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcd5"></span>FCD5</td>
+<td class="instruction">LD B,$C4</td>
+<td class="comment-1" rowspan="1">Set the time counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcd7"></span>FCD7</td>
+<td class="instruction">LD L,$01</td>
+<td class="comment-1" rowspan="1">Set up <span class="register">L</span> to receive eight bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcd9"></span>FCD9</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1">Set the delay for the first pulse.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcdb"></span>FCDB</td>
+<td class="instruction">JR <a href="FC27.html#fcee">LoadBlock_ReadBit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FC27.html#fcee">LoadBlock_ReadBit</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fcdd"></span>
+<div class="comments">
+<div class="paragraph">
+Store the last byte, then set up for the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_StoreByte</td>
+<td class="address-2"><span id="fcdd"></span>FCDD</td>
+<td class="instruction">LD (IX+$00),L</td>
+<td class="comment-1" rowspan="1">Write the byte to memory.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fce0"></span>FCE0</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move on to the next address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fce2"></span>FCE2</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1">Decrease the number of bytes left by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fce3"></span>FCE3</td>
+<td class="instruction">LD B,$C4</td>
+<td class="comment-1" rowspan="1">Set the time counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fce5"></span>FCE5</td>
+<td class="instruction">LD L,$01</td>
+<td class="comment-1" rowspan="1">Set up <span class="register">L</span> to receive eight bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fce7"></span>FCE7</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">This only takes up time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fce8"></span>FCE8</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="1">Set a shorter delay, to make up for the time taken to store the byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcea"></span>FCEA</td>
+<td class="instruction">JR <a href="FC27.html#fcee">LoadBlock_ReadBit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FC27.html#fcee">LoadBlock_ReadBit</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fcec"></span>
+<div class="comments">
+<div class="paragraph">
+Read the next bit, which is made of two pulses.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_ReadByte_Loop</td>
+<td class="address-2"><span id="fcec"></span>FCEC</td>
+<td class="instruction">LD A,$0C</td>
+<td class="comment-1" rowspan="1">Set the delay for the first pulse.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fcee"></span>
+<div class="comments">
+<div class="paragraph">
+The first bit of each byte joins here, as it uses a shorter delay.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LoadBlock_ReadBit</td>
+<td class="address-2"><span id="fcee"></span>FCEE</td>
+<td class="instruction">CALL <a href="FC0C.html">FindTapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="FC0C.html">FindTapeEdge</a>, and return if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcf1"></span>FCF1</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcf2"></span>FCF2</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Store the time in the shadow <span class="register">AF</span>, although nothing uses it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcf3"></span>FCF3</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcf4"></span>FCF4</td>
+<td class="instruction">LD A,$0E</td>
+<td class="comment-1" rowspan="3">Time the second pulse using <a href="FC0C.html">FindTapeEdge</a>, and return if the signal has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcf6"></span>FCF6</td>
+<td class="instruction">CALL <a href="FC0C.html">FindTapeEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcf9"></span>FCF9</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcfa"></span>FCFA</td>
+<td class="instruction">LD A,$13</td>
+<td class="comment-1" rowspan="1">This has no effect.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcfc"></span>FCFC</td>
+<td class="instruction">LD A,$D7</td>
+<td class="comment-1" rowspan="2">Compare the time with D7, which sets the carry flag for a long bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcfe"></span>FCFE</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fcff"></span>FCFF</td>
+<td class="instruction">RL L</td>
+<td class="comment-1" rowspan="1">Move the bit into <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd01"></span>FD01</td>
+<td class="instruction">LD B,$C4</td>
+<td class="comment-1" rowspan="2">Set the time counter again, and loop back to <a href="FC27.html#fcec">LoadBlock_ReadByte_Loop</a> until there are eight bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd03"></span>FD03</td>
+<td class="instruction">JP NC,<a href="FC27.html#fcec">LoadBlock_ReadByte_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd06"></span>FD06</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Combine this byte with the error check.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd07"></span>FD07</td>
+<td class="instruction">XOR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd08"></span>FD08</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd09"></span>FD09</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="FC27.html#fcdd">LoadBlock_StoreByte</a> until all of the bytes have been loaded.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd0a"></span>FD0A</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd0b"></span>FD0B</td>
+<td class="instruction">JR NZ,<a href="FC27.html#fcdd">LoadBlock_StoreByte</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fd0d"></span>
+<div class="comments">
+<div class="paragraph">
+The last byte on the tape makes the error check come out as 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd0d"></span>FD0D</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="2">Set the carry flag if there were no errors.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd0e"></span>FD0E</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd10"></span>FD10</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to <a href="FDBF.html">RestoreBorder</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/A4C3.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FC0C.html">FC0C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#fc27">Map</a></td>
+<td class="next">
+Next: <a href="FD11.html">FD11</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/64551.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

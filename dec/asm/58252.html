@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 58252</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 58252. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 58252" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 58252. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/58252.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/58252.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 58252",
+"name": "Yie Ar Kung-Fu: Routine at 58252",
+"description": "Yie Ar Kung-Fu: Routine at 58252. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/58252.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 58252"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/58252.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56062.html">56062</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58252">Map</a></td>
+<td class="next">
+Next: <a href="58457.html">58457</a>
+</td>
+</tr>
+</table>
+<div class="description">58252: Fight Loop</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="29468.html">StartGame</a>.
+</div>
+<div class="paragraph">
+Chooses what both fighters do next, checks for hits and draws them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58252"></span>
+<div class="comments">
+<div class="paragraph">
+An action can take many trips around this loop. While one is in progress, the loop jumps straight to the routine which carries on with it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop</td>
+<td class="address-2"><span id="58252"></span>58252</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="31030.html">OpponentState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58256"></span>58256</td>
+<td class="instruction">LD A,(60790)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58252.html#58267">FightLoop_ChooseOpponentAction</a> if the opponent isn't busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58259"></span>58259</td>
+<td class="instruction">BIT 0,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58261"></span>58261</td>
+<td class="instruction">JR Z,<a href="58252.html#58267">FightLoop_ChooseOpponentAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58263"></span>58263</td>
+<td class="instruction">LD HL,(60795)</td>
+<td class="comment-1" rowspan="2">Jump to the address held by *<a href="60774.html#60795">Opponent_Routine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58266"></span>58266</td>
+<td class="instruction">JP (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58267"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is free, but they wait a while between decisions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop_ChooseOpponentAction</td>
+<td class="address-2"><span id="58267"></span>58267</td>
+<td class="instruction">LD HL,60781</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="60774.html#60781">Opponent_Delay</a> by one, and jump to <a href="58252.html#58374">FightLoop_Player</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58270"></span>58270</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58271"></span>58271</td>
+<td class="instruction">JR NZ,<a href="58252.html#58374">FightLoop_Player</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58273"></span>58273</td>
+<td class="instruction">LD A,(60783)</td>
+<td class="comment-1" rowspan="2">Set the delay again, using *<a href="60774.html#60783">Opponent_DelayReset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58276"></span>58276</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58277"></span>
+<div class="comments">
+<div class="paragraph">
+Make a random number by mixing the refresh register with a byte from the ROM.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58277"></span>58277</td>
+<td class="instruction">LD HL,(60784)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="60774.html#60784">Random_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58280"></span>58280</td>
+<td class="instruction">LD A,R</td>
+<td class="comment-1" rowspan="2">Combine the refresh register with the byte at this address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58282"></span>58282</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58283"></span>58283</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58284"></span>58284</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Store the random number in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58285"></span>
+<div class="comments">
+<div class="paragraph">
+Keep the pointer inside the ROM.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58285"></span>58285</td>
+<td class="instruction">LD A,63</td>
+<td class="comment-1" rowspan="4">Update *<a href="60774.html#60784">Random_Pointer</a>, without the top two bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58287"></span>58287</td>
+<td class="instruction">AND H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58288"></span>58288</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58289"></span>58289</td>
+<td class="instruction">LD (60784),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58292"></span>
+<div class="comments">
+<div class="paragraph">
+Divide the random number by the number of actions which this opponent can choose from, as the remainder gives a random choice. Which actions they use depends on how far away the player is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58292"></span>58292</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="2">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/11563.html">STACK_BC</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58294"></span>58294</td>
+<td class="instruction">CALL 11563</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58297"></span>58297</td>
+<td class="instruction">LD IX,(60797)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the entry for the opponent, using *<a href="60774.html#60797">Opponent_Data</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58301"></span>58301</td>
+<td class="instruction">LD A,(60790)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58252.html#58313">FightLoop_CloseActions</a> if the fighters are close together.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58304"></span>58304</td>
+<td class="instruction">BIT 2,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58306"></span>58306</td>
+<td class="instruction">JR Z,<a href="58252.html#58313">FightLoop_CloseActions</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58308"></span>58308</td>
+<td class="instruction">LD A,(IX+3)</td>
+<td class="comment-1" rowspan="1">Fetch the number of actions to use from far away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58311"></span>58311</td>
+<td class="instruction">JR <a href="58252.html#58316">FightLoop_RandomAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58252.html#58316">FightLoop_RandomAction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58313"></span>
+<div class="comments">
+<div class="paragraph">
+The fighters are close together.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop_CloseActions</td>
+<td class="address-2"><span id="58313"></span>58313</td>
+<td class="instruction">LD A,(IX+2)</td>
+<td class="comment-1" rowspan="1">Fetch the number of actions to use when close.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58316"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the number of actions to choose from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop_RandomAction</td>
+<td class="address-2"><span id="58316"></span>58316</td>
+<td class="instruction">CALL 11560</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/11560.html">STACK_A</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58319"></span>58319</td>
+<td class="instruction">RST 40</td>
+<td class="comment-1" rowspan="1">Use the ROM calculator (<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/40.html">FP_CALC</a>) on both numbers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58320"></span>58320</td>
+<td class="instruction">DEFB 50</td>
+<td class="comment-1" rowspan="1">Divide the random number, leaving the remainder and the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58321"></span>58321</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Remove the result.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58322"></span>58322</td>
+<td class="instruction">DEFB 56</td>
+<td class="comment-1" rowspan="1">Finish using the calculator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58323"></span>58323</td>
+<td class="instruction">CALL 11682</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/11682.html">FP_TO_BC</a> to fetch the remainder.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58326"></span>
+<div class="comments">
+<div class="paragraph">
+Find the action in the list. The actions to use from far away come after the ones to use when close.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58326"></span>58326</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at the list of actions for the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58328"></span>58328</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58329"></span>58329</td>
+<td class="instruction">LD DE,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58332"></span>58332</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58333"></span>58333</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58334"></span>58334</td>
+<td class="instruction">LD BC,0</td>
+<td class="comment-1" rowspan="1">Start with nothing to skip.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58337"></span>58337</td>
+<td class="instruction">LD A,(60790)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58252.html#58347">FightLoop_StoreAction</a> if the fighters are close together.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58340"></span>58340</td>
+<td class="instruction">BIT 2,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58342"></span>58342</td>
+<td class="instruction">JR Z,<a href="58252.html#58347">FightLoop_StoreAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58344"></span>58344</td>
+<td class="instruction">LD C,(IX+2)</td>
+<td class="comment-1" rowspan="1">Fetch the number of close actions, to skip past them.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58347"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">BC</span> holds how many actions to skip, so this gives the chosen one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop_StoreAction</td>
+<td class="address-2"><span id="58347"></span>58347</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="3">Write the chosen action to *<a href="60774.html#60800">Opponent_Action</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58348"></span>58348</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58349"></span>58349</td>
+<td class="instruction">LD (60800),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58352"></span>
+<div class="comments">
+<div class="paragraph">
+Every fifth decision is replaced by walking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58352"></span>58352</td>
+<td class="instruction">LD A,(60782)</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="60774.html#60782">Opponent_WalkCountdown</a> by one, and jump to <a href="58252.html#58371">FightLoop_StartOpponentAction</a> if it isn't zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58355"></span>58355</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58356"></span>58356</td>
+<td class="instruction">LD (60782),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58359"></span>58359</td>
+<td class="instruction">JR NZ,<a href="58252.html#58371">FightLoop_StartOpponentAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58361"></span>58361</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="2">Write 5 to *<a href="60774.html#60782">Opponent_WalkCountdown</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58363"></span>58363</td>
+<td class="instruction">LD (60782),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58366"></span>58366</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="2">Write 128 to *<a href="60774.html#60800">Opponent_Action</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58368"></span>58368</td>
+<td class="instruction">LD (60800),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58371"></span>
+<div class="comments">
+<div class="paragraph">
+The choice is made, so start it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop_StartOpponentAction</td>
+<td class="address-2"><span id="58371"></span>58371</td>
+<td class="instruction">CALL <a href="58618.html">StartOpponentAction</a></td>
+<td class="comment-1" rowspan="1">Call <a href="58618.html">StartOpponentAction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58374"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="58871.html">HoldAction</a>, <a href="58956.html">FinishOpponentAction</a>, <a href="60068.html">PerformUpPunch</a>, <a href="60146.html">PerformUpRightPunch</a>, <a href="60428.html">WalkLeft</a>, <a href="60580.html">WalkRight</a> and <a href="61652.html">PerformFlyingAttack</a>.
+</div>
+<div class="paragraph">
+Now handle the player, in the same way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop_Player</td>
+<td class="address-2"><span id="58374"></span>58374</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="31020.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58378"></span>58378</td>
+<td class="instruction">LD A,(60790)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58252.html#58389">FightLoop_ReadControls</a> if the player isn't busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58381"></span>58381</td>
+<td class="instruction">BIT 1,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58383"></span>58383</td>
+<td class="instruction">JR Z,<a href="58252.html#58389">FightLoop_ReadControls</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58385"></span>58385</td>
+<td class="instruction">LD HL,(60793)</td>
+<td class="comment-1" rowspan="2">Jump to the address held by *<a href="60774.html#60793">Player_Routine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58388"></span>58388</td>
+<td class="instruction">JP (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58389"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="58845.html">FinishPlayerAttack</a>.
+</div>
+<div class="paragraph">
+The player is free, so see what they want to do.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop_ReadControls</td>
+<td class="address-2"><span id="58389"></span>58389</td>
+<td class="instruction">CALL <a href="58457.html">ReadControls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="58457.html">ReadControls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58392"></span>58392</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58252.html#58403">FightLoop_TestLastAction</a> if the controls asked for something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58393"></span>58393</td>
+<td class="instruction">CP 255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58395"></span>58395</td>
+<td class="instruction">JR NZ,<a href="58252.html#58403">FightLoop_TestLastAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58397"></span>58397</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="60774.html#60789">Controls_LastAction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58398"></span>58398</td>
+<td class="instruction">LD (60789),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58401"></span>58401</td>
+<td class="instruction">JR <a href="58252.html#58433">FightLoop_StartPlayerAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58252.html#58433">FightLoop_StartPlayerAction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58403"></span>
+<div class="comments">
+<div class="paragraph">
+An action only starts once, however long the controls are held for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop_TestLastAction</td>
+<td class="address-2"><span id="58403"></span>58403</td>
+<td class="instruction">LD A,(60789)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58252.html#58420">FightLoop_NewAction</a> if nothing was being pressed before.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58406"></span>58406</td>
+<td class="instruction">CP 255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58408"></span>58408</td>
+<td class="instruction">JR Z,<a href="58252.html#58420">FightLoop_NewAction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58410"></span>58410</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="58252.html#58439">FightLoop_Update</a> if this is the same action as before.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58411"></span>58411</td>
+<td class="instruction">JR Z,<a href="58252.html#58439">FightLoop_Update</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58413"></span>
+<div class="comments">
+<div class="paragraph">
+The controls have changed from one action to another. Treat this as if they were let go, so that the new action starts next time around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58413"></span>58413</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="60774.html#60789">Controls_LastAction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58415"></span>58415</td>
+<td class="instruction">LD (60789),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58418"></span>58418</td>
+<td class="instruction">JR <a href="58252.html#58433">FightLoop_StartPlayerAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58252.html#58433">FightLoop_StartPlayerAction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58420"></span>
+<div class="comments">
+<div class="paragraph">
+This is a new action, so look it up in the list for the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop_NewAction</td>
+<td class="address-2"><span id="58420"></span>58420</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Write the action number to *<a href="60774.html#60789">Controls_LastAction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58421"></span>58421</td>
+<td class="instruction">LD (60789),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58424"></span>58424</td>
+<td class="instruction">LD HL,30510</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the entry for this action in <a href="30510.html#30518">Fighter_Oolong_Actions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58427"></span>58427</td>
+<td class="instruction">LD DE,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58430"></span>58430</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58431"></span>58431</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58432"></span>58432</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the action.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58433"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the action, or 255 if there is nothing to start.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop_StartPlayerAction</td>
+<td class="address-2"><span id="58433"></span>58433</td>
+<td class="instruction">LD (60799),A</td>
+<td class="comment-1" rowspan="1">Write the action to *<a href="60774.html#60799">Player_Action</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58436"></span>58436</td>
+<td class="instruction">CALL <a href="58706.html">StartPlayerAction</a></td>
+<td class="comment-1" rowspan="1">Call <a href="58706.html">StartPlayerAction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58439"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="58845.html">FinishPlayerAttack</a>, <a href="58871.html">HoldAction</a>, <a href="58980.html">FinishPlayerAction</a>, <a href="60068.html">PerformUpPunch</a>, <a href="60146.html">PerformUpRightPunch</a>, <a href="60241.html">Crouch</a>, <a href="60428.html">WalkLeft</a> and <a href="60580.html">WalkRight</a>.
+</div>
+<div class="paragraph">
+Update everything, then go round again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FightLoop_Update</td>
+<td class="address-2"><span id="58439"></span>58439</td>
+<td class="instruction">CALL <a href="59004.html">FaceFighters</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59004.html">FaceFighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58442"></span>58442</td>
+<td class="instruction">CALL <a href="60883.html">CheckForHits</a></td>
+<td class="comment-1" rowspan="1">Call <a href="60883.html">CheckForHits</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58445"></span>58445</td>
+<td class="instruction">CALL <a href="59087.html">DrawFighters</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59087.html">DrawFighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58448"></span>58448</td>
+<td class="instruction">CALL <a href="62361.html">PlayFightSounds</a></td>
+<td class="comment-1" rowspan="1">Call <a href="62361.html">PlayFightSounds</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58451"></span>
+<div class="comments">
+<div class="paragraph">
+This is the way out of the loop. When a fighter runs out of energy, <a href="61409.html">HandleHit</a> removes its own return address, so it goes back to <a href="29468.html">StartGame</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58451"></span>58451</td>
+<td class="instruction">CALL <a href="61409.html">HandleHit</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61409.html">HandleHit</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58454"></span>58454</td>
+<td class="instruction">JP <a href="58252.html#58252">FightLoop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58252.html">FightLoop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/asm/43946.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/dec/asm/45734.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/dec/asm/56107.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56062.html">56062</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58252">Map</a></td>
+<td class="next">
+Next: <a href="58457.html">58457</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/E38C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

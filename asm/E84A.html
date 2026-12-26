@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at E84A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at E84A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at E84A" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at E84A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/E84A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/E84A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at E84A",
+"name": "Yie Ar Kung-Fu: Routine at E84A",
+"description": "Yie Ar Kung-Fu: Routine at E84A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/E84A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at E84A"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/E84A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E6CF.html">E6CF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e84a">Map</a></td>
+<td class="next">
+Next: <a href="E86C.html">E86C</a>
+</td>
+</tr>
+</table>
+<div class="description">E84A: Copy Buffer To Screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="E6CF.html">DrawFighters</a>.
+</div>
+<div class="paragraph">
+Copies one of the fighter buffers to the screen, using the stack pointer to read the row addresses. This starts with the last byte of the bottom row, and works backwards.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Fighter buffer</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CopyBufferToScreen</td>
+<td class="address-2"><span id="e84a"></span>E84A</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the last byte of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e84b"></span>E84B</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e84c"></span>E84C</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e84d"></span>E84D</td>
+<td class="instruction">LD ($ED93),SP</td>
+<td class="comment-1" rowspan="1">Write the stack pointer to *<a href="ED66.html#ed93">Stack_Backup</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e851"></span>E851</td>
+<td class="instruction">LD SP,($ED99)</td>
+<td class="comment-1" rowspan="1">Set the stack pointer to the position in <a href="766E.html">Table_ScreenRows</a>, using *<a href="ED66.html#ed99">Row_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e855"></span>E855</td>
+<td class="instruction">LD A,$40</td>
+<td class="comment-1" rowspan="1">Set a counter for 40 rows.</td>
+</tr>
+<tr>
+<td class="asm-label">CopyBufferToScreen_Loop</td>
+<td class="address-2"><span id="e857"></span>E857</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Fetch the screen buffer address of this row, and move up to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e858"></span>E858</td>
+<td class="instruction">LD BC,($ED9B)</td>
+<td class="comment-1" rowspan="4">Add *<a href="ED66.html#ed9b">Fighter_Column</a>, which is the last column for this fighter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e85c"></span>E85C</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e85d"></span>E85D</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e85e"></span>E85E</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e85f"></span>E85F</td>
+<td class="instruction">LD BC,$0008</td>
+<td class="comment-1" rowspan="2">Copy the 08 bytes of the row, from right to left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e862"></span>E862</td>
+<td class="instruction">LDDR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e864"></span>E864</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one and loop back to <a href="E84A.html#e857">CopyBufferToScreen_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e865"></span>E865</td>
+<td class="instruction">JR NZ,<a href="E84A.html#e857">CopyBufferToScreen_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e867"></span>E867</td>
+<td class="instruction">LD SP,($ED93)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer from *<a href="ED66.html#ed93">Stack_Backup</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e86b"></span>E86B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E6CF.html">E6CF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e84a">Map</a></td>
+<td class="next">
+Next: <a href="E86C.html">E86C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/59466.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

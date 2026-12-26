@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at F399</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at F399. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at F399" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at F399. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F399.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F399.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at F399",
+"name": "Yie Ar Kung-Fu: Routine at F399",
+"description": "Yie Ar Kung-Fu: Routine at F399. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F399.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at F399"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F399.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F321.html">F321</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f399">Map</a></td>
+<td class="next">
+Next: <a href="F3C2.html">F3C2</a>
+</td>
+</tr>
+</table>
+<div class="description">F399: Play Fight Sounds</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="E38C.html">FightLoop</a>.
+</div>
+<div class="paragraph">
+Plays any sounds which the fighters have asked for. The game stops while each one plays.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayFightSounds</td>
+<td class="address-2"><span id="f399"></span>F399</td>
+<td class="instruction">LD A,($F320)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F399.html#f3a6">PlayFightSounds_Player</a> if *<a href="F2FD.html#f320">Opponent_Sound</a> isn't set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f39c"></span>F39C</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f39d"></span>F39D</td>
+<td class="instruction">JR Z,<a href="F399.html#f3a6">PlayFightSounds_Player</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f39f"></span>F39F</td>
+<td class="instruction">CALL <a href="F399.html#f3b3">PlayFightSound</a></td>
+<td class="comment-1" rowspan="1">Call <a href="F399.html#f3b3">PlayFightSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3a2"></span>F3A2</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="F2FD.html#f320">Opponent_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3a3"></span>F3A3</td>
+<td class="instruction">LD ($F320),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f3a6"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is finished, so see if the player has a sound too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayFightSounds_Player</td>
+<td class="address-2"><span id="f3a6"></span>F3A6</td>
+<td class="instruction">LD A,($F31F)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="F2FD.html#f31f">Player_Sound</a> isn't set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3a9"></span>F3A9</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3aa"></span>F3AA</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3ab"></span>F3AB</td>
+<td class="instruction">CALL <a href="F399.html#f3b3">PlayFightSound</a></td>
+<td class="comment-1" rowspan="1">Call <a href="F399.html#f3b3">PlayFightSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3ae"></span>F3AE</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="F2FD.html#f31f">Player_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3af"></span>F3AF</td>
+<td class="instruction">LD ($F31F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3b2"></span>F3B2</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f3b3"></span>
+<div class="comments">
+<div class="paragraph">
+Play the sound in <span class="register">A</span>. The code which sets up each one is eight bytes long.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayFightSound</td>
+<td class="address-2"><span id="f3b3"></span>F3B3</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="8">Work out which part of <a href="F3C2.html">Handler_FightSound</a> to use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3b4"></span>F3B4</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3b5"></span>F3B5</td>
+<td class="instruction">SLA E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3b7"></span>F3B7</td>
+<td class="instruction">SLA E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3b9"></span>F3B9</td>
+<td class="instruction">SLA E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3bb"></span>F3BB</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3bd"></span>F3BD</td>
+<td class="instruction">LD HL,$F3C2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3c0"></span>F3C0</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f3c1"></span>F3C1</td>
+<td class="instruction">JP (HL)</td>
+<td class="comment-1" rowspan="1">Jump to it.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F321.html">F321</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f399">Map</a></td>
+<td class="next">
+Next: <a href="F3C2.html">F3C2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/62361.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Game status buffer entry at 792C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Game status buffer entry at 792C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Game status buffer entry at 792C" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Game status buffer entry at 792C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/792C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/792C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Game status buffer entry at 792C",
+"name": "Yie Ar Kung-Fu: Game status buffer entry at 792C",
+"description": "Yie Ar Kung-Fu: Game status buffer entry at 792C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/792C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 792C"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/792C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7898.html">7898</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#792c">Map</a></td>
+<td class="next">
+Next: <a href="7936.html">7936</a>
+</td>
+</tr>
+</table>
+<div class="description">792C: Player State</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Holds the position, frame and flags of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerState</td>
+<td class="address-1"><span id="792c"></span>792C</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="792d"></span>792D</td>
+<td class="instruction">DEFB $3F</td>
+<td class="comment-1" rowspan="1">Vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="792e"></span>792E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Steps left in the jump.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="792f"></span>792F</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Horizontal position before lunging.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7930"></span>7930</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7931"></span>7931</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags: bit 0 is facing left, bit 1 is lunging and bit 7 is attacking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7932"></span>7932</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">00 for the player or 02 for the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7933"></span>7933</td>
+<td class="instruction">DEFW <a href="ED66.html#ed8f">Player_Frame</a></td>
+<td class="comment-1" rowspan="1">Pointer into <a href="ED66.html#edc5">Table_JumpHeights</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7935"></span>7935</td>
+<td class="instruction">DEFB $F8</td>
+<td class="comment-1" rowspan="1">Horizontal speed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/BD82.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7898.html">7898</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#792c">Map</a></td>
+<td class="next">
+Next: <a href="7936.html">7936</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/31020.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

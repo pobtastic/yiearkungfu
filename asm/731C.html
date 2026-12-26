@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 731C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 731C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 731C" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 731C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/731C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/731C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 731C",
+"name": "Yie Ar Kung-Fu: Routine at 731C",
+"description": "Yie Ar Kung-Fu: Routine at 731C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/731C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 731C"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/731C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="731B.html">731B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#731c">Map</a></td>
+<td class="next">
+Next: <a href="7418.html">7418</a>
+</td>
+</tr>
+</table>
+<div class="description">731C: Start Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B81A.html">StartTwoPlayerGame</a>.
+</div>
+<div class="paragraph">
+Sets up both players, then runs each stage in turn and keeps track of the lives, until nobody has any lives left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="731c"></span>
+<div class="comments">
+<div class="paragraph">
+Set up player one. Player one goes first, on stage 01 against the first opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame</td>
+<td class="address-2"><span id="731c"></span>731C</td>
+<td class="instruction">LD HL,$F2FF</td>
+<td class="comment-1" rowspan="6">Write 01 to *<a href="F2FD.html#f2ff">Current_Player</a>, *<a href="F2FD.html#f300">PlayerOne_Stage</a>, *<a href="F2FD.html#f301">PlayerOne_Opponent</a> and *<a href="F2FD.html#f302">PlayerOne_Playing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="731f"></span>731F</td>
+<td class="instruction">LD DE,$F300</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7322"></span>7322</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7323"></span>7323</td>
+<td class="instruction">LD BC,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7326"></span>7326</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7328"></span>7328</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="732a"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#lives">Lives</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="732a"></span>732A</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="2">Write 05 to *<a href="F2FD.html#f303">PlayerOne_Lives</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="732c"></span>732C</td>
+<td class="instruction">LD ($F303),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="732f"></span>732F</td>
+<td class="instruction">LD HL,$F304</td>
+<td class="comment-1" rowspan="5">Clear all seven digits of *<a href="F2FD.html#f304">PlayerOne_Score</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7332"></span>7332</td>
+<td class="instruction">LD DE,$F305</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7335"></span>7335</td>
+<td class="instruction">LD BC,$0006</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7338"></span>7338</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="733a"></span>733A</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="733c"></span>
+<div class="comments">
+<div class="paragraph">
+Player two starts with exactly the same settings.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="733c"></span>733C</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the start of the player one data from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="733d"></span>733D</td>
+<td class="instruction">LD DE,$F30B</td>
+<td class="comment-1" rowspan="3">Copy all 0B bytes of the player one data to *<a href="F2FD.html#f30b">PlayerTwo_Stage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7340"></span>7340</td>
+<td class="instruction">LD C,$0B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7342"></span>7342</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7344"></span>
+<div class="comments">
+<div class="paragraph">
+Every fight starts here, whether it's a new stage or another try at the same one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_FightStage</td>
+<td class="address-2"><span id="7344"></span>7344</td>
+<td class="instruction">CALL <a href="7418.html">PrepareStage</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7418.html">PrepareStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7347"></span>7347</td>
+<td class="instruction">CALL <a href="E38C.html">FightLoop</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E38C.html">FightLoop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="734a"></span>734A</td>
+<td class="instruction">LD A,($F2FD)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#7386">StartGame_LoseLife</a> if *<a href="F2FD.html">GameVariables</a> shows that the player lost.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="734d"></span>734D</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="734e"></span>734E</td>
+<td class="instruction">JR NZ,<a href="731C.html#7386">StartGame_LoseLife</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7350"></span>
+<div class="comments">
+<div class="paragraph">
+The player won, so move them on to the next stage. After the last opponent, they go back to the first one but the stage number keeps on rising.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/stage-won.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/stage-won.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7350"></span>7350</td>
+<td class="instruction">CALL <a href="BA2C.html#ba32">PlayJingle_StageWon</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BA2C.html#ba32">PlayJingle_StageWon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7353"></span>7353</td>
+<td class="instruction">LD A,($F2FF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#7370">StartGame_NextStagePlayerTwo</a> if *<a href="F2FD.html#f2ff">Current_Player</a> isn't player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7356"></span>7356</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7358"></span>7358</td>
+<td class="instruction">JR NZ,<a href="731C.html#7370">StartGame_NextStagePlayerTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="735a"></span>735A</td>
+<td class="instruction">LD A,($F300)</td>
+<td class="comment-1" rowspan="3">Increment *<a href="F2FD.html#f300">PlayerOne_Stage</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="735d"></span>735D</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="735e"></span>735E</td>
+<td class="instruction">LD ($F300),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7361"></span>7361</td>
+<td class="instruction">LD A,($F301)</td>
+<td class="comment-1" rowspan="2">Fetch the next opponent for player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7364"></span>7364</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7365"></span>7365</td>
+<td class="instruction">CP $0A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="731C.html#736b">StartGame_StorePlayerOneOpponent</a> if this isn't past the last opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7367"></span>7367</td>
+<td class="instruction">JR C,<a href="731C.html#736b">StartGame_StorePlayerOneOpponent</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7369"></span>7369</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">Go back to the first opponent.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="736b"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the next opponent for player one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_StorePlayerOneOpponent</td>
+<td class="address-2"><span id="736b"></span>736B</td>
+<td class="instruction">LD ($F301),A</td>
+<td class="comment-1" rowspan="1">Write the opponent to *<a href="F2FD.html#f301">PlayerOne_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="736e"></span>736E</td>
+<td class="instruction">JR <a href="731C.html#7344">StartGame_FightStage</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="731C.html#7344">StartGame_FightStage</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7370"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for player two.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_NextStagePlayerTwo</td>
+<td class="address-2"><span id="7370"></span>7370</td>
+<td class="instruction">LD A,($F30B)</td>
+<td class="comment-1" rowspan="3">Increment *<a href="F2FD.html#f30b">PlayerTwo_Stage</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7373"></span>7373</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7374"></span>7374</td>
+<td class="instruction">LD ($F30B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7377"></span>7377</td>
+<td class="instruction">LD A,($F30C)</td>
+<td class="comment-1" rowspan="2">Fetch the next opponent for player two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="737a"></span>737A</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="737b"></span>737B</td>
+<td class="instruction">CP $0A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="731C.html#7381">StartGame_StorePlayerTwoOpponent</a> if this isn't past the last opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="737d"></span>737D</td>
+<td class="instruction">JR C,<a href="731C.html#7381">StartGame_StorePlayerTwoOpponent</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="737f"></span>737F</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">Go back to the first opponent.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7381"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the next opponent for player two.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_StorePlayerTwoOpponent</td>
+<td class="address-2"><span id="7381"></span>7381</td>
+<td class="instruction">LD ($F30C),A</td>
+<td class="comment-1" rowspan="1">Write the opponent to *<a href="F2FD.html#f30c">PlayerTwo_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7384"></span>7384</td>
+<td class="instruction">JR <a href="731C.html#7344">StartGame_FightStage</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="731C.html#7344">StartGame_FightStage</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7386"></span>
+<div class="comments">
+<div class="paragraph">
+The player lost the fight, so they lose a life.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/life-lost.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/life-lost.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_LoseLife</td>
+<td class="address-2"><span id="7386"></span>7386</td>
+<td class="instruction">CALL <a href="BA2C.html#ba38">PlayJingle_LifeLost</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BA2C.html#ba38">PlayJingle_LifeLost</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7389"></span>7389</td>
+<td class="instruction">LD A,($F2FF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#7398">StartGame_LoseLifePlayerTwo</a> if *<a href="F2FD.html#f2ff">Current_Player</a> isn't player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="738c"></span>738C</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="738e"></span>738E</td>
+<td class="instruction">JR NZ,<a href="731C.html#7398">StartGame_LoseLifePlayerTwo</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7390"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#infinite_lives">Infinite Lives</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7390"></span>7390</td>
+<td class="instruction">LD A,($F303)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#73bf">StartGame_StorePlayerOneLives</a> if player one still has any lives left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7393"></span>7393</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7394"></span>7394</td>
+<td class="instruction">JR NZ,<a href="731C.html#73bf">StartGame_StorePlayerOneLives</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7396"></span>7396</td>
+<td class="instruction">JR <a href="731C.html#739e">StartGame_PlayerOut</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="731C.html#739e">StartGame_PlayerOut</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7398"></span>
+<div class="comments">
+<div class="paragraph">
+Take a life from player two instead.
+</div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#infinite_lives">Infinite Lives</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_LoseLifePlayerTwo</td>
+<td class="address-2"><span id="7398"></span>7398</td>
+<td class="instruction">LD A,($F30E)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#73c4">StartGame_StorePlayerTwoLives</a> if player two still has any lives left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="739b"></span>739B</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="739c"></span>739C</td>
+<td class="instruction">JR NZ,<a href="731C.html#73c4">StartGame_StorePlayerTwoLives</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="739e"></span>
+<div class="comments">
+<div class="paragraph">
+That was the last life, so the game is over for this player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_PlayerOut</td>
+<td class="address-2"><span id="739e"></span>739E</td>
+<td class="instruction">LD A,($F2FF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#73ae">StartGame_PlayerTwoOut</a> if *<a href="F2FD.html#f2ff">Current_Player</a> isn't player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73a1"></span>73A1</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73a3"></span>73A3</td>
+<td class="instruction">JR NZ,<a href="731C.html#73ae">StartGame_PlayerTwoOut</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73a5"></span>73A5</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="F2FD.html#f302">PlayerOne_Playing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73a6"></span>73A6</td>
+<td class="instruction">LD ($F302),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73a9"></span>73A9</td>
+<td class="instruction">CALL <a href="731C.html#73b7">Print_GameOver</a></td>
+<td class="comment-1" rowspan="1">Call <a href="731C.html#73b7">Print_GameOver</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73ac"></span>73AC</td>
+<td class="instruction">JR <a href="731C.html#73ed">StartGame_TestGameOver</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="731C.html#73ed">StartGame_TestGameOver</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="73ae"></span>
+<div class="comments">
+<div class="paragraph">
+Player two is out of the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_PlayerTwoOut</td>
+<td class="address-2"><span id="73ae"></span>73AE</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="F2FD.html#f30d">PlayerTwo_Playing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73af"></span>73AF</td>
+<td class="instruction">LD ($F30D),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73b2"></span>73B2</td>
+<td class="instruction">CALL <a href="731C.html#73b7">Print_GameOver</a></td>
+<td class="comment-1" rowspan="1">Call <a href="731C.html#73b7">Print_GameOver</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73b5"></span>73B5</td>
+<td class="instruction">JR <a href="731C.html#73ed">StartGame_TestGameOver</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="731C.html#73ed">StartGame_TestGameOver</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="73b7"></span>
+<div class="comments">
+<div class="paragraph">
+Tell the player that their game is over. In a two player game, this makes it clear which of them is out.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="game-over" src="../images/scr/game-over.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_GameOver</td>
+<td class="address-2"><span id="73b7"></span>73B7</td>
+<td class="instruction">LD A,$15</td>
+<td class="comment-1" rowspan="2">Print <a href="AD42.html#ae3d">Messaging_GameOver</a> using <a href="B8F0.html">PrintTableMessage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73b9"></span>73B9</td>
+<td class="instruction">CALL <a href="B8F0.html">PrintTableMessage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73bc"></span>73BC</td>
+<td class="instruction">JP <a href="7418.html#743a">PrintPlayer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7418.html#743a">PrintPlayer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="73bf"></span>
+<div class="comments">
+<div class="paragraph">
+Player one can carry on, so keep the new number of lives.
+</div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#infinite_lives_alt">Infinite Lives (alt)</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_StorePlayerOneLives</td>
+<td class="address-2"><span id="73bf"></span>73BF</td>
+<td class="instruction">LD ($F303),A</td>
+<td class="comment-1" rowspan="1">Write the remaining lives to *<a href="F2FD.html#f303">PlayerOne_Lives</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73c2"></span>73C2</td>
+<td class="instruction">JR <a href="731C.html#73c7">StartGame_SwapPlayers</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="731C.html#73c7">StartGame_SwapPlayers</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="73c4"></span>
+<div class="comments">
+<div class="paragraph">
+Player two can carry on, so keep the new number of lives.
+</div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#infinite_lives_alt">Infinite Lives (alt)</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_StorePlayerTwoLives</td>
+<td class="address-2"><span id="73c4"></span>73C4</td>
+<td class="instruction">LD ($F30E),A</td>
+<td class="comment-1" rowspan="1">Write the remaining lives to *<a href="F2FD.html#f30e">PlayerTwo_Lives</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="73c7"></span>
+<div class="comments">
+<div class="paragraph">
+Players take turns, swapping over each time one of them loses a life. A player who is out of the game is skipped.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_SwapPlayers</td>
+<td class="address-2"><span id="73c7"></span>73C7</td>
+<td class="instruction">LD A,($F2FE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#7344">StartGame_FightStage</a> if this is a one player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73ca"></span>73CA</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73cc"></span>73CC</td>
+<td class="instruction">JP Z,<a href="731C.html#7344">StartGame_FightStage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73cf"></span>73CF</td>
+<td class="instruction">LD A,($F2FF)</td>
+<td class="comment-1" rowspan="3">Switch *<a href="F2FD.html#f2ff">Current_Player</a> to the other player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73d2"></span>73D2</td>
+<td class="instruction">XOR %00000011</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73d4"></span>73D4</td>
+<td class="instruction">LD ($F2FF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73d7"></span>73D7</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="2">Jump to <a href="731C.html#73e4">StartGame_TestPlayerTwo</a> if it's now the turn of player two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73d9"></span>73D9</td>
+<td class="instruction">JR NZ,<a href="731C.html#73e4">StartGame_TestPlayerTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73db"></span>73DB</td>
+<td class="instruction">LD A,($F302)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#7344">StartGame_FightStage</a> if player one is still in the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73de"></span>73DE</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73df"></span>73DF</td>
+<td class="instruction">JP NZ,<a href="731C.html#7344">StartGame_FightStage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73e2"></span>73E2</td>
+<td class="instruction">JR <a href="731C.html#73c7">StartGame_SwapPlayers</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="731C.html#73c7">StartGame_SwapPlayers</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="73e4"></span>
+<div class="comments">
+<div class="paragraph">
+It's the turn of player two, as long as they're still in the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_TestPlayerTwo</td>
+<td class="address-2"><span id="73e4"></span>73E4</td>
+<td class="instruction">LD A,($F30D)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#7344">StartGame_FightStage</a> if player two is still in the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73e7"></span>73E7</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73e8"></span>73E8</td>
+<td class="instruction">JP NZ,<a href="731C.html#7344">StartGame_FightStage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73eb"></span>73EB</td>
+<td class="instruction">JR <a href="731C.html#73c7">StartGame_SwapPlayers</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="731C.html#73c7">StartGame_SwapPlayers</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="73ed"></span>
+<div class="comments">
+<div class="paragraph">
+Somebody has just run out of lives, so see if there's anyone left to play.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_TestGameOver</td>
+<td class="address-2"><span id="73ed"></span>73ED</td>
+<td class="instruction">LD A,($F2FE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#73fa">StartGame_FindRemainingPlayer</a> if *<a href="F2FD.html#f2fe">Number_Players</a> isn't 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73f0"></span>73F0</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73f2"></span>73F2</td>
+<td class="instruction">JR NZ,<a href="731C.html#73fa">StartGame_FindRemainingPlayer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73f4"></span>73F4</td>
+<td class="instruction">CALL <a href="7635.html">UpdateHighScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7635.html">UpdateHighScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73f7"></span>73F7</td>
+<td class="instruction">JP <a href="B7AA.html">TitleScreen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B7AA.html">TitleScreen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="73fa"></span>
+<div class="comments">
+<div class="paragraph">
+In a two player game, the other player carries on alone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_FindRemainingPlayer</td>
+<td class="address-2"><span id="73fa"></span>73FA</td>
+<td class="instruction">LD A,($F302)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#740c">StartGame_SelectPlayerOne</a> if player one is still in the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73fd"></span>73FD</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="73fe"></span>73FE</td>
+<td class="instruction">JR NZ,<a href="731C.html#740c">StartGame_SelectPlayerOne</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7400"></span>7400</td>
+<td class="instruction">LD A,($F30D)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="731C.html#7410">StartGame_SelectPlayerTwo</a> if player two is still in the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7403"></span>7403</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7404"></span>7404</td>
+<td class="instruction">JR NZ,<a href="731C.html#7410">StartGame_SelectPlayerTwo</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7406"></span>7406</td>
+<td class="instruction">CALL <a href="7635.html">UpdateHighScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7635.html">UpdateHighScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7409"></span>7409</td>
+<td class="instruction">JP <a href="B7AA.html">TitleScreen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B7AA.html">TitleScreen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="740c"></span>
+<div class="comments">
+<div class="paragraph">
+Only player one is left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_SelectPlayerOne</td>
+<td class="address-2"><span id="740c"></span>740C</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">Select player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="740e"></span>740E</td>
+<td class="instruction">JR <a href="731C.html#7412">StartGame_StorePlayer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="731C.html#7412">StartGame_StorePlayer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7410"></span>
+<div class="comments">
+<div class="paragraph">
+Only player two is left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_SelectPlayerTwo</td>
+<td class="address-2"><span id="7410"></span>7410</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Select player two.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7412"></span>
+<div class="comments">
+<div class="paragraph">
+This player takes every turn from now on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartGame_StorePlayer</td>
+<td class="address-2"><span id="7412"></span>7412</td>
+<td class="instruction">LD ($F2FF),A</td>
+<td class="comment-1" rowspan="1">Write the player to *<a href="F2FD.html#f2ff">Current_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7415"></span>7415</td>
+<td class="instruction">JP <a href="731C.html#7344">StartGame_FightStage</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="731C.html#7344">StartGame_FightStage</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/ABAA.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/bank7/F3F0.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/asm/B203.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/asm/DB2B.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="731B.html">731B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#731c">Map</a></td>
+<td class="next">
+Next: <a href="7418.html">7418</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/29468.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

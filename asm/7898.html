@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Data at 7898</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Data at 7898. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Data at 7898" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Data at 7898. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7898.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7898.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Data at 7898",
+"name": "Yie Ar Kung-Fu: Data at 7898",
+"description": "Yie Ar Kung-Fu: Data at 7898. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7898.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 7898"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7898.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="786C.html">786C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7898">Map</a></td>
+<td class="next">
+Next: <a href="792C.html">792C</a>
+</td>
+</tr>
+</table>
+<div class="description">7898: Table: Fighter Frames</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Pointers to the graphics for every fighter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7898"></span>
+<div class="comments">
+<div class="paragraph">
+Oolong.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_FighterFrames</td>
+<td class="address-1"><span id="7898"></span>7898</td>
+<td class="instruction">DEFW <a href="8000.html">Graphics_Oolong</a></td>
+<td class="comment-1" rowspan="1">Frame 00: <a href="8000.html">Graphics_Oolong</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="789a"></span>789A</td>
+<td class="instruction">DEFW <a href="8000.html#8175">Graphics_Oolong_FrameOne</a></td>
+<td class="comment-1" rowspan="1">Frame 01: <a href="8000.html#8175">Graphics_Oolong_FrameOne</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="789c"></span>789C</td>
+<td class="instruction">DEFW <a href="8000.html#82ea">Graphics_Oolong_FrameTwo</a></td>
+<td class="comment-1" rowspan="1">Frame 02: <a href="8000.html#82ea">Graphics_Oolong_FrameTwo</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="789e"></span>789E</td>
+<td class="instruction">DEFW <a href="8000.html#83c9">Graphics_Oolong_FrameThree</a></td>
+<td class="comment-1" rowspan="1">Frame 03: <a href="8000.html#83c9">Graphics_Oolong_FrameThree</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78a0"></span>78A0</td>
+<td class="instruction">DEFW <a href="8000.html#849e">Graphics_Oolong_FrameFour</a></td>
+<td class="comment-1" rowspan="1">Frame 04: <a href="8000.html#849e">Graphics_Oolong_FrameFour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78a2"></span>78A2</td>
+<td class="instruction">DEFW <a href="8000.html#85a5">Graphics_Oolong_FrameFive</a></td>
+<td class="comment-1" rowspan="1">Frame 05: <a href="8000.html#85a5">Graphics_Oolong_FrameFive</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78a4"></span>78A4</td>
+<td class="instruction">DEFW <a href="8000.html#86ac">Graphics_Oolong_FrameSix</a></td>
+<td class="comment-1" rowspan="1">Frame 06: <a href="8000.html#86ac">Graphics_Oolong_FrameSix</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78a6"></span>78A6</td>
+<td class="instruction">DEFW <a href="8000.html#87e5">Graphics_Oolong_FrameSeven</a></td>
+<td class="comment-1" rowspan="1">Frame 07: <a href="8000.html#87e5">Graphics_Oolong_FrameSeven</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78a8"></span>78A8</td>
+<td class="instruction">DEFW <a href="8000.html#8978">Graphics_Oolong_FrameEight</a></td>
+<td class="comment-1" rowspan="1">Frame 08: <a href="8000.html#8978">Graphics_Oolong_FrameEight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78aa"></span>78AA</td>
+<td class="instruction">DEFW <a href="8000.html#8abb">Graphics_Oolong_FrameNine</a></td>
+<td class="comment-1" rowspan="1">Frame 09: <a href="8000.html#8abb">Graphics_Oolong_FrameNine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78ac"></span>78AC</td>
+<td class="instruction">DEFW <a href="8000.html#8c30">Graphics_Oolong_FrameTen</a></td>
+<td class="comment-1" rowspan="1">Frame 0A: <a href="8000.html#8c30">Graphics_Oolong_FrameTen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78ae"></span>78AE</td>
+<td class="instruction">DEFW <a href="8000.html#8d69">Graphics_Oolong_FrameEleven</a></td>
+<td class="comment-1" rowspan="1">Frame 0B: <a href="8000.html#8d69">Graphics_Oolong_FrameEleven</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78b0"></span>78B0</td>
+<td class="instruction">DEFW <a href="8000.html#8ec0">Graphics_Oolong_FrameTwelve</a></td>
+<td class="comment-1" rowspan="1">Frame 0C: <a href="8000.html#8ec0">Graphics_Oolong_FrameTwelve</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78b2"></span>78B2</td>
+<td class="instruction">DEFW <a href="8000.html#8fe5">Graphics_Oolong_FrameThirteen</a></td>
+<td class="comment-1" rowspan="1">Frame 0D: <a href="8000.html#8fe5">Graphics_Oolong_FrameThirteen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78b4"></span>78B4</td>
+<td class="instruction">DEFW <a href="8000.html#9164">Graphics_Oolong_FrameFourteen</a></td>
+<td class="comment-1" rowspan="1">Frame 0E: <a href="8000.html#9164">Graphics_Oolong_FrameFourteen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78b6"></span>78B6</td>
+<td class="instruction">DEFW <a href="8000.html#929d">Graphics_Oolong_FrameFifteen</a></td>
+<td class="comment-1" rowspan="1">Frame 0F: <a href="8000.html#929d">Graphics_Oolong_FrameFifteen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78b8"></span>78B8</td>
+<td class="instruction">DEFW <a href="8000.html#93fe">Graphics_Oolong_FrameSixteen</a></td>
+<td class="comment-1" rowspan="1">Frame 10: <a href="8000.html#93fe">Graphics_Oolong_FrameSixteen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78ba"></span>78BA</td>
+<td class="instruction">DEFW <a href="8000.html#957d">Graphics_Oolong_FrameSeventeen</a></td>
+<td class="comment-1" rowspan="1">Frame 11: <a href="8000.html#957d">Graphics_Oolong_FrameSeventeen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78bc"></span>78BC</td>
+<td class="instruction">DEFW <a href="8000.html#9710">Graphics_Oolong_FrameEighteen</a></td>
+<td class="comment-1" rowspan="1">Frame 12: <a href="8000.html#9710">Graphics_Oolong_FrameEighteen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78be"></span>78BE</td>
+<td class="instruction">DEFW <a href="8000.html#9885">Graphics_Oolong_FrameNineteen</a></td>
+<td class="comment-1" rowspan="1">Frame 13: <a href="8000.html#9885">Graphics_Oolong_FrameNineteen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78c0"></span>78C0</td>
+<td class="instruction">DEFW <a href="8000.html#99c8">Graphics_Oolong_FrameTwenty</a></td>
+<td class="comment-1" rowspan="1">Frame 14: <a href="8000.html#99c8">Graphics_Oolong_FrameTwenty</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78c2"></span>78C2</td>
+<td class="instruction">DEFW <a href="8000.html#9b87">Graphics_Oolong_FrameTwentyOne</a></td>
+<td class="comment-1" rowspan="1">Frame 15: <a href="8000.html#9b87">Graphics_Oolong_FrameTwentyOne</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="78c4"></span>
+<div class="comments">
+<div class="paragraph">
+Buchu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Frames_Buchu</td>
+<td class="address-1"><span id="78c4"></span>78C4</td>
+<td class="instruction">DEFW <a href="9CB6.html">Graphics_Buchu</a></td>
+<td class="comment-1" rowspan="1">Frame 00: <a href="9CB6.html">Graphics_Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78c6"></span>78C6</td>
+<td class="instruction">DEFW <a href="9CB6.html#9e8f">Graphics_Buchu_FrameOne</a></td>
+<td class="comment-1" rowspan="1">Frame 01: <a href="9CB6.html#9e8f">Graphics_Buchu_FrameOne</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78c8"></span>78C8</td>
+<td class="instruction">DEFW <a href="9CB6.html#a068">Graphics_Buchu_FrameTwo</a></td>
+<td class="comment-1" rowspan="1">Frame 02: <a href="9CB6.html#a068">Graphics_Buchu_FrameTwo</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78ca"></span>78CA</td>
+<td class="instruction">DEFW <a href="9CB6.html#a151">Graphics_Buchu_FrameThree</a></td>
+<td class="comment-1" rowspan="1">Frame 03: <a href="9CB6.html#a151">Graphics_Buchu_FrameThree</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78cc"></span>78CC</td>
+<td class="instruction">DEFW <a href="9CB6.html#a32a">Graphics_Buchu_FrameFour</a></td>
+<td class="comment-1" rowspan="1">Frame 04: <a href="9CB6.html#a32a">Graphics_Buchu_FrameFour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78ce"></span>78CE</td>
+<td class="instruction">DEFW <a href="9CB6.html#a46d">Graphics_Buchu_FrameFive</a></td>
+<td class="comment-1" rowspan="1">Frame 05: <a href="9CB6.html#a46d">Graphics_Buchu_FrameFive</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="78d0"></span>
+<div class="comments">
+<div class="paragraph">
+Star.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Frames_Star</td>
+<td class="address-1"><span id="78d0"></span>78D0</td>
+<td class="instruction">DEFW <a href="A560.html">Graphics_Star</a></td>
+<td class="comment-1" rowspan="1">Frame 00: <a href="A560.html">Graphics_Star</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78d2"></span>78D2</td>
+<td class="instruction">DEFW <a href="A560.html#a6d5">Graphics_Star_FrameOne</a></td>
+<td class="comment-1" rowspan="1">Frame 01: <a href="A560.html#a6d5">Graphics_Star_FrameOne</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78d4"></span>78D4</td>
+<td class="instruction">DEFW <a href="A560.html#a84a">Graphics_Star_FrameTwo</a></td>
+<td class="comment-1" rowspan="1">Frame 02: <a href="A560.html#a84a">Graphics_Star_FrameTwo</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78d6"></span>78D6</td>
+<td class="instruction">DEFW <a href="A560.html#a8f7">Graphics_Star_FrameThree</a></td>
+<td class="comment-1" rowspan="1">Frame 03: <a href="A560.html#a8f7">Graphics_Star_FrameThree</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78d8"></span>78D8</td>
+<td class="instruction">DEFW <a href="A560.html#aa6c">Graphics_Star_FrameFour</a></td>
+<td class="comment-1" rowspan="1">Frame 04: <a href="A560.html#aa6c">Graphics_Star_FrameFour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78da"></span>78DA</td>
+<td class="instruction">DEFW <a href="A560.html#abcd">Graphics_Star_FrameFive</a></td>
+<td class="comment-1" rowspan="1">Frame 05: <a href="A560.html#abcd">Graphics_Star_FrameFive</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78dc"></span>78DC</td>
+<td class="instruction">DEFW <a href="AD42.html">Table_Messaging</a></td>
+<td class="comment-1" rowspan="1">Frame 06 isn't used. <a href="AD42.html">Table_Messaging</a> isn't a graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78de"></span>78DE</td>
+<td class="instruction">DEFW <a href="AE8F.html">Graphics_StarLowThrow</a></td>
+<td class="comment-1" rowspan="1">Frame 07: <a href="AE8F.html">Graphics_StarLowThrow</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="78e0"></span>
+<div class="comments">
+<div class="paragraph">
+Nuncha.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Frames_Nuncha</td>
+<td class="address-1"><span id="78e0"></span>78E0</td>
+<td class="instruction">DEFW <a href="AFB4.html">Graphics_Nuncha</a></td>
+<td class="comment-1" rowspan="1">Frame 00: <a href="AFB4.html">Graphics_Nuncha</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78e2"></span>78E2</td>
+<td class="instruction">DEFW <a href="AFB4.html#b133">Graphics_Nuncha_FrameOne</a></td>
+<td class="comment-1" rowspan="1">Frame 01: <a href="AFB4.html#b133">Graphics_Nuncha_FrameOne</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78e4"></span>78E4</td>
+<td class="instruction">DEFW <a href="AFB4.html#b2b2">Graphics_Nuncha_FrameTwo</a></td>
+<td class="comment-1" rowspan="1">Frame 02: <a href="AFB4.html#b2b2">Graphics_Nuncha_FrameTwo</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78e6"></span>78E6</td>
+<td class="instruction">DEFW <a href="AFB4.html#b391">Graphics_Nuncha_FrameThree</a></td>
+<td class="comment-1" rowspan="1">Frame 03: <a href="AFB4.html#b391">Graphics_Nuncha_FrameThree</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78e8"></span>78E8</td>
+<td class="instruction">DEFW <a href="AFB4.html#b538">Graphics_Nuncha_FrameFour</a></td>
+<td class="comment-1" rowspan="1">Frame 04: <a href="AFB4.html#b538">Graphics_Nuncha_FrameFour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78ea"></span>78EA</td>
+<td class="instruction">DEFW <a href="AFB4.html#b653">Graphics_Nuncha_FrameFive</a></td>
+<td class="comment-1" rowspan="1">Frame 05: <a href="AFB4.html#b653">Graphics_Nuncha_FrameFive</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78ec"></span>78EC</td>
+<td class="instruction">DEFW <a href="B7AA.html">TitleScreen</a></td>
+<td class="comment-1" rowspan="1">Frame 06 isn't used. <a href="B7AA.html">TitleScreen</a> isn't a graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78ee"></span>78EE</td>
+<td class="instruction">DEFW $B915</td>
+<td class="comment-1" rowspan="1">Frame 07 isn't used. <a href="B8F6.html">B915</a> isn't a graphic.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="78f0"></span>
+<div class="comments">
+<div class="paragraph">
+Pole.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Frames_Pole</td>
+<td class="address-1"><span id="78f0"></span>78F0</td>
+<td class="instruction">DEFW <a href="BA80.html">Graphics_Pole</a></td>
+<td class="comment-1" rowspan="1">Frame 00: <a href="BA80.html">Graphics_Pole</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78f2"></span>78F2</td>
+<td class="instruction">DEFW <a href="BA80.html#bbf5">Graphics_Pole_FrameOne</a></td>
+<td class="comment-1" rowspan="1">Frame 01: <a href="BA80.html#bbf5">Graphics_Pole_FrameOne</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78f4"></span>78F4</td>
+<td class="instruction">DEFW <a href="BA80.html#bd6a">Graphics_Pole_FrameTwo</a></td>
+<td class="comment-1" rowspan="1">Frame 02: <a href="BA80.html#bd6a">Graphics_Pole_FrameTwo</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78f6"></span>78F6</td>
+<td class="instruction">DEFW <a href="BA80.html#be3f">Graphics_Pole_FrameThree</a></td>
+<td class="comment-1" rowspan="1">Frame 03: <a href="BA80.html#be3f">Graphics_Pole_FrameThree</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78f8"></span>78F8</td>
+<td class="instruction">DEFW <a href="BA80.html#bfb4">Graphics_Pole_FrameFour</a></td>
+<td class="comment-1" rowspan="1">Frame 04: <a href="BA80.html#bfb4">Graphics_Pole_FrameFour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78fa"></span>78FA</td>
+<td class="instruction">DEFW <a href="BA80.html#c12b">Graphics_Pole_FrameFive</a></td>
+<td class="comment-1" rowspan="1">Frame 05: <a href="BA80.html#c12b">Graphics_Pole_FrameFive</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="78fc"></span>
+<div class="comments">
+<div class="paragraph">
+Club.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Frames_Club</td>
+<td class="address-1"><span id="78fc"></span>78FC</td>
+<td class="instruction">DEFW <a href="C2EA.html">Graphics_Club</a></td>
+<td class="comment-1" rowspan="1">Frame 00: <a href="C2EA.html">Graphics_Club</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78fe"></span>78FE</td>
+<td class="instruction">DEFW <a href="C2EA.html#c45f">Graphics_Club_FrameOne</a></td>
+<td class="comment-1" rowspan="1">Frame 01: <a href="C2EA.html#c45f">Graphics_Club_FrameOne</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7900"></span>7900</td>
+<td class="instruction">DEFW <a href="C2EA.html#c5d4">Graphics_Club_FrameTwo</a></td>
+<td class="comment-1" rowspan="1">Frame 02: <a href="C2EA.html#c5d4">Graphics_Club_FrameTwo</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7902"></span>7902</td>
+<td class="instruction">DEFW <a href="C2EA.html#c6b3">Graphics_Club_FrameThree</a></td>
+<td class="comment-1" rowspan="1">Frame 03: <a href="C2EA.html#c6b3">Graphics_Club_FrameThree</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7904"></span>7904</td>
+<td class="instruction">DEFW <a href="C2EA.html#c836">Graphics_Club_FrameFour</a></td>
+<td class="comment-1" rowspan="1">Frame 04: <a href="C2EA.html#c836">Graphics_Club_FrameFour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7906"></span>7906</td>
+<td class="instruction">DEFW <a href="C2EA.html#c979">Graphics_Club_FrameFive</a></td>
+<td class="comment-1" rowspan="1">Frame 05: <a href="C2EA.html#c979">Graphics_Club_FrameFive</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7908"></span>
+<div class="comments">
+<div class="paragraph">
+Fan.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Frames_Fan</td>
+<td class="address-1"><span id="7908"></span>7908</td>
+<td class="instruction">DEFW <a href="CA9E.html">Graphics_Fan</a></td>
+<td class="comment-1" rowspan="1">Frame 00: <a href="CA9E.html">Graphics_Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="790a"></span>790A</td>
+<td class="instruction">DEFW <a href="CA9E.html#cc13">Graphics_Fan_FrameOne</a></td>
+<td class="comment-1" rowspan="1">Frame 01: <a href="CA9E.html#cc13">Graphics_Fan_FrameOne</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="790c"></span>790C</td>
+<td class="instruction">DEFW <a href="CA9E.html#cd88">Graphics_Fan_FrameTwo</a></td>
+<td class="comment-1" rowspan="1">Frame 02: <a href="CA9E.html#cd88">Graphics_Fan_FrameTwo</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="790e"></span>790E</td>
+<td class="instruction">DEFW <a href="CA9E.html#ce2b">Graphics_Fan_FrameThree</a></td>
+<td class="comment-1" rowspan="1">Frame 03: <a href="CA9E.html#ce2b">Graphics_Fan_FrameThree</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7910"></span>7910</td>
+<td class="instruction">DEFW <a href="CA9E.html#cfa0">Graphics_Fan_FrameFour</a></td>
+<td class="comment-1" rowspan="1">Frame 04: <a href="CA9E.html#cfa0">Graphics_Fan_FrameFour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7912"></span>7912</td>
+<td class="instruction">DEFW <a href="CA9E.html#d115">Graphics_Fan_FrameFive</a></td>
+<td class="comment-1" rowspan="1">Frame 05: <a href="CA9E.html#d115">Graphics_Fan_FrameFive</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7914"></span>
+<div class="comments">
+<div class="paragraph">
+Sword.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Frames_Sword</td>
+<td class="address-1"><span id="7914"></span>7914</td>
+<td class="instruction">DEFW <a href="D28A.html">Graphics_Sword</a></td>
+<td class="comment-1" rowspan="1">Frame 00: <a href="D28A.html">Graphics_Sword</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7916"></span>7916</td>
+<td class="instruction">DEFW <a href="D28A.html#d409">Graphics_Sword_FrameOne</a></td>
+<td class="comment-1" rowspan="1">Frame 01: <a href="D28A.html#d409">Graphics_Sword_FrameOne</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7918"></span>7918</td>
+<td class="instruction">DEFW <a href="D28A.html#d588">Graphics_Sword_FrameTwo</a></td>
+<td class="comment-1" rowspan="1">Frame 02: <a href="D28A.html#d588">Graphics_Sword_FrameTwo</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="791a"></span>791A</td>
+<td class="instruction">DEFW <a href="D28A.html#d65d">Graphics_Sword_FrameThree</a></td>
+<td class="comment-1" rowspan="1">Frame 03: <a href="D28A.html#d65d">Graphics_Sword_FrameThree</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="791c"></span>791C</td>
+<td class="instruction">DEFW <a href="D28A.html#d804">Graphics_Sword_FrameFour</a></td>
+<td class="comment-1" rowspan="1">Frame 04: <a href="D28A.html#d804">Graphics_Sword_FrameFour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="791e"></span>791E</td>
+<td class="instruction">DEFW <a href="D28A.html#d987">Graphics_Sword_FrameFive</a></td>
+<td class="comment-1" rowspan="1">Frame 05: <a href="D28A.html#d987">Graphics_Sword_FrameFive</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7920"></span>
+<div class="comments">
+<div class="paragraph">
+Tonfun.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Frames_Tonfun</td>
+<td class="address-1"><span id="7920"></span>7920</td>
+<td class="instruction">DEFW <a href="DAFE.html">Graphics_Tonfun</a></td>
+<td class="comment-1" rowspan="1">Frame 00: <a href="DAFE.html">Graphics_Tonfun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7922"></span>7922</td>
+<td class="instruction">DEFW <a href="DAFE.html#dc87">Graphics_Tonfun_FrameOne</a></td>
+<td class="comment-1" rowspan="1">Frame 01: <a href="DAFE.html#dc87">Graphics_Tonfun_FrameOne</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7924"></span>7924</td>
+<td class="instruction">DEFW <a href="DAFE.html#de10">Graphics_Tonfun_FrameTwo</a></td>
+<td class="comment-1" rowspan="1">Frame 02: <a href="DAFE.html#de10">Graphics_Tonfun_FrameTwo</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7926"></span>7926</td>
+<td class="instruction">DEFW <a href="DAFE.html#dee5">Graphics_Tonfun_FrameThree</a></td>
+<td class="comment-1" rowspan="1">Frame 03: <a href="DAFE.html#dee5">Graphics_Tonfun_FrameThree</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7928"></span>7928</td>
+<td class="instruction">DEFW <a href="DAFE.html#e06e">Graphics_Tonfun_FrameFour</a></td>
+<td class="comment-1" rowspan="1">Frame 04: <a href="DAFE.html#e06e">Graphics_Tonfun_FrameFour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="792a"></span>792A</td>
+<td class="instruction">DEFW <a href="DAFE.html#e209">Graphics_Tonfun_FrameFive</a></td>
+<td class="comment-1" rowspan="1">Frame 05: <a href="DAFE.html#e209">Graphics_Tonfun_FrameFive</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/BC8A.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/asm/BCD9.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="786C.html">786C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7898">Map</a></td>
+<td class="next">
+Next: <a href="792C.html">792C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/30872.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

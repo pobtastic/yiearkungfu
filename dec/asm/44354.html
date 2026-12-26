@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Text at 44354</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Text at 44354. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Text at 44354" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Text at 44354. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/44354.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/44354.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Text at 44354",
+"name": "Yie Ar Kung-Fu: Text at 44354",
+"description": "Yie Ar Kung-Fu: Text at 44354. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/44354.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Text at 44354"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/44354.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-t">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Messages</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42336.html">42336</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44354">Map</a></td>
+<td class="next">
+Next: <a href="44652.html">44652</a>
+</td>
+</tr>
+</table>
+<div class="description">44354: Table: Messaging</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The messages printed by <a href="47344.html">PrintTableMessage</a>. Bit 7 is set on the last character of each one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_Messaging</td>
+<td class="address-1"><span id="44354"></span>44354</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">None.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44355"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 0.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_1UpStart</td>
+<td class="address-1"><span id="44355"></span>44355</td>
+<td class="instruction">DEFB 22,6,4</td>
+<td class="comment-1" rowspan="1">PRINT AT: 6, 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44358"></span>44358</td>
+<td class="instruction">DEFM "1  ONE PLAYER STAR","T"+128</td>
+<td class="comment-1" rowspan="1">"1  ONE PLAYER START".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44377"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_2UpStart</td>
+<td class="address-1"><span id="44377"></span>44377</td>
+<td class="instruction">DEFB 22,8,4</td>
+<td class="comment-1" rowspan="1">PRINT AT: 8, 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44380"></span>44380</td>
+<td class="instruction">DEFM "2  TWO PLAYER STAR","T"+128</td>
+<td class="comment-1" rowspan="1">"2  TWO PLAYER START".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44399"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Keyboard</td>
+<td class="address-1"><span id="44399"></span>44399</td>
+<td class="instruction">DEFB 22,10,4</td>
+<td class="comment-1" rowspan="1">PRINT AT: 10, 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44402"></span>44402</td>
+<td class="instruction">DEFM "3  KEYBOAR","D"+128</td>
+<td class="comment-1" rowspan="1">"3  KEYBOARD".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44413"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 3.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_KempstonJoystick</td>
+<td class="address-1"><span id="44413"></span>44413</td>
+<td class="instruction">DEFB 22,12,4</td>
+<td class="comment-1" rowspan="1">PRINT AT: 12, 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44416"></span>44416</td>
+<td class="instruction">DEFM "4  KEMPSTON JOYSTIC","K"+128</td>
+<td class="comment-1" rowspan="1">"4  KEMPSTON JOYSTICK".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44436"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 4.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_SinclairJoystick</td>
+<td class="address-1"><span id="44436"></span>44436</td>
+<td class="instruction">DEFB 22,14,4</td>
+<td class="comment-1" rowspan="1">PRINT AT: 14, 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44439"></span>44439</td>
+<td class="instruction">DEFM "5  SINCLAIR JOYSTIC","K"+128</td>
+<td class="comment-1" rowspan="1">"5  SINCLAIR JOYSTICK".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44459"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 5.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_RedefineKeys</td>
+<td class="address-1"><span id="44459"></span>44459</td>
+<td class="instruction">DEFB 22,16,4</td>
+<td class="comment-1" rowspan="1">PRINT AT: 16, 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44462"></span>44462</td>
+<td class="instruction">DEFM "6  REDEFINE KEY","S"+128</td>
+<td class="comment-1" rowspan="1">"6  REDEFINE KEYS".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44478"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 6.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Copyright</td>
+<td class="address-1"><span id="44478"></span>44478</td>
+<td class="instruction">DEFB 22,21,1</td>
+<td class="comment-1" rowspan="1">PRINT AT: 21, 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44481"></span>44481</td>
+<td class="instruction">DEFM 127," KONAMI R LICENSED BY IMAGIN","E"+128</td>
+<td class="comment-1" rowspan="1">"© KONAMI R LICENSED BY IMAGINE".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44511"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 7.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_UpLeft</td>
+<td class="address-1"><span id="44511"></span>44511</td>
+<td class="instruction">DEFM "UP LEF","T"+128</td>
+<td class="comment-1" rowspan="1">"UP LEFT".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44518"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 8.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_UpRight</td>
+<td class="address-1"><span id="44518"></span>44518</td>
+<td class="instruction">DEFM "UP RIGH","T"+128</td>
+<td class="comment-1" rowspan="1">"UP RIGHT".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44526"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 9.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_DownLeft</td>
+<td class="address-1"><span id="44526"></span>44526</td>
+<td class="instruction">DEFM "DOWN LEF","T"+128</td>
+<td class="comment-1" rowspan="1">"DOWN LEFT".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44535"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_DownRight</td>
+<td class="address-1"><span id="44535"></span>44535</td>
+<td class="instruction">DEFM "DOWN RIGH","T"+128</td>
+<td class="comment-1" rowspan="1">"DOWN RIGHT".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44545"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 11.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Up</td>
+<td class="address-1"><span id="44545"></span>44545</td>
+<td class="instruction">DEFM "U","P"+128</td>
+<td class="comment-1" rowspan="1">"UP".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44547"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 12.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Left</td>
+<td class="address-1"><span id="44547"></span>44547</td>
+<td class="instruction">DEFM "LEF","T"+128</td>
+<td class="comment-1" rowspan="1">"LEFT".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44551"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 13.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Right</td>
+<td class="address-1"><span id="44551"></span>44551</td>
+<td class="instruction">DEFM "RIGH","T"+128</td>
+<td class="comment-1" rowspan="1">"RIGHT".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44556"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 14.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Down</td>
+<td class="address-1"><span id="44556"></span>44556</td>
+<td class="instruction">DEFM "DOW","N"+128</td>
+<td class="comment-1" rowspan="1">"DOWN".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44560"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 15.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Hit</td>
+<td class="address-1"><span id="44560"></span>44560</td>
+<td class="instruction">DEFM "HI","T"+128</td>
+<td class="comment-1" rowspan="1">"HIT".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44563"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 16.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Player</td>
+<td class="address-1"><span id="44563"></span>44563</td>
+<td class="instruction">DEFB 22,10,12</td>
+<td class="comment-1" rowspan="1">PRINT AT: 10, 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44566"></span>44566</td>
+<td class="instruction">DEFM "PLAYER"," "+128</td>
+<td class="comment-1" rowspan="1">"PLAYER ".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44573"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 17.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Stage</td>
+<td class="address-1"><span id="44573"></span>44573</td>
+<td class="instruction">DEFB 22,12,12</td>
+<td class="comment-1" rowspan="1">PRINT AT: 12, 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44576"></span>44576</td>
+<td class="instruction">DEFM "STAGE"," "+128</td>
+<td class="comment-1" rowspan="1">"STAGE ".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44582"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 18.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_1Up</td>
+<td class="address-1"><span id="44582"></span>44582</td>
+<td class="instruction">DEFB 22,0,1</td>
+<td class="comment-1" rowspan="1">PRINT AT: 0, 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44585"></span>44585</td>
+<td class="instruction">DEFM "1U","P"+128</td>
+<td class="comment-1" rowspan="1">"1UP".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44588"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 19.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_HiScore</td>
+<td class="address-1"><span id="44588"></span>44588</td>
+<td class="instruction">DEFB 22,0,12</td>
+<td class="comment-1" rowspan="1">PRINT AT: 0, 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44591"></span>44591</td>
+<td class="instruction">DEFM "HI SCOR","E"+128</td>
+<td class="comment-1" rowspan="1">"HI SCORE".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44599"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 20.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_2Up</td>
+<td class="address-1"><span id="44599"></span>44599</td>
+<td class="instruction">DEFB 22,0,28</td>
+<td class="comment-1" rowspan="1">PRINT AT: 0, 28.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44602"></span>44602</td>
+<td class="instruction">DEFM "2U","P"+128</td>
+<td class="comment-1" rowspan="1">"2UP".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44605"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 21.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_GameOver</td>
+<td class="address-1"><span id="44605"></span>44605</td>
+<td class="instruction">DEFB 22,8,11</td>
+<td class="comment-1" rowspan="1">PRINT AT: 8, 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44608"></span>44608</td>
+<td class="instruction">DEFM "GAME OVE","R"+128</td>
+<td class="comment-1" rowspan="1">"GAME OVER".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44617"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 22.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_YieArKungFu</td>
+<td class="address-1"><span id="44617"></span>44617</td>
+<td class="instruction">DEFB 22,0,9</td>
+<td class="comment-1" rowspan="1">PRINT AT: 0, 9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44620"></span>44620</td>
+<td class="instruction">DEFM "YIE AR KUNG F","U"+128</td>
+<td class="comment-1" rowspan="1">"YIE AR KUNG FU".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44634"></span>
+<div class="comments">
+<div class="paragraph">
+Message ID: 23.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_PressAnyKeyFor</td>
+<td class="address-1"><span id="44634"></span>44634</td>
+<td class="instruction">DEFB 22,9,1</td>
+<td class="comment-1" rowspan="1">PRINT AT: 9, 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44637"></span>44637</td>
+<td class="instruction">DEFM "PRESS KEY FO","R"+128</td>
+<td class="comment-1" rowspan="1">"PRESS KEY FOR".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44650"></span>44650</td>
+<td class="instruction">DEFB 127,255</td>
+<td class="comment-1" rowspan="1">"©©".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/bank3/53388.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/56513.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/56892.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/63247.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/dec/asm/45725.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/dec/asm/46003.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42336.html">42336</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44354">Map</a></td>
+<td class="next">
+Next: <a href="44652.html">44652</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/AD42.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 62045</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 62045. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 62045" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 62045. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/62045.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/62045.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 62045",
+"name": "Yie Ar Kung-Fu: Routine at 62045",
+"description": "Yie Ar Kung-Fu: Routine at 62045. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/62045.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 62045"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/62045.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62017.html">62017</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62045">Map</a></td>
+<td class="next">
+Next: <a href="62096.html">62096</a>
+</td>
+</tr>
+</table>
+<div class="description">62045: Throw Low Star</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The second special attack used by Star.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Fighter state</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowLowStar</td>
+<td class="address-2"><span id="62045"></span>62045</td>
+<td class="instruction">CALL <a href="61753.html#61841">TestProjectile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61753.html#61841">TestProjectile</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62048"></span>62048</td>
+<td class="instruction">LD (IX+4),7</td>
+<td class="comment-1" rowspan="1">Set the frame to 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62052"></span>62052</td>
+<td class="instruction">LD A,21</td>
+<td class="comment-1" rowspan="2">Write 21 to *<a href="60774.html#60775">Projectile_Row</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62054"></span>62054</td>
+<td class="instruction">LD (60775),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62057"></span>62057</td>
+<td class="instruction">LD A,23</td>
+<td class="comment-1" rowspan="2">Write 23 to *<a href="60774.html#60777">Projectile_Collision</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62059"></span>62059</td>
+<td class="instruction">LD (60777),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62062"></span>62062</td>
+<td class="instruction">LD HL,61985</td>
+<td class="comment-1" rowspan="2">Write <a href="61985.html">StarPath</a> to *<a href="60774.html#60779">Projectile_Path</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62065"></span>62065</td>
+<td class="instruction">LD (60779),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62068"></span>62068</td>
+<td class="instruction">LD (HL),21</td>
+<td class="comment-1" rowspan="1">Write the row to the first step of the path.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62070"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="62017.html">ThrowHighStar</a>.
+</div>
+<div class="paragraph">
+Both of the star attacks carry on from here. A star flies in a straight line, so every step of the path is the same.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ThrowStar_FillPath</td>
+<td class="address-2"><span id="62070"></span>62070</td>
+<td class="instruction">LD DE,61986</td>
+<td class="comment-1" rowspan="3">Copy the row to the rest of the path.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62073"></span>62073</td>
+<td class="instruction">LD BC,31</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62076"></span>62076</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62078"></span>62078</td>
+<td class="instruction">CALL <a href="61753.html#61781">PlaceProjectile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61753.html#61781">PlaceProjectile</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62081"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/jump.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/jump.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62081"></span>62081</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="2">Write 3 to *<a href="62205.html#62240">Opponent_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62083"></span>62083</td>
+<td class="instruction">LD (62240),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62086"></span>62086</td>
+<td class="instruction">LD A,17</td>
+<td class="comment-1" rowspan="2">Write 17 to *<a href="60774.html#60778">Projectile_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62088"></span>62088</td>
+<td class="instruction">LD (60778),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62091"></span>62091</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60068.html#60092">HoldOpponentFrame</a> to hold this frame for 4 trips around the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62093"></span>62093</td>
+<td class="instruction">JP <a href="60068.html#60092">HoldOpponentFrame</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/bank7/60077.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62017.html">62017</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62045">Map</a></td>
+<td class="next">
+Next: <a href="62096.html">62096</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/F25D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at FD85</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at FD85. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at FD85" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at FD85. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/FD85.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/FD85.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at FD85",
+"name": "Yie Ar Kung-Fu: Routine at FD85",
+"description": "Yie Ar Kung-Fu: Routine at FD85. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/FD85.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at FD85"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/FD85.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FD84.html">FD84</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#fd85">Map</a></td>
+<td class="next">
+Next: <a href="FDAE.html">FDAE</a>
+</td>
+</tr>
+</table>
+<div class="description">FD85: Start Tape Loader</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Sets up the stack and the screen, then tests the tape and loads the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartTapeLoader</td>
+<td class="address-2"><span id="fd85"></span>FD85</td>
+<td class="instruction">LD SP,$FFFF</td>
+<td class="comment-1" rowspan="1">Set the stack pointer to the end of memory.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fd88"></span>
+<div class="comments">
+<div class="paragraph">
+Hide the bottom two rows of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd88"></span>FD88</td>
+<td class="instruction">LD B,$40</td>
+<td class="comment-1" rowspan="1">Set a counter for 40 attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd8a"></span>FD8A</td>
+<td class="instruction">LD HL,$5AC0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 5AC0 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label">StartTapeLoader_Loop</td>
+<td class="address-2"><span id="fd8d"></span>FD8D</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Write INK:
+BLACK,
+PAPER:
+BLACK
+
+ to the attribute buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd8f"></span>FD8F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd90"></span>FD90</td>
+<td class="instruction">DJNZ <a href="FD85.html#fd8d">StartTapeLoader_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="FD85.html#fd8d">StartTapeLoader_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd92"></span>FD92</td>
+<td class="instruction">LD IX,$8000</td>
+<td class="comment-1" rowspan="3">Load 14 bytes to <a href="8000.html">Graphics_Oolong</a>, and test the signal, using <a href="FD11.html">TestTapeSignal</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd96"></span>FD96</td>
+<td class="instruction">LD DE,$0014</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd99"></span>FD99</td>
+<td class="instruction">CALL <a href="FD11.html">TestTapeSignal</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fd9c"></span>
+<div class="comments">
+<div class="paragraph">
+The whole game is a single block, which starts with the loading screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fd9c"></span>FD9C</td>
+<td class="instruction">LD IX,$4000</td>
+<td class="comment-1" rowspan="3">Load BC00 bytes to 4000 (screen buffer), using <a href="FC27.html">LoadBlock</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fda0"></span>FDA0</td>
+<td class="instruction">LD DE,$BC00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fda3"></span>FDA3</td>
+<td class="instruction">CALL <a href="FC27.html">LoadBlock</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fda6"></span>
+<div class="comments">
+<div class="paragraph">
+A tape which failed the test still loads all the way to the end, before the memory is wiped.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fda6"></span>FDA6</td>
+<td class="instruction">LD A,($FD84)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="FC00.html">WipeMemory</a> if *<a href="FD84.html">TapeLoaderFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fda9"></span>FDA9</td>
+<td class="instruction">CP $00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdab"></span>FDAB</td>
+<td class="instruction">JP NZ,<a href="FC00.html">WipeMemory</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="FDAE.html">GameEntryPoint</a>.
+</div>
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/A6AF.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FD84.html">FD84</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#fd85">Map</a></td>
+<td class="next">
+Next: <a href="FDAE.html">FDAE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/64901.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

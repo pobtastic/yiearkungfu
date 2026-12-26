@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Game status buffer entry at 30828</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Game status buffer entry at 30828. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Game status buffer entry at 30828" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Game status buffer entry at 30828. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/30828.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/30828.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Game status buffer entry at 30828",
+"name": "Yie Ar Kung-Fu: Game status buffer entry at 30828",
+"description": "Yie Ar Kung-Fu: Game status buffer entry at 30828. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/30828.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 30828"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/30828.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30784.html">30784</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30828">Map</a></td>
+<td class="next">
+Next: <a href="30872.html">30872</a>
+</td>
+</tr>
+</table>
+<div class="description">30828: Controls: Keyboard</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Each entry starts with a port selector and the bit to test. Redefining the keys changes this table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Controls_Keyboard</td>
+<td class="address-1"><span id="30828"></span>30828</td>
+<td class="instruction">DEFB 127,1</td>
+<td class="comment-1" rowspan="1">The key which switches between punching and kicking.</td>
+</tr>
+<tr>
+<td class="asm-label">Controls_Keyboard_Hit</td>
+<td class="address-1"><span id="30830"></span>30830</td>
+<td class="instruction">DEFB 253,2</td>
+<td class="comment-1" rowspan="1">"HIT".</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30832"></span>
+<div class="comments">
+<div class="paragraph">
+Each direction also has the actions to use by itself, with a punch and with a kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Controls_Keyboard_Directions</td>
+<td class="address-1"><span id="30832"></span>30832</td>
+<td class="instruction">DEFB 251,1,17,14,15</td>
+<td class="comment-1" rowspan="1">Up left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30837"></span>30837</td>
+<td class="instruction">DEFB 251,4,20,2,3</td>
+<td class="comment-1" rowspan="1">Up right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30842"></span>30842</td>
+<td class="instruction">DEFB 254,2,22,10,11</td>
+<td class="comment-1" rowspan="1">Down left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30847"></span>30847</td>
+<td class="instruction">DEFB 254,8,22,6,7</td>
+<td class="comment-1" rowspan="1">Down right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30852"></span>30852</td>
+<td class="instruction">DEFB 251,2,21,0,1</td>
+<td class="comment-1" rowspan="1">Up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30857"></span>30857</td>
+<td class="instruction">DEFB 253,1,16,12,13</td>
+<td class="comment-1" rowspan="1">Left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30862"></span>30862</td>
+<td class="instruction">DEFB 253,4,19,4,5</td>
+<td class="comment-1" rowspan="1">Right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30867"></span>30867</td>
+<td class="instruction">DEFB 254,4,22,8,9</td>
+<td class="comment-1" rowspan="1">Down.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/bank7/57219.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30784.html">30784</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30828">Map</a></td>
+<td class="next">
+Next: <a href="30872.html">30872</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/786C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

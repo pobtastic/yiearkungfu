@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Pokes</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Pokes. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Pokes" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Pokes. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/reference/pokes.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/reference/pokes.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Pokes",
+"name": "Yie Ar Kung-Fu: Pokes",
+"description": "Yie Ar Kung-Fu: Pokes. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/reference/pokes.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Pokes"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/reference/pokes.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Pokes">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Pokes</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#lives">Lives</a></li>
+<li><a href="#infinite_lives">Infinite Lives</a></li>
+<li><a href="#infinite_energy">Infinite Energy</a></li>
+<li><a href="#strength">Strength</a></li>
+<li><a href="#one_hit_kills">One Hit Kills</a></li>
+<li><a href="#infinite_lives_alt">Infinite Lives (alt)</a></li>
+<li><a href="#infinite_energy_128k">Infinite Energy (128K)</a></li>
+<li><a href="#infinite_lives_128k">Infinite Lives (128K)</a></li>
+<li><a href="#don't_add_extra_lives_128k">Don't Add Extra Lives (128K)</a></li>
+<li><a href="#fix_crash_between_levels_128k_on_+3">Fix Crash Between Levels (128K on +3)</a></li>
+</ul>
+<div><span id="lives"></span></div>
+<div class="box box-1">
+<div class="box-title">Lives</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/731C.html#732a">732B</a>,<em>nn</em></div>
+</code>
+</div>
+<div class="paragraph">
+This alters the default value for the player's starting lives:
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/731C.html#732a">732A</a></td>
+<td class="instruction">LD <span class="register">A</span>,05</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/731C.html#732c">732C</a></td>
+<td class="instruction">LD (<a href="../asm/F2FD.html#f303">F303</a>),<span class="register">A</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="infinite_lives"></span></div>
+<div class="box box-2">
+<div class="box-title">Infinite Lives</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/731C.html#7393">7393</a>,B7</div>
+<div>POKE <a href="../asm/731C.html#739b">739B</a>,B7</div>
+</code>
+</div>
+<div class="paragraph">
+The first POKE is for player one, and the second is for player two.
+</div>
+<div class="paragraph">
+This changes the line which otherwise would decrease the player's lives:
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/731C.html#7393">7393</a></td>
+<td class="instruction">DEC <span class="register">A</span></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/731C.html#7394">7394</a></td>
+<td class="instruction">JR NZ,<a href="../asm/731C.html#73bf">73BF</a></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/731C.html#739b">739B</a></td>
+<td class="instruction">DEC <span class="register">A</span></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/731C.html#739c">739C</a></td>
+<td class="instruction">JR NZ,<a href="../asm/731C.html#73c4">73C4</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To do a logical OR instead (so lives are never decreased):
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/731C.html#7393">7393</a></td>
+<td class="instruction">OR <span class="register">A</span></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/731C.html#739b">739B</a></td>
+<td class="instruction">OR <span class="register">A</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="infinite_energy"></span></div>
+<div class="box box-1">
+<div class="box-title">Infinite Energy</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/EFE1.html#f02a">F02A</a>,00</div>
+</code>
+</div>
+</div>
+<div><span id="strength"></span></div>
+<div class="box box-2">
+<div class="box-title">Strength</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/7418.html#7515">7516</a>,<em>nn</em></div>
+</code>
+</div>
+<div class="paragraph">
+This alters the default value for the player's starting strength:
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/7418.html#7515">7515</a></td>
+<td class="instruction">LD <span class="register">A</span>,08</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/7418.html#7517">7517</a></td>
+<td class="instruction">LD (<a href="../asm/ED66.html#edc3">EDC3</a>),<span class="register">A</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="one_hit_kills"></span></div>
+<div class="box box-1">
+<div class="box-title">One Hit Kills</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/EFE1.html#f015">F015</a>,AF</div>
+</code>
+</div>
+</div>
+<div><span id="infinite_lives_alt"></span></div>
+<div class="box box-2">
+<div class="box-title">Infinite Lives (alt)</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/731C.html#73bf">73C1</a>,00</div>
+<div>POKE <a href="../asm/731C.html#73c4">73C6</a>,00</div>
+</code>
+</div>
+<div class="paragraph">
+The first POKE is for player one, and the second is for player two.
+</div>
+</div>
+<div><span id="infinite_energy_128k"></span></div>
+<div class="box box-1">
+<div class="box-title">Infinite Energy (128K)</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="/yiearkungfu128k/asm/ABAA.html#ac5b">AC5B</a>,00</div>
+</code>
+</div>
+<div class="paragraph">
+This is only for the 128K version of the game. It removes the instruction which
+decreases the player's energy.
+</div>
+</div>
+<div><span id="infinite_lives_128k"></span></div>
+<div class="box box-2">
+<div class="box-title">Infinite Lives (128K)</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="/yiearkungfu128k/asm/ABAA.html#ac8a">AC8A</a>,B6</div>
+</code>
+</div>
+<div class="paragraph">
+This is only for the 128K version of the game. It changes the instruction which
+decreases the player's lives to a logical OR, so they never go down.
+</div>
+</div>
+<div><span id="don't_add_extra_lives_128k"></span></div>
+<div class="box box-1">
+<div class="box-title">Don't Add Extra Lives (128K)</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="/yiearkungfu128k/asm/AD95.html#aebc">AEBC</a>,00</div>
+<div>POKE <a href="/yiearkungfu128k/bank0/C1D9.html#c3bd">C3BD</a>,00</div>
+</code>
+</div>
+<div class="paragraph">
+This is only for the 128K version of the game. It removes both of the
+instructions which add an extra life. The second address is in paged memory.
+</div>
+</div>
+<div><span id="fix_crash_between_levels_128k_on_+3"></span></div>
+<div class="box box-2">
+<div class="box-title">Fix Crash Between Levels (128K on +3)</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="/yiearkungfu128k/asm/A91C.html#a937">A938</a>,BE</div>
+<div>POKE <a href="/yiearkungfu128k/asm/A91C.html#a93b">A93C</a>,5E</div>
+<div>POKE <a href="/yiearkungfu128k/asm/BE63.html">BEFF</a>,01</div>
+<div>POKE <a href="/yiearkungfu128k/asm/BE63.html">BF00</a>,BF</div>
+<div>POKE <a href="/yiearkungfu128k/asm/BE63.html">BF01</a>,FB</div>
+<div>POKE <a href="/yiearkungfu128k/asm/BE63.html">BF02</a>,C9</div>
+</code>
+</div>
+<div class="paragraph">
+This is only for the 128K version of the game. It switches to interrupt mode 2
+between levels, with a routine at BF01 which just returns.
+</div>
+</div>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/reference/pokes.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

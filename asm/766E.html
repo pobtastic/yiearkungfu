@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Data at 766E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Data at 766E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Data at 766E" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Data at 766E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/766E.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/766E.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Data at 766E",
+"name": "Yie Ar Kung-Fu: Data at 766E",
+"description": "Yie Ar Kung-Fu: Data at 766E. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/766E.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 766E"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/766E.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7666.html">7666</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#766e">Map</a></td>
+<td class="next">
+Next: <a href="772E.html">772E</a>
+</td>
+</tr>
+</table>
+<div class="description">766E: Table: Screen Rows</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The screen buffer address of each pixel row which the fighters use, from the bottom row upwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_ScreenRows</td>
+<td class="address-1"><span id="766e"></span>766E</td>
+<td class="instruction">DEFW <a href="4000.html#57c0">$57C0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7670"></span>7670</td>
+<td class="instruction">DEFW <a href="4000.html#56c0">$56C0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7672"></span>7672</td>
+<td class="instruction">DEFW <a href="4000.html#55c0">$55C0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7674"></span>7674</td>
+<td class="instruction">DEFW <a href="4000.html#54c0">$54C0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7676"></span>7676</td>
+<td class="instruction">DEFW <a href="4000.html#53c0">$53C0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7678"></span>7678</td>
+<td class="instruction">DEFW <a href="4000.html#52c0">$52C0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="767a"></span>767A</td>
+<td class="instruction">DEFW <a href="4000.html#51c0">$51C0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="767c"></span>767C</td>
+<td class="instruction">DEFW <a href="4000.html#50c0">$50C0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="767e"></span>767E</td>
+<td class="instruction">DEFW <a href="4000.html#57a0">$57A0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7680"></span>7680</td>
+<td class="instruction">DEFW <a href="4000.html#56a0">$56A0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7682"></span>7682</td>
+<td class="instruction">DEFW <a href="4000.html#55a0">$55A0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7684"></span>7684</td>
+<td class="instruction">DEFW <a href="4000.html#54a0">$54A0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7686"></span>7686</td>
+<td class="instruction">DEFW <a href="4000.html#53a0">$53A0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7688"></span>7688</td>
+<td class="instruction">DEFW <a href="4000.html#52a0">$52A0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="768a"></span>768A</td>
+<td class="instruction">DEFW <a href="4000.html#51a0">$51A0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="768c"></span>768C</td>
+<td class="instruction">DEFW <a href="4000.html#50a0">$50A0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="768e"></span>768E</td>
+<td class="instruction">DEFW <a href="4000.html#5780">$5780</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7690"></span>7690</td>
+<td class="instruction">DEFW <a href="4000.html#5680">$5680</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7692"></span>7692</td>
+<td class="instruction">DEFW <a href="4000.html#5580">$5580</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7694"></span>7694</td>
+<td class="instruction">DEFW <a href="4000.html#5480">$5480</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7696"></span>7696</td>
+<td class="instruction">DEFW <a href="4000.html#5380">$5380</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7698"></span>7698</td>
+<td class="instruction">DEFW <a href="4000.html#5280">$5280</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="769a"></span>769A</td>
+<td class="instruction">DEFW <a href="4000.html#5180">$5180</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="769c"></span>769C</td>
+<td class="instruction">DEFW <a href="4000.html#5080">$5080</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="769e"></span>769E</td>
+<td class="instruction">DEFW <a href="4000.html#5760">$5760</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a0"></span>76A0</td>
+<td class="instruction">DEFW <a href="4000.html#5660">$5660</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a2"></span>76A2</td>
+<td class="instruction">DEFW <a href="4000.html#5560">$5560</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a4"></span>76A4</td>
+<td class="instruction">DEFW <a href="4000.html#5460">$5460</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a6"></span>76A6</td>
+<td class="instruction">DEFW <a href="4000.html#5360">$5360</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a8"></span>76A8</td>
+<td class="instruction">DEFW <a href="4000.html#5260">$5260</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76aa"></span>76AA</td>
+<td class="instruction">DEFW <a href="4000.html#5160">$5160</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76ac"></span>76AC</td>
+<td class="instruction">DEFW <a href="4000.html#5060">$5060</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76ae"></span>76AE</td>
+<td class="instruction">DEFW <a href="4000.html#5740">$5740</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76b0"></span>76B0</td>
+<td class="instruction">DEFW <a href="4000.html#5640">$5640</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76b2"></span>76B2</td>
+<td class="instruction">DEFW <a href="4000.html#5540">$5540</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76b4"></span>76B4</td>
+<td class="instruction">DEFW <a href="4000.html#5440">$5440</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76b6"></span>76B6</td>
+<td class="instruction">DEFW <a href="4000.html#5340">$5340</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76b8"></span>76B8</td>
+<td class="instruction">DEFW <a href="4000.html#5240">$5240</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76ba"></span>76BA</td>
+<td class="instruction">DEFW <a href="4000.html#5140">$5140</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76bc"></span>76BC</td>
+<td class="instruction">DEFW <a href="4000.html#5040">$5040</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76be"></span>76BE</td>
+<td class="instruction">DEFW <a href="4000.html#5720">$5720</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76c0"></span>76C0</td>
+<td class="instruction">DEFW <a href="4000.html#5620">$5620</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76c2"></span>76C2</td>
+<td class="instruction">DEFW <a href="4000.html#5520">$5520</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76c4"></span>76C4</td>
+<td class="instruction">DEFW <a href="4000.html#5420">$5420</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76c6"></span>76C6</td>
+<td class="instruction">DEFW <a href="4000.html#5320">$5320</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76c8"></span>76C8</td>
+<td class="instruction">DEFW <a href="4000.html#5220">$5220</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76ca"></span>76CA</td>
+<td class="instruction">DEFW <a href="4000.html#5120">$5120</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76cc"></span>76CC</td>
+<td class="instruction">DEFW <a href="4000.html#5020">$5020</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76ce"></span>76CE</td>
+<td class="instruction">DEFW <a href="4000.html#5700">$5700</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76d0"></span>76D0</td>
+<td class="instruction">DEFW <a href="4000.html#5600">$5600</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76d2"></span>76D2</td>
+<td class="instruction">DEFW <a href="4000.html#5500">$5500</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76d4"></span>76D4</td>
+<td class="instruction">DEFW <a href="4000.html#5400">$5400</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76d6"></span>76D6</td>
+<td class="instruction">DEFW <a href="4000.html#5300">$5300</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76d8"></span>76D8</td>
+<td class="instruction">DEFW <a href="4000.html#5200">$5200</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76da"></span>76DA</td>
+<td class="instruction">DEFW <a href="4000.html#5100">$5100</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76dc"></span>76DC</td>
+<td class="instruction">DEFW <a href="4000.html#5000">$5000</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76de"></span>76DE</td>
+<td class="instruction">DEFW <a href="4000.html#4fe0">$4FE0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76e0"></span>76E0</td>
+<td class="instruction">DEFW <a href="4000.html#4ee0">$4EE0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76e2"></span>76E2</td>
+<td class="instruction">DEFW <a href="4000.html#4de0">$4DE0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76e4"></span>76E4</td>
+<td class="instruction">DEFW <a href="4000.html#4ce0">$4CE0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76e6"></span>76E6</td>
+<td class="instruction">DEFW <a href="4000.html#4be0">$4BE0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76e8"></span>76E8</td>
+<td class="instruction">DEFW <a href="4000.html#4ae0">$4AE0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76ea"></span>76EA</td>
+<td class="instruction">DEFW <a href="4000.html#49e0">$49E0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76ec"></span>76EC</td>
+<td class="instruction">DEFW <a href="4000.html#48e0">$48E0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76ee"></span>76EE</td>
+<td class="instruction">DEFW <a href="4000.html#4fc0">$4FC0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76f0"></span>76F0</td>
+<td class="instruction">DEFW <a href="4000.html#4ec0">$4EC0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76f2"></span>76F2</td>
+<td class="instruction">DEFW <a href="4000.html#4dc0">$4DC0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76f4"></span>76F4</td>
+<td class="instruction">DEFW <a href="4000.html#4cc0">$4CC0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76f6"></span>76F6</td>
+<td class="instruction">DEFW <a href="4000.html#4bc0">$4BC0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76f8"></span>76F8</td>
+<td class="instruction">DEFW <a href="4000.html#4ac0">$4AC0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76fa"></span>76FA</td>
+<td class="instruction">DEFW <a href="4000.html#49c0">$49C0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76fc"></span>76FC</td>
+<td class="instruction">DEFW <a href="4000.html#48c0">$48C0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76fe"></span>76FE</td>
+<td class="instruction">DEFW <a href="4000.html#4fa0">$4FA0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7700"></span>7700</td>
+<td class="instruction">DEFW <a href="4000.html#4ea0">$4EA0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7702"></span>7702</td>
+<td class="instruction">DEFW <a href="4000.html#4da0">$4DA0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7704"></span>7704</td>
+<td class="instruction">DEFW <a href="4000.html#4ca0">$4CA0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7706"></span>7706</td>
+<td class="instruction">DEFW <a href="4000.html#4ba0">$4BA0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7708"></span>7708</td>
+<td class="instruction">DEFW <a href="4000.html#4aa0">$4AA0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="770a"></span>770A</td>
+<td class="instruction">DEFW <a href="4000.html#49a0">$49A0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="770c"></span>770C</td>
+<td class="instruction">DEFW <a href="4000.html#48a0">$48A0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="770e"></span>770E</td>
+<td class="instruction">DEFW <a href="4000.html#4f80">$4F80</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7710"></span>7710</td>
+<td class="instruction">DEFW <a href="4000.html#4e80">$4E80</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7712"></span>7712</td>
+<td class="instruction">DEFW <a href="4000.html#4d80">$4D80</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7714"></span>7714</td>
+<td class="instruction">DEFW <a href="4000.html#4c80">$4C80</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7716"></span>7716</td>
+<td class="instruction">DEFW <a href="4000.html#4b80">$4B80</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7718"></span>7718</td>
+<td class="instruction">DEFW <a href="4000.html#4a80">$4A80</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="771a"></span>771A</td>
+<td class="instruction">DEFW <a href="4000.html#4980">$4980</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="771c"></span>771C</td>
+<td class="instruction">DEFW <a href="4000.html#4880">$4880</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="771e"></span>771E</td>
+<td class="instruction">DEFW <a href="4000.html#4f60">$4F60</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7720"></span>7720</td>
+<td class="instruction">DEFW <a href="4000.html#4e60">$4E60</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7722"></span>7722</td>
+<td class="instruction">DEFW <a href="4000.html#4d60">$4D60</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7724"></span>7724</td>
+<td class="instruction">DEFW <a href="4000.html#4c60">$4C60</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7726"></span>7726</td>
+<td class="instruction">DEFW <a href="4000.html#4b60">$4B60</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7728"></span>7728</td>
+<td class="instruction">DEFW <a href="4000.html#4a60">$4A60</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="772a"></span>772A</td>
+<td class="instruction">DEFW <a href="4000.html#4960">$4960</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="772c"></span>772C</td>
+<td class="instruction">DEFW <a href="4000.html#4860">$4860</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/6B00.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/asm/AD60.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7666.html">7666</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#766e">Map</a></td>
+<td class="next">
+Next: <a href="772E.html">772E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/30318.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 7418</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 7418. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 7418" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 7418. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7418.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7418.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 7418",
+"name": "Yie Ar Kung-Fu: Routine at 7418",
+"description": "Yie Ar Kung-Fu: Routine at 7418. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7418.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 7418"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7418.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="731C.html">731C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7418">Map</a></td>
+<td class="next">
+Next: <a href="752F.html">752F</a>
+</td>
+</tr>
+</table>
+<div class="description">7418: Prepare Stage</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="731C.html">StartGame</a>.
+</div>
+<div class="paragraph">
+Announces the stage and the player, draws the backdrop, then sets up the opponent and the energy bars.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7418"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="stage" src="../images/scr/stage.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="fight" src="../images/scr/fight.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage</td>
+<td class="address-2"><span id="7418"></span>7418</td>
+<td class="instruction">CALL <a href="B9E1.html">WipeScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B9E1.html">WipeScreen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="741b"></span>
+<div class="comments">
+<div class="paragraph">
+Announce which stage this is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="741b"></span>741B</td>
+<td class="instruction">LD A,$11</td>
+<td class="comment-1" rowspan="2">Print <a href="AD42.html#ae1d">Messaging_Stage</a> using <a href="B8F0.html">PrintTableMessage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="741d"></span>741D</td>
+<td class="instruction">CALL <a href="B8F0.html">PrintTableMessage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7420"></span>7420</td>
+<td class="instruction">LD A,($F2FF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="7418.html#742c">PrepareStage_PlayerTwoStage</a> if *<a href="F2FD.html#f2ff">Current_Player</a> isn't player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7423"></span>7423</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7425"></span>7425</td>
+<td class="instruction">JR NZ,<a href="7418.html#742c">PrepareStage_PlayerTwoStage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7427"></span>7427</td>
+<td class="instruction">LD A,($F300)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="F2FD.html#f300">PlayerOne_Stage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="742a"></span>742A</td>
+<td class="instruction">JR <a href="7418.html#742f">PrepareStage_PrintStage</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7418.html#742f">PrepareStage_PrintStage</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="742c"></span>
+<div class="comments">
+<div class="paragraph">
+It's the turn of player two, so use their stage number.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_PlayerTwoStage</td>
+<td class="address-2"><span id="742c"></span>742C</td>
+<td class="instruction">LD A,($F30B)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="F2FD.html#f30b">PlayerTwo_Stage</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="742f"></span>
+<div class="comments">
+<div class="paragraph">
+The ROM prints the stage number, as it can have more than one digit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_PrintStage</td>
+<td class="address-2"><span id="742f"></span>742F</td>
+<td class="instruction">CALL $2D28</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/2D28.html">STACK_A</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7432"></span>7432</td>
+<td class="instruction">CALL $2DE3</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/2DE3.html">PRINT_FP</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7435"></span>7435</td>
+<td class="instruction">CALL <a href="7418.html#743a">PrintPlayer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7418.html#743a">PrintPlayer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7438"></span>7438</td>
+<td class="instruction">JR <a href="7418.html#744b">PrepareStage_DrawBackdrop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7418.html#744b">PrepareStage_DrawBackdrop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="743a"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="731C.html">StartGame</a>.
+</div>
+<div class="paragraph">
+Print the number of the current player, then pause for about two seconds.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintPlayer</td>
+<td class="address-2"><span id="743a"></span>743A</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="2">Print <a href="AD42.html#ae13">Messaging_Player</a> using <a href="B8F0.html">PrintTableMessage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="743c"></span>743C</td>
+<td class="instruction">CALL <a href="B8F0.html">PrintTableMessage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="743f"></span>743F</td>
+<td class="instruction">LD A,($F2FF)</td>
+<td class="comment-1" rowspan="3">Convert *<a href="F2FD.html#f2ff">Current_Player</a> to an ASCII digit and print it using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0010.html">PRINT_A_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7442"></span>7442</td>
+<td class="instruction">ADD A,$30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7444"></span>7444</td>
+<td class="instruction">RST $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7445"></span>7445</td>
+<td class="instruction">LD B,$64</td>
+<td class="comment-1" rowspan="1">Set a counter for 64 frames.</td>
+</tr>
+<tr>
+<td class="asm-label">PrintPlayer_Pause</td>
+<td class="address-2"><span id="7447"></span>7447</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7448"></span>7448</td>
+<td class="instruction">DJNZ <a href="7418.html#7447">PrintPlayer_Pause</a></td>
+<td class="comment-1" rowspan="1">Decrease the frame counter by one and loop back to <a href="7418.html#7447">PrintPlayer_Pause</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="744a"></span>744A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="744b"></span>
+<div class="comments">
+<div class="paragraph">
+Hide the screen while the backdrop is being drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_DrawBackdrop</td>
+<td class="address-2"><span id="744b"></span>744B</td>
+<td class="instruction">CALL <a href="BA1B.html">BlankAttributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BA1B.html">BlankAttributes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="744e"></span>744E</td>
+<td class="instruction">LD A,($F2FF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="7418.html#745a">PrepareStage_PlayerTwoOpponent</a> if *<a href="F2FD.html#f2ff">Current_Player</a> isn't player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7451"></span>7451</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7453"></span>7453</td>
+<td class="instruction">JR NZ,<a href="7418.html#745a">PrepareStage_PlayerTwoOpponent</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7455"></span>7455</td>
+<td class="instruction">LD A,($F301)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="F2FD.html#f301">PlayerOne_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7458"></span>7458</td>
+<td class="instruction">JR <a href="7418.html#745d">PrepareStage_ChooseBackdrop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7418.html#745d">PrepareStage_ChooseBackdrop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="745a"></span>
+<div class="comments">
+<div class="paragraph">
+It's the turn of player two, so use their opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_PlayerTwoOpponent</td>
+<td class="address-2"><span id="745a"></span>745A</td>
+<td class="instruction">LD A,($F30C)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="F2FD.html#f30c">PlayerTwo_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="745d"></span>
+<div class="comments">
+<div class="paragraph">
+The first four opponents fight by the waterfall, and the rest fight at the temple.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_ChooseBackdrop</td>
+<td class="address-2"><span id="745d"></span>745D</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="2">Jump to <a href="7418.html#7477">PrepareStage_Temple</a> if this is the fifth opponent or later.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="745f"></span>745F</td>
+<td class="instruction">JR NC,<a href="7418.html#7477">PrepareStage_Temple</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7461"></span>7461</td>
+<td class="instruction">LD HL,$5D00</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="5D00.html">Graphics_WaterfallBackdrop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7464"></span>7464</td>
+<td class="instruction">LD DE,$4000</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 4000 (screen buffer).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7467"></span>
+<div class="comments">
+<div class="paragraph">
+Tell the unpacker to stop when it gets to the end of the screen buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7467"></span>7467</td>
+<td class="instruction">LD A,$58</td>
+<td class="comment-1" rowspan="3">Write 58 to *<a href="B946.html#b955">B956</a> and *<a href="B946.html#b96a">B96B</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7469"></span>7469</td>
+<td class="instruction">LD ($B956),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="746c"></span>746C</td>
+<td class="instruction">LD ($B96B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="746f"></span>746F</td>
+<td class="instruction">CALL <a href="B946.html">UnpackData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B946.html">UnpackData</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7472"></span>7472</td>
+<td class="instruction">LD HL,$6993</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the waterfall attributes at <a href="5D00.html#6993">Graphics_WaterfallBackdrop_Attributes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7475"></span>7475</td>
+<td class="instruction">JR <a href="7418.html#747d">PrepareStage_Attributes</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7418.html#747d">PrepareStage_Attributes</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7477"></span>
+<div class="comments">
+<div class="paragraph">
+The temple is made from tiles, so only its attributes need unpacking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_Temple</td>
+<td class="address-2"><span id="7477"></span>7477</td>
+<td class="instruction">CALL <a href="B975.html">DrawTempleBackdrop</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B975.html">DrawTempleBackdrop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="747a"></span>747A</td>
+<td class="instruction">LD HL,$7160</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7160.html">TempleBackdrop_Attributes</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="747d"></span>
+<div class="comments">
+<div class="paragraph">
+Now that the pixels are finished, unpack the attributes to reveal the backdrop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_Attributes</td>
+<td class="address-2"><span id="747d"></span>747D</td>
+<td class="instruction">LD DE,$5800</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 5800 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7480"></span>
+<div class="comments">
+<div class="paragraph">
+This time, stop at the end of the attribute buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7480"></span>7480</td>
+<td class="instruction">LD A,$5B</td>
+<td class="comment-1" rowspan="3">Write 5B to *<a href="B946.html#b955">B956</a> and *<a href="B946.html#b96a">B96B</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7482"></span>7482</td>
+<td class="instruction">LD ($B956),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7485"></span>7485</td>
+<td class="instruction">LD ($B96B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7488"></span>7488</td>
+<td class="instruction">CALL <a href="B946.html">UnpackData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B946.html">UnpackData</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="748b"></span>748B</td>
+<td class="instruction">CALL <a href="752F.html">PrintStatusPanel</a></td>
+<td class="comment-1" rowspan="1">Call <a href="752F.html">PrintStatusPanel</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="748e"></span>
+<div class="comments">
+<div class="paragraph">
+Flash the "1UP" or "2UP" heading to show whose turn it is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="748e"></span>748E</td>
+<td class="instruction">LD A,($F2FF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="7418.html#749a">PrepareStage_PlayerTwoHeading</a> if *<a href="F2FD.html#f2ff">Current_Player</a> isn't player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7491"></span>7491</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7493"></span>7493</td>
+<td class="instruction">JR NZ,<a href="7418.html#749a">PrepareStage_PlayerTwoHeading</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7495"></span>7495</td>
+<td class="instruction">LD HL,$5801</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 5801 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7498"></span>7498</td>
+<td class="instruction">JR <a href="7418.html#749d">PrepareStage_FlashHeading</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7418.html#749d">PrepareStage_FlashHeading</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="749a"></span>
+<div class="comments">
+<div class="paragraph">
+It's the turn of player two, so flash "2UP" instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_PlayerTwoHeading</td>
+<td class="address-2"><span id="749a"></span>749A</td>
+<td class="instruction">LD HL,$581C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 581C (attribute buffer).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="749d"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> points at the heading for the current player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_FlashHeading</td>
+<td class="address-2"><span id="749d"></span>749D</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Set a counter for the three characters in the heading.</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_FlashHeading_Loop</td>
+<td class="address-2"><span id="749f"></span>749F</td>
+<td class="instruction">LD (HL),$87</td>
+<td class="comment-1" rowspan="1">Write INK:
+WHITE,
+PAPER:
+BLACK
+
+FLASH: ON to *<span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74a1"></span>74A1</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74a2"></span>74A2</td>
+<td class="instruction">DJNZ <a href="7418.html#749f">PrepareStage_FlashHeading_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="7418.html#749f">PrepareStage_FlashHeading_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74a4"></span>74A4</td>
+<td class="instruction">CALL <a href="F321.html#f347">ShowLives</a></td>
+<td class="comment-1" rowspan="1">Call <a href="F321.html#f347">ShowLives</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="74a7"></span>
+<div class="comments">
+<div class="paragraph">
+Take a clean copy of the area where the fighters move, so that they can be drawn over it. The table starts with the bottom row, so work backwards through it to go down the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74a7"></span>74A7</td>
+<td class="instruction">LD IX,$772E</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="772E.html">Table_Fighters</a>, which is just past the end of <a href="766E.html">Table_ScreenRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74ab"></span>74AB</td>
+<td class="instruction">LD DE,$F400</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="F400.html">BackdropCopy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_CopyBackdrop_Loop</td>
+<td class="address-2"><span id="74ae"></span>74AE</td>
+<td class="instruction">DEC IX</td>
+<td class="comment-1" rowspan="2">Move back to the previous entry in the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74b0"></span>74B0</td>
+<td class="instruction">DEC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74b2"></span>74B2</td>
+<td class="instruction">LD L,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Fetch the screen buffer address of this row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74b5"></span>74B5</td>
+<td class="instruction">LD H,(IX+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74b8"></span>74B8</td>
+<td class="instruction">LD BC,$0020</td>
+<td class="comment-1" rowspan="2">Copy all 20 bytes of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74bb"></span>74BB</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74bd"></span>74BD</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="7418.html#74ae">PrepareStage_CopyBackdrop_Loop</a> until the copy reaches the end of memory.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74be"></span>74BE</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74bf"></span>74BF</td>
+<td class="instruction">JR NZ,<a href="7418.html#74ae">PrepareStage_CopyBackdrop_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="74c1"></span>
+<div class="comments">
+<div class="paragraph">
+Look up the opponent. The result of comparing the stage with 0A is kept for later, as the timings depend on it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74c1"></span>74C1</td>
+<td class="instruction">LD A,($F2FF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="7418.html#74d2">PrepareStage_PlayerTwoSettings</a> if *<a href="F2FD.html#f2ff">Current_Player</a> isn't player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74c4"></span>74C4</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74c6"></span>74C6</td>
+<td class="instruction">JR NZ,<a href="7418.html#74d2">PrepareStage_PlayerTwoSettings</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74c8"></span>74C8</td>
+<td class="instruction">LD A,($F300)</td>
+<td class="comment-1" rowspan="2">Compare *<a href="F2FD.html#f300">PlayerOne_Stage</a> with 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74cb"></span>74CB</td>
+<td class="instruction">CP $0A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74cd"></span>74CD</td>
+<td class="instruction">LD A,($F301)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="F2FD.html#f301">PlayerOne_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74d0"></span>74D0</td>
+<td class="instruction">JR <a href="7418.html#74da">PrepareStage_FindOpponent</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7418.html#74da">PrepareStage_FindOpponent</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="74d2"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for player two.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_PlayerTwoSettings</td>
+<td class="address-2"><span id="74d2"></span>74D2</td>
+<td class="instruction">LD A,($F30B)</td>
+<td class="comment-1" rowspan="2">Compare *<a href="F2FD.html#f30b">PlayerTwo_Stage</a> with 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74d5"></span>74D5</td>
+<td class="instruction">CP $0A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74d7"></span>74D7</td>
+<td class="instruction">LD A,($F30C)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="F2FD.html#f30c">PlayerTwo_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="74da"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the opponent for the current player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_FindOpponent</td>
+<td class="address-2"><span id="74da"></span>74DA</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the result of the comparison on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="74db"></span>
+<div class="comments">
+<div class="paragraph">
+Each opponent has four bytes of settings. The first opponent is number 01, so the base address is four bytes before <a href="B8F6.html#b8f8">Table_Opponents</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74db"></span>74DB</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="6">Point <span class="register">HL</span> at the settings for this opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74dd"></span>74DD</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74df"></span>74DF</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74e0"></span>74E0</td>
+<td class="instruction">LD B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74e2"></span>74E2</td>
+<td class="instruction">LD HL,$B8F4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74e5"></span>74E5</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74e6"></span>74E6</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="6">Copy the address of their entry in <a href="772E.html">Table_Fighters</a> to *<a href="ED66.html#ed7d">Opponent_Data</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74e7"></span>74E7</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74e8"></span>74E8</td>
+<td class="instruction">LD ($ED7D),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74eb"></span>74EB</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74ec"></span>74EC</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74ed"></span>74ED</td>
+<td class="instruction">LD ($ED7E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74f0"></span>74F0</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the result of the comparison from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74f1"></span>74F1</td>
+<td class="instruction">JR NC,<a href="7418.html#74fe">PrepareStage_FasterOpponent</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7418.html#74fe">PrepareStage_FasterOpponent</a> if this is stage 0A or later.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="74f3"></span>
+<div class="comments">
+<div class="paragraph">
+For the first nine stages, use the timings just as they are.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74f3"></span>74F3</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Write how long an attack lasts to *<a href="E4FA.html#e53c">E53D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74f4"></span>74F4</td>
+<td class="instruction">LD ($E53D),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74f7"></span>74F7</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Write how long to wait between decisions to *<a href="ED66.html#ed6f">Opponent_DelayReset</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74f8"></span>74F8</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74f9"></span>74F9</td>
+<td class="instruction">LD ($ED6F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74fc"></span>74FC</td>
+<td class="instruction">JR <a href="7418.html#7515">PrepareStage_ResetEnergy</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7418.html#7515">PrepareStage_ResetEnergy</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="74fe"></span>
+<div class="comments">
+<div class="paragraph">
+From stage 0A onwards, the opponents act twice as fast. The timings are halved, but are never less than 01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_FasterOpponent</td>
+<td class="address-2"><span id="74fe"></span>74FE</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch how long an attack lasts, and halve it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="74ff"></span>74FF</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7501"></span>7501</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="7418.html#7506">PrepareStage_StoreAttackTime</a> if there is any time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7502"></span>7502</td>
+<td class="instruction">JR NZ,<a href="7418.html#7506">PrepareStage_StoreAttackTime</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7504"></span>7504</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">Use the shortest time instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7506"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the new attack time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_StoreAttackTime</td>
+<td class="address-2"><span id="7506"></span>7506</td>
+<td class="instruction">LD ($E53D),A</td>
+<td class="comment-1" rowspan="1">Write the attack time to *<a href="E4FA.html#e53c">E53D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7509"></span>7509</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Fetch how long to wait between decisions, and halve it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="750a"></span>750A</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="750b"></span>750B</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="750d"></span>750D</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="7418.html#7512">PrepareStage_StoreDecisionTime</a> if there is any time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="750e"></span>750E</td>
+<td class="instruction">JR NZ,<a href="7418.html#7512">PrepareStage_StoreDecisionTime</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7510"></span>7510</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">Use the shortest time instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7512"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the new time between decisions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_StoreDecisionTime</td>
+<td class="address-2"><span id="7512"></span>7512</td>
+<td class="instruction">LD ($ED6F),A</td>
+<td class="comment-1" rowspan="1">Write the time between decisions to *<a href="ED66.html#ed6f">Opponent_DelayReset</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7515"></span>
+<div class="comments">
+<div class="paragraph">
+Both fighters start with full energy.
+</div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#strength">Strength</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrepareStage_ResetEnergy</td>
+<td class="address-2"><span id="7515"></span>7515</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="3">Write 08 to *<a href="ED66.html#edc3">Player_Energy</a> and *<a href="ED66.html#edc4">Opponent_Energy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7517"></span>7517</td>
+<td class="instruction">LD ($EDC3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="751a"></span>751A</td>
+<td class="instruction">LD ($EDC4),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="751d"></span>
+<div class="comments">
+<div class="paragraph">
+The energy bars drain from their outer ends towards the middle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="751d"></span>751D</td>
+<td class="instruction">LD HL,$5887</td>
+<td class="comment-1" rowspan="2">Write 5887 (attribute buffer) to *<a href="F0CE.html">HitVariables</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7520"></span>7520</td>
+<td class="instruction">LD ($F0CE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7523"></span>7523</td>
+<td class="instruction">LD HL,$5898</td>
+<td class="comment-1" rowspan="2">Write 5898 (attribute buffer) to *<a href="F0CE.html#f0d0">Opponent_EnergyBar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7526"></span>7526</td>
+<td class="instruction">LD ($F0D0),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7529"></span>7529</td>
+<td class="instruction">CALL <a href="7605.html">InitialiseFighters</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7605.html">InitialiseFighters</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="752c"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/stage-start.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/stage-start.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="752c"></span>752C</td>
+<td class="instruction">JP <a href="BA2C.html">PlayJingle</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BA2C.html">PlayJingle</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/B025.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/asm/D1BA.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="731C.html">731C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7418">Map</a></td>
+<td class="next">
+Next: <a href="752F.html">752F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/29720.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

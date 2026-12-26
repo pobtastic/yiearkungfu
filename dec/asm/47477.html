@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 47477</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 47477. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 47477" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 47477. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47477.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47477.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 47477",
+"name": "Yie Ar Kung-Fu: Routine at 47477",
+"description": "Yie Ar Kung-Fu: Routine at 47477. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47477.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 47477"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47477.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47430.html">47430</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47477">Map</a></td>
+<td class="next">
+Next: <a href="47584.html">47584</a>
+</td>
+</tr>
+</table>
+<div class="description">47477: Draw Temple Backdrop</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="29720.html">PrepareStage</a>.
+</div>
+<div class="paragraph">
+Draws the tile map at <a href="27392.html">Graphics_TempleBackdrop</a>, using the tiles at <a href="28000.html">Graphics_TempleTiles</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawTempleBackdrop</td>
+<td class="address-2"><span id="47477"></span>47477</td>
+<td class="instruction">LD DE,27392</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="27392.html">Graphics_TempleBackdrop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47480"></span>47480</td>
+<td class="instruction">LD C,19</td>
+<td class="comment-1" rowspan="1">Set a counter for 19 rows.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47482"></span>
+<div class="comments">
+<div class="paragraph">
+The map is read from left to right, starting with the top row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawTempleBackdrop_Row_Loop</td>
+<td class="address-2"><span id="47482"></span>47482</td>
+<td class="instruction">LD B,32</td>
+<td class="comment-1" rowspan="1">Set a counter for the 32 tiles in this row.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawTempleBackdrop_Tile_Loop</td>
+<td class="address-2"><span id="47484"></span>47484</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the row and tile counters on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47485"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the counters into a position on the screen. The top five rows are left for the status panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47485"></span>47485</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="3">Work out the column and store it in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47487"></span>47487</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47488"></span>47488</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47489"></span>47489</td>
+<td class="instruction">LD A,24</td>
+<td class="comment-1" rowspan="3">Work out the row and store it in <span class="register">H</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47491"></span>47491</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47492"></span>47492</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47493"></span>47493</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="6">Make the low byte of the screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47494"></span>47494</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47495"></span>47495</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47496"></span>47496</td>
+<td class="instruction">AND %11100000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47498"></span>47498</td>
+<td class="instruction">OR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47499"></span>47499</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47500"></span>47500</td>
+<td class="instruction">LD A,24</td>
+<td class="comment-1" rowspan="4">Make the high byte of the screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47502"></span>47502</td>
+<td class="instruction">AND H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47503"></span>47503</td>
+<td class="instruction">OR %01000000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47505"></span>47505</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47506"></span>
+<div class="comments">
+<div class="paragraph">
+Fetch the tile. Bit 7 shows if it needs to be flipped.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47506"></span>47506</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Stash the map position and the screen buffer address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47507"></span>47507</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47508"></span>47508</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1">Fetch the tile from the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47509"></span>47509</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="2">Test bit 7 of the tile, and then clear it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47511"></span>47511</td>
+<td class="instruction">RES 7,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47513"></span>47513</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the tile on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47514"></span>47514</td>
+<td class="instruction">JR Z,<a href="47477.html#47523">DrawTempleBackdrop_NotFlipped</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47477.html#47523">DrawTempleBackdrop_NotFlipped</a> if bit 7 wasn't set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47516"></span>47516</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="47584.html">TileFlippedFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47518"></span>47518</td>
+<td class="instruction">LD (47584),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47521"></span>47521</td>
+<td class="instruction">JR <a href="47477.html#47527">DrawTempleBackdrop_FindTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47477.html#47527">DrawTempleBackdrop_FindTile</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47523"></span>
+<div class="comments">
+<div class="paragraph">
+This tile is drawn as it is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawTempleBackdrop_NotFlipped</td>
+<td class="address-2"><span id="47523"></span>47523</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="47584.html">TileFlippedFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47524"></span>47524</td>
+<td class="instruction">LD (47584),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47527"></span>
+<div class="comments">
+<div class="paragraph">
+Find the graphic. Each tile has eight bytes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawTempleBackdrop_FindTile</td>
+<td class="address-2"><span id="47527"></span>47527</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the tile from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47528"></span>47528</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="2">Copy the tile to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47529"></span>47529</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47531"></span>47531</td>
+<td class="instruction">LD B,3</td>
+<td class="comment-1" rowspan="1">Set a counter to double the value three times.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawTempleBackdrop_FindTile_Loop</td>
+<td class="address-2"><span id="47533"></span>47533</td>
+<td class="instruction">SLA L</td>
+<td class="comment-1" rowspan="2">Double <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47535"></span>47535</td>
+<td class="instruction">RL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47537"></span>47537</td>
+<td class="instruction">DJNZ <a href="47477.html#47533">DrawTempleBackdrop_FindTile_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="47477.html#47533">DrawTempleBackdrop_FindTile_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47539"></span>47539</td>
+<td class="instruction">LD DE,28000</td>
+<td class="comment-1" rowspan="3">Add <a href="28000.html">Graphics_TempleTiles</a> and store the result in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47542"></span>47542</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47543"></span>47543</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47544"></span>47544</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the screen buffer address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47545"></span>47545</td>
+<td class="instruction">LD A,(47584)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="47477.html#47561">DrawTempleBackdrop_Flipped</a> if *<a href="47584.html">TileFlippedFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47548"></span>47548</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47549"></span>47549</td>
+<td class="instruction">JR NZ,<a href="47477.html#47561">DrawTempleBackdrop_Flipped</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47551"></span>47551</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for eight pixel rows.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawTempleBackdrop_Draw_Loop</td>
+<td class="address-2"><span id="47553"></span>47553</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="2">Copy a byte of the tile to the screen buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47554"></span>47554</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47555"></span>47555</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="2">Move on to the next byte of the tile, and down one pixel row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47556"></span>47556</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47557"></span>47557</td>
+<td class="instruction">DJNZ <a href="47477.html#47553">DrawTempleBackdrop_Draw_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel row counter by one and loop back to <a href="47477.html#47553">DrawTempleBackdrop_Draw_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47559"></span>47559</td>
+<td class="instruction">JR <a href="47477.html#47575">DrawTempleBackdrop_NextTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47477.html#47575">DrawTempleBackdrop_NextTile</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47561"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the tile flipped, by looking up each byte in <a href="23296.html">Table_MirroredBytes</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawTempleBackdrop_Flipped</td>
+<td class="address-2"><span id="47561"></span>47561</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for eight pixel rows.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawTempleBackdrop_Flipped_Loop</td>
+<td class="address-2"><span id="47563"></span>47563</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the pixel row counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47564"></span>47564</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="4">Fetch the mirrored version of this byte of the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47565"></span>47565</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47566"></span>47566</td>
+<td class="instruction">LD B,91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47568"></span>47568</td>
+<td class="instruction">LD A,(BC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47569"></span>47569</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write it to the screen buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47570"></span>47570</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="2">Move on to the next byte of the tile, and down one pixel row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47571"></span>47571</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47572"></span>47572</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the pixel row counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47573"></span>47573</td>
+<td class="instruction">DJNZ <a href="47477.html#47563">DrawTempleBackdrop_Flipped_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel row counter by one and loop back to <a href="47477.html#47563">DrawTempleBackdrop_Flipped_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47575"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next tile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawTempleBackdrop_NextTile</td>
+<td class="address-2"><span id="47575"></span>47575</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the map position from the stack, and move on to the next tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47576"></span>47576</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47577"></span>47577</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the row and tile counters from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47578"></span>47578</td>
+<td class="instruction">DJNZ <a href="47477.html#47484">DrawTempleBackdrop_Tile_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the tile counter by one and loop back to <a href="47477.html#47484">DrawTempleBackdrop_Tile_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47580"></span>47580</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one and loop back to <a href="47477.html#47482">DrawTempleBackdrop_Row_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47581"></span>47581</td>
+<td class="instruction">JR NZ,<a href="47477.html#47482">DrawTempleBackdrop_Row_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47583"></span>47583</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47430.html">47430</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47477">Map</a></td>
+<td class="next">
+Next: <a href="47584.html">47584</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/B975.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

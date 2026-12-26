@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 47271</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 47271. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 47271" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 47271. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47271.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47271.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 47271",
+"name": "Yie Ar Kung-Fu: Routine at 47271",
+"description": "Yie Ar Kung-Fu: Routine at 47271. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47271.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 47271"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47271.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47251.html">47251</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47271">Map</a></td>
+<td class="next">
+Next: <a href="47344.html">47344</a>
+</td>
+</tr>
+</table>
+<div class="description">47271: Read New Key</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="47138.html">RedefineKeys</a>.
+</div>
+<div class="paragraph">
+Waits for a key which can be used as a control, then prints it.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Port selector for the key</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Bit for the key</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ReadNewKey</td>
+<td class="address-2"><span id="47271"></span>47271</td>
+<td class="instruction">CALL 654</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/654.html">KEY_SCAN</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47274"></span>
+<div class="comments">
+<div class="paragraph">
+The ROM numbers the keys downwards from 47. Turn this around, so that bits 0-2 hold the row and the bits above them hold the position in the row, starting from 1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47274"></span>47274</td>
+<td class="instruction">LD A,47</td>
+<td class="comment-1" rowspan="3">Subtract the key number from 47 and store the result in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47276"></span>47276</td>
+<td class="instruction">SUB E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47277"></span>47277</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47278"></span>
+<div class="comments">
+<div class="paragraph">
+Make the port selector, which has only the bit for this row reset.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47278"></span>47278</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="3">Set a counter to the row plus one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47280"></span>47280</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47281"></span>47281</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47282"></span>47282</td>
+<td class="instruction">LD A,127</td>
+<td class="comment-1" rowspan="1">Start with just bit 7 reset.</td>
+</tr>
+<tr>
+<td class="asm-label">ReadNewKey_Row_Loop</td>
+<td class="address-2"><span id="47284"></span>47284</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Move the reset bit along by one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47285"></span>47285</td>
+<td class="instruction">DJNZ <a href="47271.html#47284">ReadNewKey_Row_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="47271.html#47284">ReadNewKey_Row_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47287"></span>47287</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Store the port selector in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47288"></span>
+<div class="comments">
+<div class="paragraph">
+Make the bit to test, which depends on the position of the key in the row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47288"></span>47288</td>
+<td class="instruction">SRL C</td>
+<td class="comment-1" rowspan="3">Shift the position in the row down to bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47290"></span>47290</td>
+<td class="instruction">SRL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47292"></span>47292</td>
+<td class="instruction">SRL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47294"></span>47294</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="1">Start with just bit 7 set.</td>
+</tr>
+<tr>
+<td class="asm-label">ReadNewKey_Bit_Loop</td>
+<td class="address-2"><span id="47296"></span>47296</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Move the set bit along by one key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47297"></span>47297</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the position by one and loop back to <a href="47271.html#47296">ReadNewKey_Bit_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47298"></span>47298</td>
+<td class="instruction">JR NZ,<a href="47271.html#47296">ReadNewKey_Bit_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47300"></span>47300</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Store the bit to test in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47301"></span>
+<div class="comments">
+<div class="paragraph">
+Pretend that Caps Shift is held down, then join the ROM just after it reads the keyboard. This gives the key as a capital letter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47301"></span>47301</td>
+<td class="instruction">LD D,39</td>
+<td class="comment-1" rowspan="1">Set the shift key to Caps Shift.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47303"></span>47303</td>
+<td class="instruction">LD A,40</td>
+<td class="comment-1" rowspan="1">The ROM replaces this value before using it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47305"></span>47305</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the port selector and the bit on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47306"></span>47306</td>
+<td class="instruction">CALL 707</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/703.html&#35;707">KEYBOARD</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47309"></span>47309</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the port selector and the bit from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47310"></span>47310</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="47271.html">ReadNewKey</a> if no key was pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47312"></span>47312</td>
+<td class="instruction">JR Z,<a href="47271.html#47271">ReadNewKey</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47314"></span>
+<div class="comments">
+<div class="paragraph">
+These keys can't be used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47314"></span>47314</td>
+<td class="instruction">CP 13</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="47271.html">ReadNewKey</a> if this is Enter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47316"></span>47316</td>
+<td class="instruction">JR Z,<a href="47271.html#47271">ReadNewKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47318"></span>47318</td>
+<td class="instruction">CP 14</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="47271.html">ReadNewKey</a> if this is Symbol Shift.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47320"></span>47320</td>
+<td class="instruction">JR Z,<a href="47271.html#47271">ReadNewKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47322"></span>47322</td>
+<td class="instruction">CP 32</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="47271.html">ReadNewKey</a> if this is Space.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47324"></span>47324</td>
+<td class="instruction">JR Z,<a href="47271.html#47271">ReadNewKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47326"></span>47326</td>
+<td class="instruction">CP 39</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="47271.html">ReadNewKey</a> if this is Caps Shift.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47328"></span>47328</td>
+<td class="instruction">JR Z,<a href="47271.html#47271">ReadNewKey</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47330"></span>
+<div class="comments">
+<div class="paragraph">
+Show the key after the name of the control.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47330"></span>47330</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the key on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47331"></span>47331</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="2">Print a space using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47333"></span>47333</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47334"></span>47334</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the key from the stack and print it using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47335"></span>47335</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47336"></span>
+<div class="comments">
+<div class="paragraph">
+Pause for about a second, so there's time to let go of the key.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47336"></span>47336</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the port selector and the bit on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47337"></span>47337</td>
+<td class="instruction">LD B,50</td>
+<td class="comment-1" rowspan="1">Set a counter for 50 frames.</td>
+</tr>
+<tr>
+<td class="asm-label">ReadNewKey_Pause</td>
+<td class="address-2"><span id="47339"></span>47339</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47340"></span>47340</td>
+<td class="instruction">DJNZ <a href="47271.html#47339">ReadNewKey_Pause</a></td>
+<td class="comment-1" rowspan="1">Decrease the frame counter by one and loop back to <a href="47271.html#47339">ReadNewKey_Pause</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47342"></span>47342</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the port selector and the bit from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47343"></span>47343</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/bank7/63111.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/63137.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47251.html">47251</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47271">Map</a></td>
+<td class="next">
+Next: <a href="47344.html">47344</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/B8A7.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

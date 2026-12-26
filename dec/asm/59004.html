@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 59004</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 59004. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 59004" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 59004. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59004.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59004.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 59004",
+"name": "Yie Ar Kung-Fu: Routine at 59004",
+"description": "Yie Ar Kung-Fu: Routine at 59004. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59004.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 59004"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59004.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58980.html">58980</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59004">Map</a></td>
+<td class="next">
+Next: <a href="59087.html">59087</a>
+</td>
+</tr>
+</table>
+<div class="description">59004: Face Fighters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="58252.html">FightLoop</a>.
+</div>
+<div class="paragraph">
+Turns the fighters to face each other and works out how far apart they are.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FaceFighters</td>
+<td class="address-2"><span id="59004"></span>59004</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="4">Subtract the position of the player from the position of the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59008"></span>59008</td>
+<td class="instruction">LD A,(IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59011"></span>59011</td>
+<td class="instruction">LD IX,31020</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59015"></span>59015</td>
+<td class="instruction">SUB (IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59018"></span>59018</td>
+<td class="instruction">LD (60803),A</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="60774.html#60803">Fighter_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59021"></span>59021</td>
+<td class="instruction">JR Z,<a href="59004.html#59068">FaceFighters_TestDistance</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59004.html#59068">FaceFighters_TestDistance</a> if they are at the same position, leaving them facing the same way as before.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59023"></span>59023</td>
+<td class="instruction">JR NC,<a href="59004.html#59050">FaceFighters_OpponentRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59004.html#59050">FaceFighters_OpponentRight</a> if the opponent is to the right of the player.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59025"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is on the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59025"></span>59025</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="2">Make the distance positive, and write it to *<a href="60774.html#60803">Fighter_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59027"></span>59027</td>
+<td class="instruction">LD (60803),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59030"></span>59030</td>
+<td class="instruction">SET 0,(IX+5)</td>
+<td class="comment-1" rowspan="1">Make the player face left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59034"></span>59034</td>
+<td class="instruction">LD A,(61752)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59004.html#59068">FaceFighters_TestDistance</a> if *<a href="61752.html">FlyingAttackFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59037"></span>59037</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59038"></span>59038</td>
+<td class="instruction">JR NZ,<a href="59004.html#59068">FaceFighters_TestDistance</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59040"></span>59040</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="2">Make the opponent face right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59044"></span>59044</td>
+<td class="instruction">RES 0,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59048"></span>59048</td>
+<td class="instruction">JR <a href="59004.html#59068">FaceFighters_TestDistance</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59004.html#59068">FaceFighters_TestDistance</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59050"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FaceFighters_OpponentRight</td>
+<td class="address-2"><span id="59050"></span>59050</td>
+<td class="instruction">RES 0,(IX+5)</td>
+<td class="comment-1" rowspan="1">Make the player face right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59054"></span>59054</td>
+<td class="instruction">LD A,(61752)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59004.html#59068">FaceFighters_TestDistance</a> if *<a href="61752.html">FlyingAttackFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59057"></span>59057</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59058"></span>59058</td>
+<td class="instruction">JR NZ,<a href="59004.html#59068">FaceFighters_TestDistance</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59060"></span>59060</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="2">Make the opponent face left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59064"></span>59064</td>
+<td class="instruction">SET 0,(IX+5)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59068"></span>
+<div class="comments">
+<div class="paragraph">
+Keep a flag for how far apart they are, which decides what the opponent does next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FaceFighters_TestDistance</td>
+<td class="address-2"><span id="59068"></span>59068</td>
+<td class="instruction">LD A,(60803)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59004.html#59081">FaceFighters_Close</a> if *<a href="60774.html#60803">Fighter_Distance</a> is less than 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59071"></span>59071</td>
+<td class="instruction">CP 64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59073"></span>59073</td>
+<td class="instruction">JR C,<a href="59004.html#59081">FaceFighters_Close</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59075"></span>59075</td>
+<td class="instruction">LD HL,60790</td>
+<td class="comment-1" rowspan="2">Set the flag in *<a href="60774.html#60790">Fight_Flags</a> which shows that the fighters are far apart.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59078"></span>59078</td>
+<td class="instruction">SET 2,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59080"></span>59080</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59081"></span>
+<div class="comments">
+<div class="paragraph">
+The fighters are close together.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FaceFighters_Close</td>
+<td class="address-2"><span id="59081"></span>59081</td>
+<td class="instruction">LD HL,60790</td>
+<td class="comment-1" rowspan="2">Clear the flag in *<a href="60774.html#60790">Fight_Flags</a> which shows that the fighters are far apart.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59084"></span>59084</td>
+<td class="instruction">RES 2,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59086"></span>59086</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/bank7/61565.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/61667.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58980.html">58980</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59004">Map</a></td>
+<td class="next">
+Next: <a href="59087.html">59087</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/E67C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

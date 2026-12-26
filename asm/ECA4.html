@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at ECA4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at ECA4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at ECA4" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at ECA4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/ECA4.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/ECA4.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at ECA4",
+"name": "Yie Ar Kung-Fu: Routine at ECA4",
+"description": "Yie Ar Kung-Fu: Routine at ECA4. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/ECA4.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at ECA4"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/ECA4.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EC0C.html">EC0C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#eca4">Map</a></td>
+<td class="next">
+Next: <a href="ED0A.html">ED0A</a>
+</td>
+</tr>
+</table>
+<div class="description">ECA4: Walk Right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="EC0C.html">WalkLeft</a>.
+</div>
+<div class="paragraph">
+The action for pressing right. This works in the same way as <a href="EC0C.html">WalkLeft</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Fighter state</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WalkRight</td>
+<td class="address-2"><span id="eca4"></span>ECA4</td>
+<td class="instruction">CALL <a href="EC0C.html#ec93">Walk_ClearSound</a></td>
+<td class="comment-1" rowspan="1">Call <a href="EC0C.html#ec93">Walk_ClearSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eca7"></span>ECA7</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ECA4.html#eccc">WalkRight_TakeStep</a> if this is the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecaa"></span>ECAA</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecab"></span>ECAB</td>
+<td class="instruction">JR Z,<a href="ECA4.html#eccc">WalkRight_TakeStep</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecad"></span>ECAD</td>
+<td class="instruction">LD A,($ED83)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ECA4.html#eccc">WalkRight_TakeStep</a> if *<a href="ED66.html#ed83">Fighter_Distance</a> is 2C or more, to keep walking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecb0"></span>ECB0</td>
+<td class="instruction">CP $2C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecb2"></span>ECB2</td>
+<td class="instruction">JR NC,<a href="ECA4.html#eccc">WalkRight_TakeStep</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecb4"></span>ECB4</td>
+<td class="instruction">CP $14</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EC0C.html#ec55">BackAwayLeft</a> if it is less than 14, to back away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecb6"></span>ECB6</td>
+<td class="instruction">JR C,<a href="EC0C.html#ec55">BackAwayLeft</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ecb8"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is close enough, so take one last step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WalkRight_LastStep</td>
+<td class="address-2"><span id="ecb8"></span>ECB8</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ECA4.html#ecc4">WalkRight_Finish</a> if the opponent is at the right edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecbb"></span>ECBB</td>
+<td class="instruction">CP $C8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecbd"></span>ECBD</td>
+<td class="instruction">JR NC,<a href="ECA4.html#ecc4">WalkRight_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecbf"></span>ECBF</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Move 04 pixels to the right using <a href="EC0C.html#ec7a">Walk_Step</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecc1"></span>ECC1</td>
+<td class="instruction">CALL <a href="EC0C.html#ec7a">Walk_Step</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ecc4"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent has finished walking, so they are free to choose a new action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WalkRight_Finish</td>
+<td class="address-2"><span id="ecc4"></span>ECC4</td>
+<td class="instruction">LD HL,$ED76</td>
+<td class="comment-1" rowspan="2">Clear the flag in *<a href="ED66.html#ed76">Fight_Flags</a> which shows that the opponent is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecc7"></span>ECC7</td>
+<td class="instruction">RES 0,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecc9"></span>ECC9</td>
+<td class="instruction">JP <a href="E38C.html#e406">FightLoop_Player</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E38C.html#e406">FightLoop_Player</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eccc"></span>
+<div class="comments">
+<div class="paragraph">
+Take a step to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WalkRight_TakeStep</td>
+<td class="address-2"><span id="eccc"></span>ECCC</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ECA4.html#ecd8">WalkRight_Continue</a> if the fighter is at the right edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eccf"></span>ECCF</td>
+<td class="instruction">CP $C8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecd1"></span>ECD1</td>
+<td class="instruction">JR NC,<a href="ECA4.html#ecd8">WalkRight_Continue</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecd3"></span>ECD3</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Move 04 pixels to the right using <a href="EC0C.html#ec7a">Walk_Step</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecd5"></span>ECD5</td>
+<td class="instruction">CALL <a href="EC0C.html#ec7a">Walk_Step</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ecd8"></span>
+<div class="comments">
+<div class="paragraph">
+The step has been taken, or there was no room for it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WalkRight_Continue</td>
+<td class="address-2"><span id="ecd8"></span>ECD8</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E38C.html#e447">FightLoop_Update</a> if this is the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecdb"></span>ECDB</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecdc"></span>ECDC</td>
+<td class="instruction">JP Z,<a href="E38C.html#e447">FightLoop_Update</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecdf"></span>ECDF</td>
+<td class="instruction">LD HL,$ECA4</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EAF2.html#eb00">SetNextRoutine</a> to carry on from <a href="ECA4.html">WalkRight</a> next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ece2"></span>ECE2</td>
+<td class="instruction">JP <a href="EAF2.html#eb00">SetNextRoutine</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ece5"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="EC0C.html">WalkLeft</a>.
+</div>
+<div class="paragraph">
+The opponent is too close, so back away to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">BackAwayRight</td>
+<td class="address-2"><span id="ece5"></span>ECE5</td>
+<td class="instruction">LD A,($ED83)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ECA4.html#ecb8">WalkRight_LastStep</a> if *<a href="ED66.html#ed83">Fighter_Distance</a> is 10 or more, as this is far enough.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ece8"></span>ECE8</td>
+<td class="instruction">CP $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecea"></span>ECEA</td>
+<td class="instruction">JP NC,<a href="ECA4.html#ecb8">WalkRight_LastStep</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eced"></span>ECED</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ECA4.html#ecff">BackAwayRight_TakeStep</a> if the opponent isn't at the right edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecf0"></span>ECF0</td>
+<td class="instruction">CP $C8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecf2"></span>ECF2</td>
+<td class="instruction">JR C,<a href="ECA4.html#ecff">BackAwayRight_TakeStep</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ecf4"></span>
+<div class="comments">
+<div class="paragraph">
+There's no more room on this side, so go past the player instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecf4"></span>ECF4</td>
+<td class="instruction">LD A,$FC</td>
+<td class="comment-1" rowspan="2">Move 04 pixels to the left using <a href="EC0C.html#ec7a">Walk_Step</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecf6"></span>ECF6</td>
+<td class="instruction">CALL <a href="EC0C.html#ec7a">Walk_Step</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecf9"></span>ECF9</td>
+<td class="instruction">LD HL,$EC55</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EAF2.html#eb00">SetNextRoutine</a> to carry on from <a href="EC0C.html#ec55">BackAwayLeft</a> next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecfc"></span>ECFC</td>
+<td class="instruction">JP <a href="EAF2.html#eb00">SetNextRoutine</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ecff"></span>
+<div class="comments">
+<div class="paragraph">
+There is still room, so keep going.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">BackAwayRight_TakeStep</td>
+<td class="address-2"><span id="ecff"></span>ECFF</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Move 04 pixels to the right using <a href="EC0C.html#ec7a">Walk_Step</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed01"></span>ED01</td>
+<td class="instruction">CALL <a href="EC0C.html#ec7a">Walk_Step</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed04"></span>ED04</td>
+<td class="instruction">LD HL,$ECE5</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EAF2.html#eb00">SetNextRoutine</a> to carry on from <a href="ECA4.html#ece5">BackAwayRight</a> next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed07"></span>ED07</td>
+<td class="instruction">JP <a href="EAF2.html#eb00">SetNextRoutine</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/bank7/E48D.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/asm/D792.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EC0C.html">EC0C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#eca4">Map</a></td>
+<td class="next">
+Next: <a href="ED0A.html">ED0A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/60580.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

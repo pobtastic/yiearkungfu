@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at EAF2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at EAF2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at EAF2" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at EAF2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/EAF2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/EAF2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at EAF2",
+"name": "Yie Ar Kung-Fu: Routine at EAF2",
+"description": "Yie Ar Kung-Fu: Routine at EAF2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/EAF2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at EAF2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/EAF2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EADE.html">EADE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#eaf2">Map</a></td>
+<td class="next">
+Next: <a href="EB3D.html">EB3D</a>
+</td>
+</tr>
+</table>
+<div class="description">EAF2: Perform Up Right Punch</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The action for punching while pressing up and right. It rises, holds and then comes back down.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Fighter state</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformUpRightPunch</td>
+<td class="address-2"><span id="eaf2"></span>EAF2</td>
+<td class="instruction">LD (IX+$04),$06</td>
+<td class="comment-1" rowspan="1">Set the frame to 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eaf6"></span>EAF6</td>
+<td class="instruction">LD (IX+$01),$47</td>
+<td class="comment-1" rowspan="1">Lift the fighter off the ground.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eafa"></span>EAFA</td>
+<td class="instruction">CALL <a href="ED43.html">LungeFighter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ED43.html">LungeFighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eafd"></span>EAFD</td>
+<td class="instruction">LD HL,$EB1C</td>
+<td class="comment-1" rowspan="1">Carry on from <a href="EAF2.html#eb1c">PerformUpRightPunch_Top</a> next time.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb00"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="EB51.html">Crouch</a>, <a href="EB8F.html">JumpRight</a>, <a href="EC0C.html">WalkLeft</a>, <a href="ECA4.html">WalkRight</a> and <a href="F0D4.html">PerformFlyingAttack</a>.
+</div>
+<div class="paragraph">
+Set the routine which carries on with this action. The address is in <span class="register">HL</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetNextRoutine</td>
+<td class="address-2"><span id="eb00"></span>EB00</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EAF2.html#eb11">SetNextRoutine_Player</a> if this is the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb03"></span>EB03</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb04"></span>EB04</td>
+<td class="instruction">JR Z,<a href="EAF2.html#eb11">SetNextRoutine_Player</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb06"></span>EB06</td>
+<td class="instruction">LD ($ED7B),HL</td>
+<td class="comment-1" rowspan="1">Write the address to *<a href="ED66.html#ed7b">Opponent_Routine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb09"></span>EB09</td>
+<td class="instruction">LD HL,$ED76</td>
+<td class="comment-1" rowspan="2">Set the flag in *<a href="ED66.html#ed76">Fight_Flags</a> which shows that the opponent is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb0c"></span>EB0C</td>
+<td class="instruction">SET 0,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb0e"></span>EB0E</td>
+<td class="instruction">JP <a href="E38C.html#e406">FightLoop_Player</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E38C.html#e406">FightLoop_Player</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb11"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetNextRoutine_Player</td>
+<td class="address-2"><span id="eb11"></span>EB11</td>
+<td class="instruction">LD ($ED79),HL</td>
+<td class="comment-1" rowspan="1">Write the address to *<a href="ED66.html#ed79">Player_Routine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb14"></span>EB14</td>
+<td class="instruction">LD HL,$ED76</td>
+<td class="comment-1" rowspan="2">Set the flag in *<a href="ED66.html#ed76">Fight_Flags</a> which shows that the player is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb17"></span>EB17</td>
+<td class="instruction">SET 1,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb19"></span>EB19</td>
+<td class="instruction">JP <a href="E38C.html#e447">FightLoop_Update</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E38C.html#e447">FightLoop_Update</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb1c"></span>
+<div class="comments">
+<div class="paragraph">
+Hold at the top. This is the only part which can hit anyone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformUpRightPunch_Top</td>
+<td class="address-1"><span id="eb1c"></span>EB1C</td>
+<td class="instruction">SET 7,(IX+$05)</td>
+<td class="comment-1" rowspan="1">Set the flag which shows that the fighter is attacking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb20"></span>EB20</td>
+<td class="instruction">LD (IX+$01),$4F</td>
+<td class="comment-1" rowspan="1">Lift the fighter even higher.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb24"></span>EB24</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E5F7.html">HoldAction</a> to hold this for 03 trips around the loop, then carry on from <a href="EAF2.html#eb2c">PerformUpRightPunch_Land</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb26"></span>EB26</td>
+<td class="instruction">LD HL,$EB2C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb29"></span>EB29</td>
+<td class="instruction">JP <a href="E5F7.html">HoldAction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb2c"></span>
+<div class="comments">
+<div class="paragraph">
+Come back down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformUpRightPunch_Land</td>
+<td class="address-1"><span id="eb2c"></span>EB2C</td>
+<td class="instruction">RES 7,(IX+$05)</td>
+<td class="comment-1" rowspan="1">Clear the flag which shows that the fighter is attacking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb30"></span>EB30</td>
+<td class="instruction">LD (IX+$01),$47</td>
+<td class="comment-1" rowspan="1">Lower the fighter, but not all the way to the ground.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb34"></span>EB34</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="2">Test which fighter this is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb37"></span>EB37</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb38"></span>EB38</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EAA4.html#eab9">HoldLastFrame</a> to hold this for one more trip around the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb3a"></span>EB3A</td>
+<td class="instruction">JP <a href="EAA4.html#eab9">HoldLastFrame</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/bank7/E6A2.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="EADE.html">EADE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#eaf2">Map</a></td>
+<td class="next">
+Next: <a href="EB3D.html">EB3D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/60146.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

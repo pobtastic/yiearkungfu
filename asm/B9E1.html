@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at B9E1</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at B9E1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at B9E1" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at B9E1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B9E1.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B9E1.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at B9E1",
+"name": "Yie Ar Kung-Fu: Routine at B9E1",
+"description": "Yie Ar Kung-Fu: Routine at B9E1. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B9E1.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B9E1"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B9E1.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B9E0.html">B9E0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b9e1">Map</a></td>
+<td class="next">
+Next: <a href="BA1B.html">BA1B</a>
+</td>
+</tr>
+</table>
+<div class="description">B9E1: Wipe Screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="7418.html">PrepareStage</a>, <a href="B7AA.html">TitleScreen</a> and <a href="B822.html">RedefineKeys</a>.
+</div>
+<div class="paragraph">
+Blanks the screen one attribute column at a time, then clears it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b9e1"></span>
+<div class="comments">
+<div class="paragraph">
+The wipe goes from right to left, and works up each column from the bottom.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WipeScreen</td>
+<td class="address-2"><span id="b9e1"></span>B9E1</td>
+<td class="instruction">LD HL,$5AFF</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 5AFF (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9e4"></span>B9E4</td>
+<td class="instruction">LD C,$20</td>
+<td class="comment-1" rowspan="1">Set a counter for 20 columns.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b9e6"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for a frame at each column, so that the wipe can be seen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WipeScreen_Column_Loop</td>
+<td class="address-2"><span id="b9e6"></span>B9E6</td>
+<td class="instruction">LD DE,$FFE0</td>
+<td class="comment-1" rowspan="1">Use FFE0 to move up by one row at a time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9e9"></span>B9E9</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9ea"></span>B9EA</td>
+<td class="instruction">LD B,$18</td>
+<td class="comment-1" rowspan="1">Set a counter for 18 rows.</td>
+</tr>
+<tr>
+<td class="asm-label">WipeScreen_Row_Loop</td>
+<td class="address-2"><span id="b9ec"></span>B9EC</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Write INK:
+BLACK,
+PAPER:
+BLACK
+
+ to *<span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9ee"></span>B9EE</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move up to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9ef"></span>B9EF</td>
+<td class="instruction">DJNZ <a href="B9E1.html#b9ec">WipeScreen_Row_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="B9E1.html#b9ec">WipeScreen_Row_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9f1"></span>B9F1</td>
+<td class="instruction">LD DE,$0800</td>
+<td class="comment-1" rowspan="1">Set a counter for a short delay.</td>
+</tr>
+<tr>
+<td class="asm-label">WipeScreen_Delay_Loop</td>
+<td class="address-2"><span id="b9f4"></span>B9F4</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="4">Decrease the delay counter by one and loop back to <a href="B9E1.html#b9f4">WipeScreen_Delay_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9f5"></span>B9F5</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9f6"></span>B9F6</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9f7"></span>B9F7</td>
+<td class="instruction">JR NZ,<a href="B9E1.html#b9f4">WipeScreen_Delay_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9f9"></span>B9F9</td>
+<td class="instruction">LD DE,$02FF</td>
+<td class="comment-1" rowspan="2">Move to the bottom of the next column to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9fc"></span>B9FC</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9fd"></span>B9FD</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the column counter by one and loop back to <a href="B9E1.html#b9e6">WipeScreen_Column_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9fe"></span>B9FE</td>
+<td class="instruction">JR NZ,<a href="B9E1.html#b9e6">WipeScreen_Column_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba00"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing can be seen now, so clear the pixels before setting the normal colours.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba00"></span>BA00</td>
+<td class="instruction">LD HL,$4000</td>
+<td class="comment-1" rowspan="5">Clear the whole of the screen buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba03"></span>BA03</td>
+<td class="instruction">LD DE,$4001</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba06"></span>BA06</td>
+<td class="instruction">LD BC,$17FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba09"></span>BA09</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba0b"></span>BA0B</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba0d"></span>BA0D</td>
+<td class="instruction">LD HL,$5800</td>
+<td class="comment-1" rowspan="5">Write INK:
+WHITE,
+PAPER:
+BLACK
+
+ to the whole of the attribute buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba10"></span>BA10</td>
+<td class="instruction">LD DE,$5801</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba13"></span>BA13</td>
+<td class="instruction">LD BC,$02FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba16"></span>BA16</td>
+<td class="instruction">LD (HL),$07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba18"></span>BA18</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba1a"></span>BA1A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/AAAF.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/asm/AAE9.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B9E0.html">B9E0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b9e1">Map</a></td>
+<td class="next">
+Next: <a href="BA1B.html">BA1B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/47585.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,3152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Data at 7940</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Data at 7940. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Data at 7940" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Data at 7940. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7940.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7940.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Data at 7940",
+"name": "Yie Ar Kung-Fu: Data at 7940",
+"description": "Yie Ar Kung-Fu: Data at 7940. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7940.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 7940"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7940.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7936.html">7936</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7940">Map</a></td>
+<td class="next">
+Next: <a href="7B90.html">7B90</a>
+</td>
+</tr>
+</table>
+<div class="description">7940: Table: Collisions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Eight bytes for each frame of every fighter, used by <a href="EDD3.html">CheckForHits</a> to see who has been hit. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bytes</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00 to 01</td>
+<td class="centre" colspan="1" rowspan="1">Two ranges where a high attack hits this fighter</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02 to 03</td>
+<td class="centre" colspan="1" rowspan="1">Two ranges where a middle attack hits this fighter</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04 to 05</td>
+<td class="centre" colspan="1" rowspan="1">Two ranges where a low attack hits this fighter</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">06</td>
+<td class="centre" colspan="1" rowspan="1">Bits 4-7: attack height. Bits 0-3: heights it can't be hit at</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">07</td>
+<td class="centre" colspan="1" rowspan="1">How far the attack reaches, compared to a normal one</td>
+</tr>
+</table> The ranges are distances in pixels. Each one is stored in a single byte, in steps of four pixels, with the start in bits 0-3 and the end in bits 4-7. They are only listed once below if both of them are the same.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7940"></span>
+<div class="comments">
+<div class="paragraph">
+Oolong.
+</div>
+<div class="paragraph">
+Frame 00: <a href="8000.html">Graphics_Oolong</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_Collisions</td>
+<td class="address-1"><span id="7940"></span>7940</td>
+<td class="instruction">DEFB $76,$42</td>
+<td class="comment-1" rowspan="1">High: 18 to 1C or 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7942"></span>7942</td>
+<td class="instruction">DEFB $40,$40</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7944"></span>7944</td>
+<td class="instruction">DEFB $54,$10</td>
+<td class="comment-1" rowspan="1">Low: 10 to 14 or 00 to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7946"></span>7946</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7947"></span>7947</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7948"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 01: <a href="8000.html#8175">Graphics_Oolong_FrameOne</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7948"></span>7948</td>
+<td class="instruction">DEFB $76,$42</td>
+<td class="comment-1" rowspan="1">High: 18 to 1C or 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="794a"></span>794A</td>
+<td class="instruction">DEFB $41,$41</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="794c"></span>794C</td>
+<td class="instruction">DEFB $41,$41</td>
+<td class="comment-1" rowspan="1">Low: 04 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="794e"></span>794E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="794f"></span>794F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7950"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02: <a href="8000.html#82ea">Graphics_Oolong_FrameTwo</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7950"></span>7950</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7952"></span>7952</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7954"></span>7954</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7956"></span>7956</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7957"></span>7957</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7958"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03: <a href="8000.html#83c9">Graphics_Oolong_FrameThree</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7958"></span>7958</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="795a"></span>795A</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="795c"></span>795C</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="795e"></span>795E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="795f"></span>795F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7960"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 04: <a href="8000.html#849e">Graphics_Oolong_FrameFour</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7960"></span>7960</td>
+<td class="instruction">DEFB $72,$72</td>
+<td class="comment-1" rowspan="1">High: 08 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7962"></span>7962</td>
+<td class="instruction">DEFB $51,$51</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7964"></span>7964</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7966"></span>7966</td>
+<td class="instruction">DEFB $41</td>
+<td class="comment-1" rowspan="1">Attack height: high. Can't be hit by low attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7967"></span>7967</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7968"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 05: <a href="8000.html#85a5">Graphics_Oolong_FrameFive</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7968"></span>7968</td>
+<td class="instruction">DEFB $71,$71</td>
+<td class="comment-1" rowspan="1">High: 04 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="796a"></span>796A</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="796c"></span>796C</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="796e"></span>796E</td>
+<td class="instruction">DEFB $41</td>
+<td class="comment-1" rowspan="1">Attack height: high. Can't be hit by low attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="796f"></span>796F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7970"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 06: <a href="8000.html#86ac">Graphics_Oolong_FrameSix</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7970"></span>7970</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7972"></span>7972</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7974"></span>7974</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7976"></span>7976</td>
+<td class="instruction">DEFB $47</td>
+<td class="comment-1" rowspan="1">Attack height: high. Can't be hit at any height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7977"></span>7977</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7978"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 07: <a href="8000.html#87e5">Graphics_Oolong_FrameSeven</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7978"></span>7978</td>
+<td class="instruction">DEFB $76,$43</td>
+<td class="comment-1" rowspan="1">High: 18 to 1C or 0C to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="797a"></span>797A</td>
+<td class="instruction">DEFB $52,$52</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="797c"></span>797C</td>
+<td class="instruction">DEFB $43,$43</td>
+<td class="comment-1" rowspan="1">Low: 0C to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="797e"></span>797E</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Attack height: high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="797f"></span>797F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7980"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 08: <a href="8000.html#8978">Graphics_Oolong_FrameEight</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7980"></span>7980</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7982"></span>7982</td>
+<td class="instruction">DEFB $72,$72</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7984"></span>7984</td>
+<td class="instruction">DEFB $65,$20</td>
+<td class="comment-1" rowspan="1">Low: 14 to 18 or 00 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7986"></span>7986</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">Attack height: middle. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7987"></span>7987</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7988"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 09: <a href="8000.html#8abb">Graphics_Oolong_FrameNine</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7988"></span>7988</td>
+<td class="instruction">DEFB $20,$20</td>
+<td class="comment-1" rowspan="1">High: 00 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="798a"></span>798A</td>
+<td class="instruction">DEFB $71,$71</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="798c"></span>798C</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="798e"></span>798E</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1">Attack height: middle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="798f"></span>798F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7990"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0A: <a href="8000.html#8c30">Graphics_Oolong_FrameTen</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7990"></span>7990</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7992"></span>7992</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7994"></span>7994</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Low: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7996"></span>7996</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">Attack height: middle. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7997"></span>7997</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7998"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0B: <a href="8000.html#8d69">Graphics_Oolong_FrameEleven</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7998"></span>7998</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="799a"></span>799A</td>
+<td class="instruction">DEFB $30,$30</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="799c"></span>799C</td>
+<td class="instruction">DEFB $70,$70</td>
+<td class="comment-1" rowspan="1">Low: 00 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="799e"></span>799E</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1">Attack height: low. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="799f"></span>799F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79a0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0C: <a href="8000.html#8ec0">Graphics_Oolong_FrameTwelve</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a0"></span>79A0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a2"></span>79A2</td>
+<td class="instruction">DEFB $52,$52</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a4"></span>79A4</td>
+<td class="instruction">DEFB $72,$72</td>
+<td class="comment-1" rowspan="1">Low: 08 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a6"></span>79A6</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1">Attack height: low. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a7"></span>79A7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79a8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0D: <a href="8000.html#8fe5">Graphics_Oolong_FrameThirteen</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a8"></span>79A8</td>
+<td class="instruction">DEFB $63,$63</td>
+<td class="comment-1" rowspan="1">High: 0C to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79aa"></span>79AA</td>
+<td class="instruction">DEFB $51,$51</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ac"></span>79AC</td>
+<td class="instruction">DEFB $76,$21</td>
+<td class="comment-1" rowspan="1">Low: 18 to 1C or 04 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ae"></span>79AE</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Attack height: low.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79af"></span>79AF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79b0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0E: <a href="8000.html#9164">Graphics_Oolong_FrameFourteen</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79b0"></span>79B0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79b2"></span>79B2</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79b4"></span>79B4</td>
+<td class="instruction">DEFB $70,$70</td>
+<td class="comment-1" rowspan="1">Low: 00 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79b6"></span>79B6</td>
+<td class="instruction">DEFB $44</td>
+<td class="comment-1" rowspan="1">Attack height: high. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79b7"></span>79B7</td>
+<td class="instruction">DEFB $F4</td>
+<td class="comment-1" rowspan="1">Reach: 0C pixels shorter than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79b8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 0F: <a href="8000.html#929d">Graphics_Oolong_FrameFifteen</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79b8"></span>79B8</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ba"></span>79BA</td>
+<td class="instruction">DEFB $54,$54</td>
+<td class="comment-1" rowspan="1">Middle: 10 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79bc"></span>79BC</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Low: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79be"></span>79BE</td>
+<td class="instruction">DEFB $44</td>
+<td class="comment-1" rowspan="1">Attack height: high. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79bf"></span>79BF</td>
+<td class="instruction">DEFB $F8</td>
+<td class="comment-1" rowspan="1">Reach: 08 pixels shorter than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79c0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 10: <a href="8000.html#93fe">Graphics_Oolong_FrameSixteen</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79c0"></span>79C0</td>
+<td class="instruction">DEFB $76,$43</td>
+<td class="comment-1" rowspan="1">High: 18 to 1C or 0C to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79c2"></span>79C2</td>
+<td class="instruction">DEFB $51,$51</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79c4"></span>79C4</td>
+<td class="instruction">DEFB $65,$21</td>
+<td class="comment-1" rowspan="1">Low: 14 to 18 or 04 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79c6"></span>79C6</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Attack height: high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79c7"></span>79C7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79c8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 11: <a href="8000.html#957d">Graphics_Oolong_FrameSeventeen</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79c8"></span>79C8</td>
+<td class="instruction">DEFB $76,$32</td>
+<td class="comment-1" rowspan="1">High: 18 to 1C or 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ca"></span>79CA</td>
+<td class="instruction">DEFB $62,$62</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79cc"></span>79CC</td>
+<td class="instruction">DEFB $32,$32</td>
+<td class="comment-1" rowspan="1">Low: 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ce"></span>79CE</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Attack height: high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79cf"></span>79CF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79d0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 12: <a href="8000.html#9710">Graphics_Oolong_FrameEighteen</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79d0"></span>79D0</td>
+<td class="instruction">DEFB $76,$43</td>
+<td class="comment-1" rowspan="1">High: 18 to 1C or 0C to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79d2"></span>79D2</td>
+<td class="instruction">DEFB $41,$41</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79d4"></span>79D4</td>
+<td class="instruction">DEFB $65,$21</td>
+<td class="comment-1" rowspan="1">Low: 14 to 18 or 04 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79d6"></span>79D6</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Attack height: high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79d7"></span>79D7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79d8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 13: <a href="8000.html#9885">Graphics_Oolong_FrameNineteen</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79d8"></span>79D8</td>
+<td class="instruction">DEFB $76,$31</td>
+<td class="comment-1" rowspan="1">High: 18 to 1C or 04 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79da"></span>79DA</td>
+<td class="instruction">DEFB $52,$52</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79dc"></span>79DC</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79de"></span>79DE</td>
+<td class="instruction">DEFB $41</td>
+<td class="comment-1" rowspan="1">Attack height: high. Can't be hit by low attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79df"></span>79DF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79e0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 14: <a href="8000.html#99c8">Graphics_Oolong_FrameTwenty</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79e0"></span>79E0</td>
+<td class="instruction">DEFB $61,$61</td>
+<td class="comment-1" rowspan="1">High: 04 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79e2"></span>79E2</td>
+<td class="instruction">DEFB $61,$61</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79e4"></span>79E4</td>
+<td class="instruction">DEFB $61,$61</td>
+<td class="comment-1" rowspan="1">Low: 04 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79e6"></span>79E6</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Attack height: none. Can't be hit at any height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79e7"></span>79E7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79e8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 15: <a href="8000.html#9b87">Graphics_Oolong_FrameTwentyOne</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79e8"></span>79E8</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ea"></span>79EA</td>
+<td class="instruction">DEFB $53,$53</td>
+<td class="comment-1" rowspan="1">Middle: 0C to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ec"></span>79EC</td>
+<td class="instruction">DEFB $51,$51</td>
+<td class="comment-1" rowspan="1">Low: 04 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ee"></span>79EE</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Attack height: none. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ef"></span>79EF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79f0"></span>
+<div class="comments">
+<div class="paragraph">
+Buchu.
+</div>
+<div class="paragraph">
+Frame 00: <a href="9CB6.html">Graphics_Buchu</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collisions_Buchu</td>
+<td class="address-1"><span id="79f0"></span>79F0</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">High: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79f2"></span>79F2</td>
+<td class="instruction">DEFB $40,$40</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79f4"></span>79F4</td>
+<td class="instruction">DEFB $53,$10</td>
+<td class="comment-1" rowspan="1">Low: 0C to 14 or 00 to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79f6"></span>79F6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79f7"></span>79F7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79f8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 01: <a href="9CB6.html#9e8f">Graphics_Buchu_FrameOne</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79f8"></span>79F8</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">High: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79fa"></span>79FA</td>
+<td class="instruction">DEFB $40,$40</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79fc"></span>79FC</td>
+<td class="instruction">DEFB $64,$10</td>
+<td class="comment-1" rowspan="1">Low: 10 to 18 or 00 to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79fe"></span>79FE</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ff"></span>79FF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a00"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02: <a href="9CB6.html#a068">Graphics_Buchu_FrameTwo</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a00"></span>7A00</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a02"></span>7A02</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a04"></span>7A04</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a06"></span>7A06</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a07"></span>7A07</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a08"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03: <a href="9CB6.html#a151">Graphics_Buchu_FrameThree</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a08"></span>7A08</td>
+<td class="instruction">DEFB $70,$70</td>
+<td class="comment-1" rowspan="1">High: 00 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a0a"></span>7A0A</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a0c"></span>7A0C</td>
+<td class="instruction">DEFB $20,$20</td>
+<td class="comment-1" rowspan="1">Low: 00 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a0e"></span>7A0E</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Attack height: high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a0f"></span>7A0F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a10"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 04: <a href="9CB6.html#a32a">Graphics_Buchu_FrameFour</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a10"></span>7A10</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a12"></span>7A12</td>
+<td class="instruction">DEFB $40,$40</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a14"></span>7A14</td>
+<td class="instruction">DEFB $70,$70</td>
+<td class="comment-1" rowspan="1">Low: 00 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a16"></span>7A16</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1">Attack height: low. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a17"></span>7A17</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a18"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 05: <a href="9CB6.html#a46d">Graphics_Buchu_FrameFive</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a18"></span>7A18</td>
+<td class="instruction">DEFB $80,$80</td>
+<td class="comment-1" rowspan="1">High: 00 to 20.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a1a"></span>7A1A</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a1c"></span>7A1C</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a1e"></span>7A1E</td>
+<td class="instruction">DEFB $43</td>
+<td class="comment-1" rowspan="1">Attack height: high. Can't be hit by middle or low attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a1f"></span>7A1F</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Reach: 08 pixels further than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a20"></span>
+<div class="comments">
+<div class="paragraph">
+Star.
+</div>
+<div class="paragraph">
+Frame 00: <a href="A560.html">Graphics_Star</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collisions_Star</td>
+<td class="address-1"><span id="7a20"></span>7A20</td>
+<td class="instruction">DEFB $52,$52</td>
+<td class="comment-1" rowspan="1">High: 08 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a22"></span>7A22</td>
+<td class="instruction">DEFB $52,$52</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a24"></span>7A24</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">Low: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a26"></span>7A26</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a27"></span>7A27</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a28"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 01: <a href="A560.html#a6d5">Graphics_Star_FrameOne</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a28"></span>7A28</td>
+<td class="instruction">DEFB $52,$52</td>
+<td class="comment-1" rowspan="1">High: 08 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a2a"></span>7A2A</td>
+<td class="instruction">DEFB $52,$52</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a2c"></span>7A2C</td>
+<td class="instruction">DEFB $65,$32</td>
+<td class="comment-1" rowspan="1">Low: 14 to 18 or 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a2e"></span>7A2E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a2f"></span>7A2F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a30"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02: <a href="A560.html#a84a">Graphics_Star_FrameTwo</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a30"></span>7A30</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a32"></span>7A32</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a34"></span>7A34</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a36"></span>7A36</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a37"></span>7A37</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a38"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03: <a href="A560.html#a8f7">Graphics_Star_FrameThree</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a38"></span>7A38</td>
+<td class="instruction">DEFB $87,$42</td>
+<td class="comment-1" rowspan="1">High: 1C to 20 or 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a3a"></span>7A3A</td>
+<td class="instruction">DEFB $72,$72</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a3c"></span>7A3C</td>
+<td class="instruction">DEFB $32,$32</td>
+<td class="comment-1" rowspan="1">Low: 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a3e"></span>7A3E</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Attack height: high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a3f"></span>7A3F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a40"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 04: <a href="A560.html#aa6c">Graphics_Star_FrameFour</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a40"></span>7A40</td>
+<td class="instruction">DEFB $21,$21</td>
+<td class="comment-1" rowspan="1">High: 04 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a42"></span>7A42</td>
+<td class="instruction">DEFB $71,$71</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a44"></span>7A44</td>
+<td class="instruction">DEFB $10,$10</td>
+<td class="comment-1" rowspan="1">Low: 00 to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a46"></span>7A46</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1">Attack height: middle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a47"></span>7A47</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a48"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 05: <a href="A560.html#abcd">Graphics_Star_FrameFive</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a48"></span>7A48</td>
+<td class="instruction">DEFB $76,$32</td>
+<td class="comment-1" rowspan="1">High: 18 to 1C or 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a4a"></span>7A4A</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a4c"></span>7A4C</td>
+<td class="instruction">DEFB $65,$32</td>
+<td class="comment-1" rowspan="1">Low: 14 to 18 or 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a4e"></span>7A4E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a4f"></span>7A4F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a50"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 06 isn't used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a50"></span>7A50</td>
+<td class="instruction">DEFB $32,$32</td>
+<td class="comment-1" rowspan="1">High: 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a52"></span>7A52</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a54"></span>7A54</td>
+<td class="instruction">DEFB $53,$53</td>
+<td class="comment-1" rowspan="1">Low: 0C to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a56"></span>7A56</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a57"></span>7A57</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a58"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 07: <a href="AE8F.html">Graphics_StarLowThrow</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a58"></span>7A58</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a5a"></span>7A5A</td>
+<td class="instruction">DEFB $41,$41</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a5c"></span>7A5C</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Low: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a5e"></span>7A5E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a5f"></span>7A5F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a60"></span>
+<div class="comments">
+<div class="paragraph">
+Nuncha.
+</div>
+<div class="paragraph">
+Frame 00: <a href="AFB4.html">Graphics_Nuncha</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collisions_Nuncha</td>
+<td class="address-1"><span id="7a60"></span>7A60</td>
+<td class="instruction">DEFB $76,$42</td>
+<td class="comment-1" rowspan="1">High: 18 to 1C or 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a62"></span>7A62</td>
+<td class="instruction">DEFB $72,$72</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a64"></span>7A64</td>
+<td class="instruction">DEFB $65,$10</td>
+<td class="comment-1" rowspan="1">Low: 14 to 18 or 00 to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a66"></span>7A66</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a67"></span>7A67</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a68"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 01: <a href="AFB4.html#b133">Graphics_Nuncha_FrameOne</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a68"></span>7A68</td>
+<td class="instruction">DEFB $76,$42</td>
+<td class="comment-1" rowspan="1">High: 18 to 1C or 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a6a"></span>7A6A</td>
+<td class="instruction">DEFB $72,$72</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a6c"></span>7A6C</td>
+<td class="instruction">DEFB $52,$52</td>
+<td class="comment-1" rowspan="1">Low: 08 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a6e"></span>7A6E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a6f"></span>7A6F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a70"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02: <a href="AFB4.html#b2b2">Graphics_Nuncha_FrameTwo</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a70"></span>7A70</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a72"></span>7A72</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a74"></span>7A74</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a76"></span>7A76</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a77"></span>7A77</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a78"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03: <a href="AFB4.html#b391">Graphics_Nuncha_FrameThree</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a78"></span>7A78</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a7a"></span>7A7A</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a7c"></span>7A7C</td>
+<td class="instruction">DEFB $54,$10</td>
+<td class="comment-1" rowspan="1">Low: 10 to 14 or 00 to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a7e"></span>7A7E</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Attack height: high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a7f"></span>7A7F</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Reach: 08 pixels further than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a80"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 04: <a href="AFB4.html#b538">Graphics_Nuncha_FrameFour</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a80"></span>7A80</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a82"></span>7A82</td>
+<td class="instruction">DEFB $21,$21</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a84"></span>7A84</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">Low: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a86"></span>7A86</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">Attack height: middle. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a87"></span>7A87</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a88"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 05: <a href="AFB4.html#b653">Graphics_Nuncha_FrameFive</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a88"></span>7A88</td>
+<td class="instruction">DEFB $32,$32</td>
+<td class="comment-1" rowspan="1">High: 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a8a"></span>7A8A</td>
+<td class="instruction">DEFB $41,$41</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a8c"></span>7A8C</td>
+<td class="instruction">DEFB $65,$21</td>
+<td class="comment-1" rowspan="1">Low: 14 to 18 or 04 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a8e"></span>7A8E</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Attack height: low.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a8f"></span>7A8F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a90"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 06 isn't used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a90"></span>7A90</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a92"></span>7A92</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a94"></span>7A94</td>
+<td class="instruction">DEFB $54,$10</td>
+<td class="comment-1" rowspan="1">Low: 10 to 14 or 00 to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a96"></span>7A96</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a97"></span>7A97</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7a98"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 07 isn't used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a98"></span>7A98</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a9a"></span>7A9A</td>
+<td class="instruction">DEFB $61,$61</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a9c"></span>7A9C</td>
+<td class="instruction">DEFB $54,$10</td>
+<td class="comment-1" rowspan="1">Low: 10 to 14 or 00 to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a9e"></span>7A9E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7a9f"></span>7A9F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7aa0"></span>
+<div class="comments">
+<div class="paragraph">
+Pole.
+</div>
+<div class="paragraph">
+Frame 00: <a href="BA80.html">Graphics_Pole</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collisions_Pole</td>
+<td class="address-1"><span id="7aa0"></span>7AA0</td>
+<td class="instruction">DEFB $31,$31</td>
+<td class="comment-1" rowspan="1">High: 04 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aa2"></span>7AA2</td>
+<td class="instruction">DEFB $61,$61</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aa4"></span>7AA4</td>
+<td class="instruction">DEFB $54,$20</td>
+<td class="comment-1" rowspan="1">Low: 10 to 14 or 00 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aa6"></span>7AA6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aa7"></span>7AA7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7aa8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 01: <a href="BA80.html#bbf5">Graphics_Pole_FrameOne</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aa8"></span>7AA8</td>
+<td class="instruction">DEFB $31,$31</td>
+<td class="comment-1" rowspan="1">High: 04 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aaa"></span>7AAA</td>
+<td class="instruction">DEFB $61,$61</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aac"></span>7AAC</td>
+<td class="instruction">DEFB $41,$41</td>
+<td class="comment-1" rowspan="1">Low: 04 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aae"></span>7AAE</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aaf"></span>7AAF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ab0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02: <a href="BA80.html#bd6a">Graphics_Pole_FrameTwo</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ab0"></span>7AB0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ab2"></span>7AB2</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ab4"></span>7AB4</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ab6"></span>7AB6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ab7"></span>7AB7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ab8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03: <a href="BA80.html#be3f">Graphics_Pole_FrameThree</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ab8"></span>7AB8</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aba"></span>7ABA</td>
+<td class="instruction">DEFB $52,$52</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7abc"></span>7ABC</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Low: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7abe"></span>7ABE</td>
+<td class="instruction">DEFB $44</td>
+<td class="comment-1" rowspan="1">Attack height: high. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7abf"></span>7ABF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ac0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 04: <a href="BA80.html#bfb4">Graphics_Pole_FrameFour</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ac0"></span>7AC0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ac2"></span>7AC2</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ac4"></span>7AC4</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">Low: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ac6"></span>7AC6</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">Attack height: middle. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ac7"></span>7AC7</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Reach: 08 pixels further than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ac8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 05: <a href="BA80.html#c12b">Graphics_Pole_FrameFive</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ac8"></span>7AC8</td>
+<td class="instruction">DEFB $32,$32</td>
+<td class="comment-1" rowspan="1">High: 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aca"></span>7ACA</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7acc"></span>7ACC</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Low: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ace"></span>7ACE</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Attack height: low.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7acf"></span>7ACF</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Reach: 08 pixels further than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ad0"></span>
+<div class="comments">
+<div class="paragraph">
+Club.
+</div>
+<div class="paragraph">
+Frame 00: <a href="C2EA.html">Graphics_Club</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collisions_Club</td>
+<td class="address-1"><span id="7ad0"></span>7AD0</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ad2"></span>7AD2</td>
+<td class="instruction">DEFB $41,$41</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ad4"></span>7AD4</td>
+<td class="instruction">DEFB $54,$21</td>
+<td class="comment-1" rowspan="1">Low: 10 to 14 or 04 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ad6"></span>7AD6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ad7"></span>7AD7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ad8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 01: <a href="C2EA.html#c45f">Graphics_Club_FrameOne</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ad8"></span>7AD8</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ada"></span>7ADA</td>
+<td class="instruction">DEFB $41,$41</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7adc"></span>7ADC</td>
+<td class="instruction">DEFB $51,$51</td>
+<td class="comment-1" rowspan="1">Low: 04 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ade"></span>7ADE</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7adf"></span>7ADF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ae0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02: <a href="C2EA.html#c5d4">Graphics_Club_FrameTwo</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ae0"></span>7AE0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ae2"></span>7AE2</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ae4"></span>7AE4</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ae6"></span>7AE6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ae7"></span>7AE7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ae8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03: <a href="C2EA.html#c6b3">Graphics_Club_FrameThree</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ae8"></span>7AE8</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aea"></span>7AEA</td>
+<td class="instruction">DEFB $70,$70</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aec"></span>7AEC</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Low: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aee"></span>7AEE</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">Attack height: middle. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aef"></span>7AEF</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Reach: 08 pixels further than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7af0"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 04: <a href="C2EA.html#c836">Graphics_Club_FrameFour</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af0"></span>7AF0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af2"></span>7AF2</td>
+<td class="instruction">DEFB $61,$61</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af4"></span>7AF4</td>
+<td class="instruction">DEFB $70,$70</td>
+<td class="comment-1" rowspan="1">Low: 00 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af6"></span>7AF6</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1">Attack height: low. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af7"></span>7AF7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7af8"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 05: <a href="C2EA.html#c979">Graphics_Club_FrameFive</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af8"></span>7AF8</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7afa"></span>7AFA</td>
+<td class="instruction">DEFB $53,$53</td>
+<td class="comment-1" rowspan="1">Middle: 0C to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7afc"></span>7AFC</td>
+<td class="instruction">DEFB $62,$62</td>
+<td class="comment-1" rowspan="1">Low: 08 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7afe"></span>7AFE</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Attack height: none. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aff"></span>7AFF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b00"></span>
+<div class="comments">
+<div class="paragraph">
+Fan.
+</div>
+<div class="paragraph">
+Frame 00: <a href="CA9E.html">Graphics_Fan</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collisions_Fan</td>
+<td class="address-1"><span id="7b00"></span>7B00</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b02"></span>7B02</td>
+<td class="instruction">DEFB $41,$41</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b04"></span>7B04</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">Low: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b06"></span>7B06</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b07"></span>7B07</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b08"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 01: <a href="CA9E.html#cc13">Graphics_Fan_FrameOne</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b08"></span>7B08</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b0a"></span>7B0A</td>
+<td class="instruction">DEFB $41,$41</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b0c"></span>7B0C</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">Low: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b0e"></span>7B0E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b0f"></span>7B0F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b10"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02: <a href="CA9E.html#cd88">Graphics_Fan_FrameTwo</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b10"></span>7B10</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b12"></span>7B12</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b14"></span>7B14</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b16"></span>7B16</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b17"></span>7B17</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b18"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03: <a href="CA9E.html#ce2b">Graphics_Fan_FrameThree</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b18"></span>7B18</td>
+<td class="instruction">DEFB $87,$32</td>
+<td class="comment-1" rowspan="1">High: 1C to 20 or 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b1a"></span>7B1A</td>
+<td class="instruction">DEFB $62,$62</td>
+<td class="comment-1" rowspan="1">Middle: 08 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b1c"></span>7B1C</td>
+<td class="instruction">DEFB $32,$32</td>
+<td class="comment-1" rowspan="1">Low: 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b1e"></span>7B1E</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Attack height: high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b1f"></span>7B1F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b20"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 04: <a href="CA9E.html#cfa0">Graphics_Fan_FrameFour</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b20"></span>7B20</td>
+<td class="instruction">DEFB $21,$21</td>
+<td class="comment-1" rowspan="1">High: 04 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b22"></span>7B22</td>
+<td class="instruction">DEFB $71,$71</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 1C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b24"></span>7B24</td>
+<td class="instruction">DEFB $32,$32</td>
+<td class="comment-1" rowspan="1">Low: 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b26"></span>7B26</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1">Attack height: middle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b27"></span>7B27</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b28"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 05: <a href="CA9E.html#d115">Graphics_Fan_FrameFive</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b28"></span>7B28</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b2a"></span>7B2A</td>
+<td class="instruction">DEFB $61,$61</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b2c"></span>7B2C</td>
+<td class="instruction">DEFB $41,$41</td>
+<td class="comment-1" rowspan="1">Low: 04 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b2e"></span>7B2E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b2f"></span>7B2F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b30"></span>
+<div class="comments">
+<div class="paragraph">
+Sword.
+</div>
+<div class="paragraph">
+Frame 00: <a href="D28A.html">Graphics_Sword</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collisions_Sword</td>
+<td class="address-1"><span id="7b30"></span>7B30</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b32"></span>7B32</td>
+<td class="instruction">DEFB $51,$51</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b34"></span>7B34</td>
+<td class="instruction">DEFB $54,$21</td>
+<td class="comment-1" rowspan="1">Low: 10 to 14 or 04 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b36"></span>7B36</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b37"></span>7B37</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b38"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 01: <a href="D28A.html#d409">Graphics_Sword_FrameOne</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b38"></span>7B38</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b3a"></span>7B3A</td>
+<td class="instruction">DEFB $51,$51</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b3c"></span>7B3C</td>
+<td class="instruction">DEFB $75,$21</td>
+<td class="comment-1" rowspan="1">Low: 14 to 1C or 04 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b3e"></span>7B3E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b3f"></span>7B3F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b40"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02: <a href="D28A.html#d588">Graphics_Sword_FrameTwo</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b40"></span>7B40</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b42"></span>7B42</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b44"></span>7B44</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b46"></span>7B46</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b47"></span>7B47</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b48"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03: <a href="D28A.html#d65d">Graphics_Sword_FrameThree</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b48"></span>7B48</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b4a"></span>7B4A</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b4c"></span>7B4C</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">Low: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b4e"></span>7B4E</td>
+<td class="instruction">DEFB $44</td>
+<td class="comment-1" rowspan="1">Attack height: high. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b4f"></span>7B4F</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Reach: 08 pixels further than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b50"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 04: <a href="D28A.html#d804">Graphics_Sword_FrameFour</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b50"></span>7B50</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b52"></span>7B52</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b54"></span>7B54</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Low: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b56"></span>7B56</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">Attack height: middle. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b57"></span>7B57</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Reach: 08 pixels further than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b58"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 05: <a href="D28A.html#d987">Graphics_Sword_FrameFive</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b58"></span>7B58</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b5a"></span>7B5A</td>
+<td class="instruction">DEFB $50,$50</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b5c"></span>7B5C</td>
+<td class="instruction">DEFB $65,$21</td>
+<td class="comment-1" rowspan="1">Low: 14 to 18 or 04 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b5e"></span>7B5E</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1">Attack height: low. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b5f"></span>7B5F</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Reach: 08 pixels further than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b60"></span>
+<div class="comments">
+<div class="paragraph">
+Tonfun.
+</div>
+<div class="paragraph">
+Frame 00: <a href="DAFE.html">Graphics_Tonfun</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collisions_Tonfun</td>
+<td class="address-1"><span id="7b60"></span>7B60</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b62"></span>7B62</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b64"></span>7B64</td>
+<td class="instruction">DEFB $65,$10</td>
+<td class="comment-1" rowspan="1">Low: 14 to 18 or 00 to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b66"></span>7B66</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b67"></span>7B67</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b68"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 01: <a href="DAFE.html#dc87">Graphics_Tonfun_FrameOne</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b68"></span>7B68</td>
+<td class="instruction">DEFB $42,$42</td>
+<td class="comment-1" rowspan="1">High: 08 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b6a"></span>7B6A</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b6c"></span>7B6C</td>
+<td class="instruction">DEFB $54,$10</td>
+<td class="comment-1" rowspan="1">Low: 10 to 14 or 00 to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b6e"></span>7B6E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b6f"></span>7B6F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b70"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 02: <a href="DAFE.html#de10">Graphics_Tonfun_FrameTwo</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b70"></span>7B70</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b72"></span>7B72</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Middle: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b74"></span>7B74</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Low: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b76"></span>7B76</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack height: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b77"></span>7B77</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b78"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 03: <a href="DAFE.html#dee5">Graphics_Tonfun_FrameThree</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b78"></span>7B78</td>
+<td class="instruction">DEFB $77,$30</td>
+<td class="comment-1" rowspan="1">High: 1C or 00 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b7a"></span>7B7A</td>
+<td class="instruction">DEFB $61,$61</td>
+<td class="comment-1" rowspan="1">Middle: 04 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b7c"></span>7B7C</td>
+<td class="instruction">DEFB $32,$32</td>
+<td class="comment-1" rowspan="1">Low: 08 to 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b7e"></span>7B7E</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Attack height: high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b7f"></span>7B7F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Reach: normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b80"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 04: <a href="DAFE.html#e06e">Graphics_Tonfun_FrameFour</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b80"></span>7B80</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b82"></span>7B82</td>
+<td class="instruction">DEFB $60,$60</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b84"></span>7B84</td>
+<td class="instruction">DEFB $65,$20</td>
+<td class="comment-1" rowspan="1">Low: 14 to 18 or 00 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b86"></span>7B86</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">Attack height: middle. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b87"></span>7B87</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Reach: 08 pixels further than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7b88"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 05: <a href="DAFE.html#e209">Graphics_Tonfun_FrameFive</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b88"></span>7B88</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">High: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b8a"></span>7B8A</td>
+<td class="instruction">DEFB $40,$40</td>
+<td class="comment-1" rowspan="1">Middle: 00 to 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b8c"></span>7B8C</td>
+<td class="instruction">DEFB $75,$20</td>
+<td class="comment-1" rowspan="1">Low: 14 to 1C or 00 to 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b8e"></span>7B8E</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1">Attack height: low. Can't be hit by high attacks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b8f"></span>7B8F</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Reach: 08 pixels further than normal.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu128k/bank0/C3C6.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/asm/BE51.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/asm/C81C.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7936.html">7936</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7940">Map</a></td>
+<td class="next">
+Next: <a href="7B90.html">7B90</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/31040.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

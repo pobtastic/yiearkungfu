@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at EDD3</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at EDD3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at EDD3" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at EDD3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/EDD3.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/EDD3.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at EDD3",
+"name": "Yie Ar Kung-Fu: Routine at EDD3",
+"description": "Yie Ar Kung-Fu: Routine at EDD3. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/EDD3.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at EDD3"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/EDD3.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="ED66.html">ED66</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#edd3">Map</a></td>
+<td class="next">
+Next: <a href="EFE1.html">EFE1</a>
+</td>
+</tr>
+</table>
+<div class="description">EDD3: Check For Hits</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="E38C.html">FightLoop</a>.
+</div>
+<div class="paragraph">
+Uses <a href="7940.html">Table_Collisions</a> to see if a fighter or a projectile has landed a hit. If so, <a href="EFE1.html">HandleHit</a> deals with it afterwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="edd3"></span>
+<div class="comments">
+<div class="paragraph">
+Start with the projectile, which can only hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits</td>
+<td class="address-2"><span id="edd3"></span>EDD3</td>
+<td class="instruction">LD A,($ED6A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EDD3.html#ee1a">CheckForHits_Fighters</a> if *<a href="ED66.html#ed6a">Projectile_State</a> shows that there is no projectile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edd6"></span>EDD6</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edd7"></span>EDD7</td>
+<td class="instruction">JR Z,<a href="EDD3.html#ee1a">CheckForHits_Fighters</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edd9"></span>EDD9</td>
+<td class="instruction">LD A,($ED69)</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="ED66.html#ed69">Projectile_Collision</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eddc"></span>EDDC</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eddd"></span>EDDD</td>
+<td class="instruction">LD ($EDBE),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="ED66.html#edbe">Hit_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ede0"></span>EDE0</td>
+<td class="instruction">CALL <a href="EDD3.html#ee42">CheckForHits_CompareHeights</a></td>
+<td class="comment-1" rowspan="1">Call <a href="EDD3.html#ee42">CheckForHits_CompareHeights</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ede3"></span>EDE3</td>
+<td class="instruction">JR Z,<a href="EDD3.html#ee1a">CheckForHits_Fighters</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#ee1a">CheckForHits_Fighters</a> if the projectile has no height to hit at.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ede5"></span>EDE5</td>
+<td class="instruction">AND C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ee1a">CheckForHits_Fighters</a> if the player can't be hit at this height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ede6"></span>EDE6</td>
+<td class="instruction">JR NZ,<a href="EDD3.html#ee1a">CheckForHits_Fighters</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ede8"></span>EDE8</td>
+<td class="instruction">LD IX,$792C</td>
+<td class="comment-1" rowspan="2">Fetch the current frame of the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edec"></span>EDEC</td>
+<td class="instruction">LD C,(IX+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edef"></span>EDEF</td>
+<td class="instruction">LD IX,$772E</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="772E.html">Table_Fighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edf3"></span>EDF3</td>
+<td class="instruction">CALL <a href="EDD3.html#ee95">CheckForHits_FetchRanges</a></td>
+<td class="comment-1" rowspan="1">Call <a href="EDD3.html#ee95">CheckForHits_FetchRanges</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="edf6"></span>
+<div class="comments">
+<div class="paragraph">
+Work out how far the projectile is from the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edf6"></span>EDF6</td>
+<td class="instruction">LD A,($ED66)</td>
+<td class="comment-1" rowspan="4">Convert *<a href="ED66.html">FightVariables</a> to a horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edf9"></span>EDF9</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edfb"></span>EDFB</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edfd"></span>EDFD</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edff"></span>EDFF</td>
+<td class="instruction">LD IX,$792C</td>
+<td class="comment-1" rowspan="3">Subtract the position of the player, and jump to <a href="EDD3.html#ee0c">CheckForHits_TestProjectileFirstRange</a> if the projectile is to the right of it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee03"></span>EE03</td>
+<td class="instruction">SUB (IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee06"></span>EE06</td>
+<td class="instruction">JR NC,<a href="EDD3.html#ee0c">CheckForHits_TestProjectileFirstRange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee08"></span>EE08</td>
+<td class="instruction">SUB $20</td>
+<td class="comment-1" rowspan="2">The projectile is to the left, so measure from the other side of the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee0a"></span>EE0A</td>
+<td class="instruction">NEG</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee0c"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the distance to the projectile. See if it's inside either of the ranges where the player can be hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_TestProjectileFirstRange</td>
+<td class="address-2"><span id="ee0c"></span>EE0C</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ee13">CheckForHits_TestProjectileSecondRange</a> if this is past the end of the first range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee0d"></span>EE0D</td>
+<td class="instruction">JR NC,<a href="EDD3.html#ee13">CheckForHits_TestProjectileSecondRange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee0f"></span>EE0F</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ef4a">CheckForHits_ProjectileHit</a> if this is inside the first range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee10"></span>EE10</td>
+<td class="instruction">JP NC,<a href="EDD3.html#ef4a">CheckForHits_ProjectileHit</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee13"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't inside the first range, so try the second one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_TestProjectileSecondRange</td>
+<td class="address-2"><span id="ee13"></span>EE13</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ee1a">CheckForHits_Fighters</a> if this is past the end of the second range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee14"></span>EE14</td>
+<td class="instruction">JR NC,<a href="EDD3.html#ee1a">CheckForHits_Fighters</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee16"></span>EE16</td>
+<td class="instruction">CP E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ef4a">CheckForHits_ProjectileHit</a> if this is inside the second range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee17"></span>EE17</td>
+<td class="instruction">JP NC,<a href="EDD3.html#ef4a">CheckForHits_ProjectileHit</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee1a"></span>
+<div class="comments">
+<div class="paragraph">
+The projectile hasn't hit anything, so look at the two fighters.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_Fighters</td>
+<td class="address-2"><span id="ee1a"></span>EE1A</td>
+<td class="instruction">LD IX,($ED7D)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the entry for the opponent, using *<a href="ED66.html#ed7d">Opponent_Data</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee1e"></span>EE1E</td>
+<td class="instruction">LD L,(IX+$06)</td>
+<td class="comment-1" rowspan="2">Fetch the address of their collision data.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee21"></span>EE21</td>
+<td class="instruction">LD H,(IX+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee24"></span>EE24</td>
+<td class="instruction">LD IX,$7936</td>
+<td class="comment-1" rowspan="2">Fetch the current frame of the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee28"></span>EE28</td>
+<td class="instruction">LD C,(IX+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee2b"></span>EE2B</td>
+<td class="instruction">SLA C</td>
+<td class="comment-1" rowspan="5">Move on to the collision data for this frame, which is eight bytes for each one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee2d"></span>EE2D</td>
+<td class="instruction">SLA C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee2f"></span>EE2F</td>
+<td class="instruction">SLA C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee31"></span>EE31</td>
+<td class="instruction">LD B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee33"></span>EE33</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee34"></span>EE34</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Copy the address to <span class="register">IX</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee35"></span>EE35</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee37"></span>EE37</td>
+<td class="instruction">LD H,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Fetch how far the opponent can reach.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee3a"></span>EE3A</td>
+<td class="instruction">LD E,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Fetch the heights for the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee3d"></span>EE3D</td>
+<td class="instruction">CALL <a href="EDD3.html#ee42">CheckForHits_CompareHeights</a></td>
+<td class="comment-1" rowspan="1">Call <a href="EDD3.html#ee42">CheckForHits_CompareHeights</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee40"></span>EE40</td>
+<td class="instruction">JR <a href="EDD3.html#ee76">CheckForHits_TestOpponentAttack</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#ee76">CheckForHits_TestOpponentAttack</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee42"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the attacking and defending heights. <span class="register">E</span> holds the heights for whoever is attacking the player. This returns the height of their attack in <span class="register">A</span>, and the heights where the player can't be hit in <span class="register">C</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_CompareHeights</td>
+<td class="address-2"><span id="ee42"></span>EE42</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the reach of the opponent on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee43"></span>EE43</td>
+<td class="instruction">LD IX,$772E</td>
+<td class="comment-1" rowspan="3">Fetch the address of the collision data for the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee47"></span>EE47</td>
+<td class="instruction">LD L,(IX+$06)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee4a"></span>EE4A</td>
+<td class="instruction">LD H,(IX+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee4d"></span>EE4D</td>
+<td class="instruction">LD IX,$792C</td>
+<td class="comment-1" rowspan="2">Fetch the current frame of the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee51"></span>EE51</td>
+<td class="instruction">LD C,(IX+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee54"></span>EE54</td>
+<td class="instruction">SLA C</td>
+<td class="comment-1" rowspan="5">Move on to the collision data for this frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee56"></span>EE56</td>
+<td class="instruction">SLA C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee58"></span>EE58</td>
+<td class="instruction">SLA C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee5a"></span>EE5A</td>
+<td class="instruction">LD B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee5c"></span>EE5C</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee5d"></span>EE5D</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Copy the address to <span class="register">IX</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee5e"></span>EE5E</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee60"></span>EE60</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the reach of the opponent from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee61"></span>EE61</td>
+<td class="instruction">LD L,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Fetch how far the player can reach.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee64"></span>EE64</td>
+<td class="instruction">LD D,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Fetch the heights for the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee67"></span>EE67</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Store the heights where the player can't be hit in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee68"></span>EE68</td>
+<td class="instruction">AND %00001111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee6a"></span>EE6A</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee6b"></span>EE6B</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="5">Fetch the height of the attack on the player, from bits 4-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee6c"></span>EE6C</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee6e"></span>EE6E</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee70"></span>EE70</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee72"></span>EE72</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee74"></span>EE74</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Set the zero flag if there is no attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee75"></span>EE75</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee76"></span>
+<div class="comments">
+<div class="paragraph">
+See if the opponent can hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_TestOpponentAttack</td>
+<td class="address-2"><span id="ee76"></span>EE76</td>
+<td class="instruction">JR Z,<a href="EDD3.html#ee7c">CheckForHits_TestPlayerAttack</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#ee7c">CheckForHits_TestPlayerAttack</a> if this frame of the opponent isn't an attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee78"></span>EE78</td>
+<td class="instruction">AND C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ef19">CheckForHits_OpponentRange</a> if the player can be hit at this height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee79"></span>EE79</td>
+<td class="instruction">JP Z,<a href="EDD3.html#ef19">CheckForHits_OpponentRange</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee7c"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent missed, so see if the player can hit the opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_TestPlayerAttack</td>
+<td class="address-2"><span id="ee7c"></span>EE7C</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Store the heights where the opponent can't be hit in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee7d"></span>EE7D</td>
+<td class="instruction">AND %00001111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee7f"></span>EE7F</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee80"></span>EE80</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="5">Fetch the height of the attack by the player, from bits 4-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee81"></span>EE81</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee83"></span>EE83</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee85"></span>EE85</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee87"></span>EE87</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee89"></span>EE89</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ee90">CheckForHits_NoHit</a> if this frame of the player isn't an attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee8a"></span>EE8A</td>
+<td class="instruction">JR Z,<a href="EDD3.html#ee90">CheckForHits_NoHit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee8c"></span>EE8C</td>
+<td class="instruction">AND C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#eed4">CheckForHits_PlayerRange</a> if the opponent can be hit at this height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee8d"></span>EE8D</td>
+<td class="instruction">JP Z,<a href="EDD3.html#eed4">CheckForHits_PlayerRange</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee90"></span>
+<div class="comments">
+<div class="paragraph">
+Nobody was hit this time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_NoHit</td>
+<td class="address-2"><span id="ee90"></span>EE90</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="ED66.html#edbd">Hit_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee91"></span>EE91</td>
+<td class="instruction">LD ($EDBD),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee94"></span>EE94</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ee95"></span>
+<div class="comments">
+<div class="paragraph">
+Fetch the ranges for the height of the attack. <span class="register">IX</span> is the entry for the defender, <span class="register">C</span> is their frame and <span class="register">A</span> is the heights byte of the attacker. The two ranges are returned in <span class="register">B</span> and <span class="register">C</span>, and in <span class="register">D</span> and <span class="register">E</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_FetchRanges</td>
+<td class="address-2"><span id="ee95"></span>EE95</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the reach of both fighters on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee96"></span>EE96</td>
+<td class="instruction">LD L,(IX+$06)</td>
+<td class="comment-1" rowspan="2">Fetch the address of the collision data for the defender.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee99"></span>EE99</td>
+<td class="instruction">LD H,(IX+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee9c"></span>EE9C</td>
+<td class="instruction">SLA C</td>
+<td class="comment-1" rowspan="5">Move on to the collision data for this frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee9e"></span>EE9E</td>
+<td class="instruction">SLA C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eea0"></span>EEA0</td>
+<td class="instruction">SLA C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eea2"></span>EEA2</td>
+<td class="instruction">LD B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eea4"></span>EEA4</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eea5"></span>EEA5</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="8">Turn the height into an offset, which is 00 for high, 02 for middle or 04 for low.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eea7"></span>EEA7</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eea9"></span>EEA9</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeab"></span>EEAB</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eead"></span>EEAD</td>
+<td class="instruction">AND %00000110</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeaf"></span>EEAF</td>
+<td class="instruction">SUB $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeb1"></span>EEB1</td>
+<td class="instruction">NEG</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeb3"></span>EEB3</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeb4"></span>EEB4</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="2">Add the offset to the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeb6"></span>EEB6</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eeb7"></span>
+<div class="comments">
+<div class="paragraph">
+The end of each range is in bits 4-7 and the start is in bits 0-3. They count in steps of four pixels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeb7"></span>EEB7</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="6">Store the pixel after the end of the first range in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeb8"></span>EEB8</td>
+<td class="instruction">AND %11110000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeba"></span>EEBA</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eebb"></span>EEBB</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eebc"></span>EEBC</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eebd"></span>EEBD</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eebe"></span>EEBE</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Store the start of the first range in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eebf"></span>EEBF</td>
+<td class="instruction">AND %00001111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec1"></span>EEC1</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec2"></span>EEC2</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec3"></span>EEC3</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec4"></span>EEC4</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the second range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec5"></span>EEC5</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="6">Store the pixel after the end of the second range in <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec6"></span>EEC6</td>
+<td class="instruction">AND %11110000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec8"></span>EEC8</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eec9"></span>EEC9</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeca"></span>EECA</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eecb"></span>EECB</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eecc"></span>EECC</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Store the start of the second range in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eecd"></span>EECD</td>
+<td class="instruction">AND %00001111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eecf"></span>EECF</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eed0"></span>EED0</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eed1"></span>EED1</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eed2"></span>EED2</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the reach of both fighters from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eed3"></span>EED3</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eed4"></span>
+<div class="comments">
+<div class="paragraph">
+The player is attacking at a height where the opponent can be hit, so check the distance.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_PlayerRange</td>
+<td class="address-2"><span id="eed4"></span>EED4</td>
+<td class="instruction">LD IX,$7936</td>
+<td class="comment-1" rowspan="2">Fetch the current frame of the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eed8"></span>EED8</td>
+<td class="instruction">LD C,(IX+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eedb"></span>EEDB</td>
+<td class="instruction">LD IX,($ED7D)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the entry for the opponent, using *<a href="ED66.html#ed7d">Opponent_Data</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eedf"></span>EEDF</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="2">Write the heights for the player to *<a href="ED66.html#edbe">Hit_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eee0"></span>EEE0</td>
+<td class="instruction">LD ($EDBE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eee3"></span>EEE3</td>
+<td class="instruction">CALL <a href="EDD3.html#ee95">CheckForHits_FetchRanges</a></td>
+<td class="comment-1" rowspan="1">Call <a href="EDD3.html#ee95">CheckForHits_FetchRanges</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eee6"></span>EEE6</td>
+<td class="instruction">LD A,($ED83)</td>
+<td class="comment-1" rowspan="2">Subtract the reach of the player from *<a href="ED66.html#ed83">Fighter_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eee9"></span>EEE9</td>
+<td class="instruction">SUB L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeea"></span>EEEA</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#eef0">CheckForHits_PlayerSecondRange</a> if this is past the end of the first range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeeb"></span>EEEB</td>
+<td class="instruction">JR NC,<a href="EDD3.html#eef0">CheckForHits_PlayerSecondRange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeed"></span>EEED</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#eef8">CheckForHits_OpponentHit</a> if this is inside the first range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eeee"></span>EEEE</td>
+<td class="instruction">JR NC,<a href="EDD3.html#eef8">CheckForHits_OpponentHit</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eef0"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't inside the first range, so try the second one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_PlayerSecondRange</td>
+<td class="address-2"><span id="eef0"></span>EEF0</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ee90">CheckForHits_NoHit</a> if this is past the end of the second range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eef1"></span>EEF1</td>
+<td class="instruction">JP NC,<a href="EDD3.html#ee90">CheckForHits_NoHit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eef4"></span>EEF4</td>
+<td class="instruction">CP E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ee90">CheckForHits_NoHit</a> if this is before the start of the second range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eef5"></span>EEF5</td>
+<td class="instruction">JP C,<a href="EDD3.html#ee90">CheckForHits_NoHit</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eef8"></span>
+<div class="comments">
+<div class="paragraph">
+The distance is right, but the frame can stay up after the attack has finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_OpponentHit</td>
+<td class="address-2"><span id="eef8"></span>EEF8</td>
+<td class="instruction">LD IX,$792C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EDD3.html#ee90">CheckForHits_NoHit</a> if the player is no longer attacking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eefc"></span>EEFC</td>
+<td class="instruction">BIT 7,(IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef00"></span>EF00</td>
+<td class="instruction">JP Z,<a href="EDD3.html#ee90">CheckForHits_NoHit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef03"></span>EF03</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="ED66.html#edbd">Hit_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef05"></span>EF05</td>
+<td class="instruction">LD ($EDBD),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef08"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/hit.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/hit.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef08"></span>EF08</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Write 02 to *<a href="F2FD.html#f320">Opponent_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef0a"></span>EF0A</td>
+<td class="instruction">LD ($F320),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef0d"></span>EF0D</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Write RED to *<a href="ED66.html#edbf">Hit_Ink</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef0f"></span>EF0F</td>
+<td class="instruction">LD ($EDBF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef12"></span>EF12</td>
+<td class="instruction">LD IX,$792C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="792C.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef16"></span>EF16</td>
+<td class="instruction">JP <a href="EDD3.html#ef65">FindHitPosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#ef65">FindHitPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef19"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is attacking at a height where the player can be hit, so check the distance.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_OpponentRange</td>
+<td class="address-2"><span id="ef19"></span>EF19</td>
+<td class="instruction">LD IX,$792C</td>
+<td class="comment-1" rowspan="2">Fetch the current frame of the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef1d"></span>EF1D</td>
+<td class="instruction">LD C,(IX+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef20"></span>EF20</td>
+<td class="instruction">LD IX,$772E</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="772E.html">Table_Fighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef24"></span>EF24</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="2">Write the heights for the opponent to *<a href="ED66.html#edbe">Hit_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef25"></span>EF25</td>
+<td class="instruction">LD ($EDBE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef28"></span>EF28</td>
+<td class="instruction">CALL <a href="EDD3.html#ee95">CheckForHits_FetchRanges</a></td>
+<td class="comment-1" rowspan="1">Call <a href="EDD3.html#ee95">CheckForHits_FetchRanges</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef2b"></span>EF2B</td>
+<td class="instruction">LD A,($ED83)</td>
+<td class="comment-1" rowspan="2">Subtract the reach of the opponent from *<a href="ED66.html#ed83">Fighter_Distance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef2e"></span>EF2E</td>
+<td class="instruction">SUB H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef2f"></span>EF2F</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ef35">CheckForHits_OpponentSecondRange</a> if this is past the end of the first range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef30"></span>EF30</td>
+<td class="instruction">JR NC,<a href="EDD3.html#ef35">CheckForHits_OpponentSecondRange</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef32"></span>EF32</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ef3d">CheckForHits_TestOpponentAttacking</a> if this is inside the first range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef33"></span>EF33</td>
+<td class="instruction">JR NC,<a href="EDD3.html#ef3d">CheckForHits_TestOpponentAttacking</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef35"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't inside the first range, so try the second one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_OpponentSecondRange</td>
+<td class="address-2"><span id="ef35"></span>EF35</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ee7c">CheckForHits_TestPlayerAttack</a> if this is past the end of the second range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef36"></span>EF36</td>
+<td class="instruction">JP NC,<a href="EDD3.html#ee7c">CheckForHits_TestPlayerAttack</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef39"></span>EF39</td>
+<td class="instruction">CP E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ee7c">CheckForHits_TestPlayerAttack</a> if this is before the start of the second range.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef3a"></span>EF3A</td>
+<td class="instruction">JP C,<a href="EDD3.html#ee7c">CheckForHits_TestPlayerAttack</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef3d"></span>
+<div class="comments">
+<div class="paragraph">
+The distance is right, but the frame can stay up after the attack has finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_TestOpponentAttacking</td>
+<td class="address-2"><span id="ef3d"></span>EF3D</td>
+<td class="instruction">LD IX,$7936</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EDD3.html#ee7c">CheckForHits_TestPlayerAttack</a> if the opponent is no longer attacking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef41"></span>EF41</td>
+<td class="instruction">BIT 7,(IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef45"></span>EF45</td>
+<td class="instruction">JP Z,<a href="EDD3.html#ee7c">CheckForHits_TestPlayerAttack</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef48"></span>EF48</td>
+<td class="instruction">JR <a href="EDD3.html#ef52">CheckForHits_PlayerHit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#ef52">CheckForHits_PlayerHit</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef4a"></span>
+<div class="comments">
+<div class="paragraph">
+The projectile hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_ProjectileHit</td>
+<td class="address-2"><span id="ef4a"></span>EF4A</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="ED66.html#ed6a">Projectile_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef4b"></span>EF4B</td>
+<td class="instruction">LD ($ED6A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef4e"></span>EF4E</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="1">Use 03 to show that this was a projectile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef50"></span>EF50</td>
+<td class="instruction">JR <a href="EDD3.html#ef54">CheckForHits_StorePlayerHit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#ef54">CheckForHits_StorePlayerHit</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef52"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_PlayerHit</td>
+<td class="address-2"><span id="ef52"></span>EF52</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Use 02 to show that the player was hit.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef54"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> shows what hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForHits_StorePlayerHit</td>
+<td class="address-2"><span id="ef54"></span>EF54</td>
+<td class="instruction">LD ($EDBD),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="ED66.html#edbd">Hit_State</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef57"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/hit.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/hit.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef57"></span>EF57</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Write 02 to *<a href="F2FD.html#f31f">Player_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef59"></span>EF59</td>
+<td class="instruction">LD ($F31F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef5c"></span>EF5C</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write BLUE to *<a href="ED66.html#edbf">Hit_Ink</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef5e"></span>EF5E</td>
+<td class="instruction">LD ($EDBF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef61"></span>EF61</td>
+<td class="instruction">LD IX,$7936</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="7936.html">OpponentState</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef65"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where to show the hit mark, which is in front of the attacker at <span class="register">IX</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindHitPosition</td>
+<td class="address-2"><span id="ef65"></span>EF65</td>
+<td class="instruction">BIT 0,(IX+$05)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EDD3.html#ef85">FindHitPosition_Left</a> if the attacker is facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef69"></span>EF69</td>
+<td class="instruction">JR NZ,<a href="EDD3.html#ef85">FindHitPosition_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef6b"></span>EF6B</td>
+<td class="instruction">LD A,($EDBD)</td>
+<td class="comment-1" rowspan="2">Test if it was the opponent who was hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef6e"></span>EF6E</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef70"></span>EF70</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="1">Fetch the horizontal position of the attacker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef73"></span>EF73</td>
+<td class="instruction">JR Z,<a href="EDD3.html#ef78">FindHitPosition_PlayerReachRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#ef78">FindHitPosition_PlayerReachRight</a> if it was the opponent who was hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef75"></span>EF75</td>
+<td class="instruction">ADD A,H</td>
+<td class="comment-1" rowspan="1">Add the reach of the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef76"></span>EF76</td>
+<td class="instruction">JR <a href="EDD3.html#ef79">FindHitPosition_ColumnRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#ef79">FindHitPosition_ColumnRight</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef78"></span>
+<div class="comments">
+<div class="paragraph">
+The player is the attacker, so use their reach instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindHitPosition_PlayerReachRight</td>
+<td class="address-2"><span id="ef78"></span>EF78</td>
+<td class="instruction">ADD A,L</td>
+<td class="comment-1" rowspan="1">Add the reach of the player.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef79"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the position with the reach added, so turn it into a column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindHitPosition_ColumnRight</td>
+<td class="address-2"><span id="ef79"></span>EF79</td>
+<td class="instruction">ADD A,$04</td>
+<td class="comment-1" rowspan="4">Convert the position to the nearest column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef7b"></span>EF7B</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef7d"></span>EF7D</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef7f"></span>EF7F</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef81"></span>EF81</td>
+<td class="instruction">ADD A,$04</td>
+<td class="comment-1" rowspan="1">Move four columns to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef83"></span>EF83</td>
+<td class="instruction">JR <a href="EDD3.html#ef9a">FindHitPosition_StoreColumn</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#ef9a">FindHitPosition_StoreColumn</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef85"></span>
+<div class="comments">
+<div class="paragraph">
+The attacker is facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindHitPosition_Left</td>
+<td class="address-2"><span id="ef85"></span>EF85</td>
+<td class="instruction">LD A,($EDBD)</td>
+<td class="comment-1" rowspan="2">Test if it was the opponent who was hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef88"></span>EF88</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef8a"></span>EF8A</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="1">Fetch the horizontal position of the attacker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef8d"></span>EF8D</td>
+<td class="instruction">JR Z,<a href="EDD3.html#ef92">FindHitPosition_PlayerReachLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#ef92">FindHitPosition_PlayerReachLeft</a> if it was the opponent who was hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef8f"></span>EF8F</td>
+<td class="instruction">SUB H</td>
+<td class="comment-1" rowspan="1">Subtract the reach of the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef90"></span>EF90</td>
+<td class="instruction">JR <a href="EDD3.html#ef93">FindHitPosition_ColumnLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#ef93">FindHitPosition_ColumnLeft</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef92"></span>
+<div class="comments">
+<div class="paragraph">
+The player is the attacker, so use their reach instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindHitPosition_PlayerReachLeft</td>
+<td class="address-2"><span id="ef92"></span>EF92</td>
+<td class="instruction">SUB L</td>
+<td class="comment-1" rowspan="1">Subtract the reach of the player.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef93"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the position with the reach taken away, so turn it into a column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindHitPosition_ColumnLeft</td>
+<td class="address-2"><span id="ef93"></span>EF93</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="4">Convert the position to a column, and move one column to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef95"></span>EF95</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef97"></span>EF97</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef99"></span>EF99</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef9a"></span>
+<div class="comments">
+<div class="paragraph">
+The column is ready for either direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindHitPosition_StoreColumn</td>
+<td class="address-2"><span id="ef9a"></span>EF9A</td>
+<td class="instruction">LD ($F0D2),A</td>
+<td class="comment-1" rowspan="2">Write the column to *<a href="F0CE.html#f0d2">Hit_Column</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef9d"></span>EF9D</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ef9e"></span>EF9E</td>
+<td class="instruction">LD A,($EDBE)</td>
+<td class="comment-1" rowspan="10">Convert the height of the attack to a row, and write it to *<a href="F0CE.html#f0d3">Hit_Row</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efa1"></span>EFA1</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efa3"></span>EFA3</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efa5"></span>EFA5</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efa7"></span>EFA7</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efa9"></span>EFA9</td>
+<td class="instruction">AND %00000110</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efab"></span>EFAB</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efac"></span>EFAC</td>
+<td class="instruction">LD A,$15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efae"></span>EFAE</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efaf"></span>EFAF</td>
+<td class="instruction">LD ($F0D3),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efb2"></span>EFB2</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">Store the row in <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="efb3"></span>
+<div class="comments">
+<div class="paragraph">
+Find the attribute for the hit mark. There are 20 attributes in each row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindHitPosition_Attribute</td>
+<td class="address-2"><span id="efb3"></span>EFB3</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1">Extend the row to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efb5"></span>EFB5</td>
+<td class="instruction">LD B,$05</td>
+<td class="comment-1" rowspan="1">Set a counter to double the value five times.</td>
+</tr>
+<tr>
+<td class="asm-label">FindHitPosition_Attribute_Loop</td>
+<td class="address-2"><span id="efb7"></span>EFB7</td>
+<td class="instruction">SLA L</td>
+<td class="comment-1" rowspan="2">Double <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efb9"></span>EFB9</td>
+<td class="instruction">RL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efbb"></span>EFBB</td>
+<td class="instruction">DJNZ <a href="EDD3.html#efb7">FindHitPosition_Attribute_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="EDD3.html#efb7">FindHitPosition_Attribute_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efbd"></span>EFBD</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Add the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efbe"></span>EFBE</td>
+<td class="instruction">LD A,$58</td>
+<td class="comment-1" rowspan="3">Add the start address, 5800 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efc0"></span>EFC0</td>
+<td class="instruction">ADD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efc1"></span>EFC1</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efc2"></span>EFC2</td>
+<td class="instruction">LD ($EDC1),HL</td>
+<td class="comment-1" rowspan="1">Write the address to *<a href="ED66.html#edc1">Hit_AttributeAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efc5"></span>EFC5</td>
+<td class="instruction">LD A,($EDBD)</td>
+<td class="comment-1" rowspan="3">Return if this wasn't a projectile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efc8"></span>EFC8</td>
+<td class="instruction">CP $03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efca"></span>EFCA</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="efcb"></span>
+<div class="comments">
+<div class="paragraph">
+The mark for a projectile goes where the projectile was, so work out the address again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efcb"></span>EFCB</td>
+<td class="instruction">LD A,($ED67)</td>
+<td class="comment-1" rowspan="2">Fetch the row from *<a href="ED66.html#ed67">Projectile_Row</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efce"></span>EFCE</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efcf"></span>EFCF</td>
+<td class="instruction">LD ($F0D3),A</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="F0CE.html#f0d3">Hit_Row</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efd2"></span>EFD2</td>
+<td class="instruction">LD A,($ED66)</td>
+<td class="comment-1" rowspan="2">Fetch the next column after *<a href="ED66.html">FightVariables</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efd5"></span>EFD5</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efd6"></span>EFD6</td>
+<td class="instruction">LD ($F0D2),A</td>
+<td class="comment-1" rowspan="2">Write it to *<a href="F0CE.html#f0d2">Hit_Column</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efd9"></span>EFD9</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efda"></span>EFDA</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Write 02 to *<a href="ED66.html#edbd">Hit_State</a>, as the player was hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efdc"></span>EFDC</td>
+<td class="instruction">LD ($EDBD),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="efdf"></span>EFDF</td>
+<td class="instruction">JR <a href="EDD3.html#efb3">FindHitPosition_Attribute</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EDD3.html#efb3">FindHitPosition_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/bank0/C000.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/bank0/C027.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/bank0/C1D9.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/bank7/F5D7.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/asm/BF6F.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/asm/C428.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="ED66.html">ED66</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#edd3">Map</a></td>
+<td class="next">
+Next: <a href="EFE1.html">EFE1</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/60883.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

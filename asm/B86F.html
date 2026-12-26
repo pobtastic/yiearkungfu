@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at B86F</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at B86F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at B86F" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at B86F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B86F.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B86F.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at B86F",
+"name": "Yie Ar Kung-Fu: Routine at B86F",
+"description": "Yie Ar Kung-Fu: Routine at B86F. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B86F.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B86F"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B86F.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B860.html">B860</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b86f">Map</a></td>
+<td class="next">
+Next: <a href="B882.html">B882</a>
+</td>
+</tr>
+</table>
+<div class="description">B86F: Highlight Controls</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B7AA.html">TitleScreen</a>.
+</div>
+<div class="paragraph">
+Makes the selected control method flash in the menu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b86f"></span>
+<div class="comments">
+<div class="paragraph">
+First, stop whichever one is flashing now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HighlightControls</td>
+<td class="address-2"><span id="b86f"></span>B86F</td>
+<td class="instruction">LD HL,$5944</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 5944 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b872"></span>B872</td>
+<td class="instruction">LD DE,$0040</td>
+<td class="comment-1" rowspan="1">The control methods are two rows apart in the menu.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b875"></span>B875</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Set a counter for the three control methods.</td>
+</tr>
+<tr>
+<td class="asm-label">HighlightControls_Loop</td>
+<td class="address-2"><span id="b877"></span>B877</td>
+<td class="instruction">LD (HL),$07</td>
+<td class="comment-1" rowspan="1">Write INK:
+WHITE,
+PAPER:
+BLACK
+
+ to *<span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b879"></span>B879</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move down to the next control method.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87a"></span>B87A</td>
+<td class="instruction">DJNZ <a href="B86F.html#b877">HighlightControls_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="B86F.html#b877">HighlightControls_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87c"></span>B87C</td>
+<td class="instruction">LD HL,($B8F6)</td>
+<td class="comment-1" rowspan="2">Write INK:
+WHITE,
+PAPER:
+BLACK
+
+FLASH: ON to the address held by *<a href="B8F6.html">Opponents</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87f"></span>B87F</td>
+<td class="instruction">LD (HL),$87</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b881"></span>B881</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B860.html">B860</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b86f">Map</a></td>
+<td class="next">
+Next: <a href="B882.html">B882</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/47215.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

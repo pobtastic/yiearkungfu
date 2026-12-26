@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at F0D4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at F0D4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at F0D4" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at F0D4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F0D4.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F0D4.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at F0D4",
+"name": "Yie Ar Kung-Fu: Routine at F0D4",
+"description": "Yie Ar Kung-Fu: Routine at F0D4. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F0D4.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at F0D4"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F0D4.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F0CE.html">F0CE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f0d4">Map</a></td>
+<td class="next">
+Next: <a href="F138.html">F138</a>
+</td>
+</tr>
+</table>
+<div class="description">F0D4: Perform Flying Attack</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The special attack used by Buchu.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Fighter state</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f0d4"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/jump.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/jump.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformFlyingAttack</td>
+<td class="address-2"><span id="f0d4"></span>F0D4</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="2">Write 03 to *<a href="F2FD.html#f320">Opponent_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0d6"></span>F0D6</td>
+<td class="instruction">LD ($F320),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0d9"></span>F0D9</td>
+<td class="instruction">LD (IX+$04),$05</td>
+<td class="comment-1" rowspan="1">Set the frame to 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0dd"></span>F0DD</td>
+<td class="instruction">SET 7,(IX+$05)</td>
+<td class="comment-1" rowspan="1">Set the flag which shows that the opponent is attacking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0e1"></span>F0E1</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Line the opponent up with a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0e4"></span>F0E4</td>
+<td class="instruction">AND %11111000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0e6"></span>F0E6</td>
+<td class="instruction">LD (IX+$00),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0e9"></span>F0E9</td>
+<td class="instruction">LD A,$28</td>
+<td class="comment-1" rowspan="2">Write 28 to *<a href="ED66.html#ed82">Opponent_Timer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0eb"></span>F0EB</td>
+<td class="instruction">LD ($ED82),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0ee"></span>F0EE</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="2">Write FF to *<a href="F138.html">FlyingAttackFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0f0"></span>F0F0</td>
+<td class="instruction">LD ($F138),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0f3"></span>F0F3</td>
+<td class="instruction">BIT 0,(IX+$05)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F0D4.html#f0ff">PerformFlyingAttack_Left</a> if the opponent is facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0f7"></span>F0F7</td>
+<td class="instruction">JR NZ,<a href="F0D4.html#f0ff">PerformFlyingAttack_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0f9"></span>F0F9</td>
+<td class="instruction">LD (IX+$09),$08</td>
+<td class="comment-1" rowspan="1">Set the speed to move 08 pixels to the right at each step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f0fd"></span>F0FD</td>
+<td class="instruction">JR <a href="F0D4.html#f103">PerformFlyingAttack_Start</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F0D4.html#f103">PerformFlyingAttack_Start</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f0ff"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent is facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformFlyingAttack_Left</td>
+<td class="address-2"><span id="f0ff"></span>F0FF</td>
+<td class="instruction">LD (IX+$09),$F8</td>
+<td class="comment-1" rowspan="1">Set the speed to move 08 pixels to the left at each step.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f103"></span>
+<div class="comments">
+<div class="paragraph">
+The direction is set, so start flying on the next trip around the loop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformFlyingAttack_Start</td>
+<td class="address-2"><span id="f103"></span>F103</td>
+<td class="instruction">LD HL,$F109</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EAF2.html#eb00">SetNextRoutine</a> to carry on from <a href="F0D4.html#f109">PerformFlyingAttack_Loop</a> next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f106"></span>F106</td>
+<td class="instruction">JP <a href="EAF2.html#eb00">SetNextRoutine</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f109"></span>
+<div class="comments">
+<div class="paragraph">
+Fly across the screen until the edge or the end of the time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformFlyingAttack_Loop</td>
+<td class="address-1"><span id="f109"></span>F109</td>
+<td class="instruction">LD A,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Add the speed to the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f10c"></span>F10C</td>
+<td class="instruction">ADD A,(IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f10f"></span>F10F</td>
+<td class="instruction">CP $08</td>
+<td class="comment-1" rowspan="4">Jump to <a href="F0D4.html#f124">PerformFlyingAttack_Finish</a> if this is past either edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f111"></span>F111</td>
+<td class="instruction">JR C,<a href="F0D4.html#f124">PerformFlyingAttack_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f113"></span>F113</td>
+<td class="instruction">CP $D0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f115"></span>F115</td>
+<td class="instruction">JR NC,<a href="F0D4.html#f124">PerformFlyingAttack_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f117"></span>F117</td>
+<td class="instruction">LD (IX+$00),A</td>
+<td class="comment-1" rowspan="1">Store the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f11a"></span>F11A</td>
+<td class="instruction">LD A,($ED82)</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="ED66.html#ed82">Opponent_Timer</a> by one, and jump to <a href="E38C.html#e406">FightLoop_Player</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f11d"></span>F11D</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f11e"></span>F11E</td>
+<td class="instruction">LD ($ED82),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f121"></span>F121</td>
+<td class="instruction">JP NZ,<a href="E38C.html#e406">FightLoop_Player</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f124"></span>
+<div class="comments">
+<div class="paragraph">
+The attack is over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PerformFlyingAttack_Finish</td>
+<td class="address-2"><span id="f124"></span>F124</td>
+<td class="instruction">RES 7,(IX+$05)</td>
+<td class="comment-1" rowspan="1">Clear the flag which shows that the opponent is attacking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f128"></span>F128</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="F138.html">FlyingAttackFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f129"></span>F129</td>
+<td class="instruction">LD ($F138),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f12c"></span>F12C</td>
+<td class="instruction">LD (IX+$04),$00</td>
+<td class="comment-1" rowspan="1">Use the standing frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f130"></span>F130</td>
+<td class="instruction">LD HL,$ED76</td>
+<td class="comment-1" rowspan="2">Clear the flag in *<a href="ED66.html#ed76">Fight_Flags</a> which shows that the opponent is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f133"></span>F133</td>
+<td class="instruction">RES 0,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f135"></span>F135</td>
+<td class="instruction">JP <a href="E38C.html#e406">FightLoop_Player</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E38C.html#e406">FightLoop_Player</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/bank7/E94B.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/bank7/E9A7.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/bank7/EA03.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F0CE.html">F0CE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f0d4">Map</a></td>
+<td class="next">
+Next: <a href="F138.html">F138</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/61652.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

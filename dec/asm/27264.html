@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 27264</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 27264. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 27264" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 27264. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/27264.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/27264.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 27264",
+"name": "Yie Ar Kung-Fu: Routine at 27264",
+"description": "Yie Ar Kung-Fu: Routine at 27264. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/27264.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 27264"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/27264.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27261.html">27261</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27264">Map</a></td>
+<td class="next">
+Next: <a href="27329.html">27329</a>
+</td>
+</tr>
+</table>
+<div class="description">27264: Initialise Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="64942.html">GameEntryPoint</a>.
+</div>
+<div class="paragraph">
+Resets the memory which BASIC uses, then puts the start of the first backdrop into place.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27264"></span>
+<div class="comments">
+<div class="paragraph">
+Leave just an empty BASIC program and an empty editing area behind.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InitialiseGame</td>
+<td class="address-2"><span id="27264"></span>27264</td>
+<td class="instruction">LD HL,32896</td>
+<td class="comment-1" rowspan="2">Write 32896 to *23755.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27267"></span>27267</td>
+<td class="instruction">LD (23755),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27270"></span>27270</td>
+<td class="instruction">LD HL,32781</td>
+<td class="comment-1" rowspan="2">Write 32781 to *23757.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27273"></span>27273</td>
+<td class="instruction">LD (23757),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27276"></span>27276</td>
+<td class="instruction">LD HL,13</td>
+<td class="comment-1" rowspan="2">Write 0013 to *23759.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27279"></span>27279</td>
+<td class="instruction">LD (23759),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27282"></span>
+<div class="comments">
+<div class="paragraph">
+Point the system variables at the new areas.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27282"></span>27282</td>
+<td class="instruction">LD HL,23755</td>
+<td class="comment-1" rowspan="3">Write 23755 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23635.html">PROG</a> and *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23698.html&#35;23727">MEMBOT</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27285"></span>27285</td>
+<td class="instruction">LD (23635),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27288"></span>27288</td>
+<td class="instruction">LD (23727),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27291"></span>27291</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write 23756 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23641.html">E_LINE</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27292"></span>27292</td>
+<td class="instruction">LD (23641),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27295"></span>27295</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on by one byte.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27296"></span>
+<div class="comments">
+<div class="paragraph">
+<a href="47018.html">TitleScreen</a> moves the calculator stack here, as this code has finished by then.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CalculatorStack</td>
+<td class="address-1"><span id="27296"></span>27296</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write 23758 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23649.html">WORKSP</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27297"></span>27297</td>
+<td class="instruction">LD (23649),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27300"></span>27300</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Write 23759 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23651.html">STKBOT</a> and *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23653.html">STKEND</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27301"></span>27301</td>
+<td class="instruction">LD (23651),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27304"></span>27304</td>
+<td class="instruction">LD (23653),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27307"></span>
+<div class="comments">
+<div class="paragraph">
+Set the top of the memory which BASIC can use, and mark the end of it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27307"></span>27307</td>
+<td class="instruction">LD HL,23807</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=23807.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27310"></span>27310</td>
+<td class="instruction">LD (HL),62</td>
+<td class="comment-1" rowspan="1">Write 62 to *<span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27312"></span>27312</td>
+<td class="instruction">LD (23730),HL</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23730.html">RAMTOP</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27315"></span>
+<div class="comments">
+<div class="paragraph">
+The first part of the waterfall backdrop was loaded somewhere else, so move it into place. This has to happen now, as the original is overwritten when the first fight begins.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27315"></span>27315</td>
+<td class="instruction">LD HL,62464</td>
+<td class="comment-1" rowspan="4">Copy 2048 bytes of data from <a href="62464.html">BackdropCopy</a> to <a href="23808.html">Graphics_WaterfallBackdrop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27318"></span>27318</td>
+<td class="instruction">LD DE,23808</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27321"></span>27321</td>
+<td class="instruction">LD BC,2048</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27324"></span>27324</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27326"></span>27326</td>
+<td class="instruction">JP <a href="47018.html">TitleScreen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47018.html">TitleScreen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/asm/43240.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/dec/asm/44200.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27261.html">27261</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27264">Map</a></td>
+<td class="next">
+Next: <a href="27329.html">27329</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/6A80.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

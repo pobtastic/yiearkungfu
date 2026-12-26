@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 58706</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 58706. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 58706" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 58706. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/58706.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/58706.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 58706",
+"name": "Yie Ar Kung-Fu: Routine at 58706",
+"description": "Yie Ar Kung-Fu: Routine at 58706. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/58706.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 58706"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/58706.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58618.html">58618</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58706">Map</a></td>
+<td class="next">
+Next: <a href="58794.html">58794</a>
+</td>
+</tr>
+</table>
+<div class="description">58706: Start Player Action</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="58252.html">FightLoop</a>.
+</div>
+<div class="paragraph">
+Starts the action which the controls asked for. This works in the same way as <a href="58618.html">StartOpponentAction</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartPlayerAction</td>
+<td class="address-2"><span id="58706"></span>58706</td>
+<td class="instruction">LD A,(60799)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58794.html#58800">StandFighter_Player</a> if *<a href="60774.html#60799">Player_Action</a> is 255.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58709"></span>58709</td>
+<td class="instruction">CP 255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58711"></span>58711</td>
+<td class="instruction">JP Z,<a href="58794.html#58800">StandFighter_Player</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58714"></span>58714</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="58706.html#58751">StartPlayerAction_SimpleAttack</a> if bit 7 isn't set, as this is a simple attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58716"></span>58716</td>
+<td class="instruction">JR Z,<a href="58706.html#58751">StartPlayerAction_SimpleAttack</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58718"></span>
+<div class="comments">
+<div class="paragraph">
+This action has its own routine, so look it up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58718"></span>58718</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5, which are the routine number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58720"></span>58720</td>
+<td class="instruction">LD BC,0</td>
+<td class="comment-1" rowspan="3">Double it to make an offset, and store it in <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58723"></span>58723</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58724"></span>58724</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58725"></span>58725</td>
+<td class="instruction">LD IX,30510</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="30510.html">Table_Fighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58729"></span>58729</td>
+<td class="instruction">LD L,(IX+4)</td>
+<td class="comment-1" rowspan="2">Fetch the address of the list of routines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58732"></span>58732</td>
+<td class="instruction">LD H,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58735"></span>58735</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="31020.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58739"></span>58739</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="5">Fetch the address of the routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58740"></span>58740</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58741"></span>58741</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58742"></span>58742</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58743"></span>58743</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58744"></span>58744</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Remove the return address from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58745"></span>
+<div class="comments">
+<div class="paragraph">
+Walking clears this sound, while jumps and special attacks change it to their own.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/attack.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/attack.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58745"></span>58745</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="62205.html#62239">Player_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58747"></span>58747</td>
+<td class="instruction">LD (62239),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58750"></span>58750</td>
+<td class="instruction">JP (HL)</td>
+<td class="comment-1" rowspan="1">Jump to the routine.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58751"></span>
+<div class="comments">
+<div class="paragraph">
+A simple attack just shows one frame for a while.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartPlayerAction_SimpleAttack</td>
+<td class="address-2"><span id="58751"></span>58751</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="31020.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58755"></span>58755</td>
+<td class="instruction">CALL <a href="60739.html">LungeFighter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="60739.html">LungeFighter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58758"></span>58758</td>
+<td class="instruction">LD A,(60799)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="60774.html#60799">Player_Action</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58761"></span>58761</td>
+<td class="instruction">SET 7,(IX+5)</td>
+<td class="comment-1" rowspan="1">Set the flag which shows that the player is attacking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58765"></span>58765</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="3">Set the frame for this attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58767"></span>58767</td>
+<td class="instruction">ADD A,3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58769"></span>58769</td>
+<td class="instruction">LD (IX+4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58772"></span>58772</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="2">Write 3 to *<a href="60774.html#60801">Player_Timer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58774"></span>58774</td>
+<td class="instruction">LD (60801),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58777"></span>58777</td>
+<td class="instruction">LD HL,58845</td>
+<td class="comment-1" rowspan="2">Write <a href="58845.html">FinishPlayerAttack</a> to *<a href="60774.html#60793">Player_Routine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58780"></span>58780</td>
+<td class="instruction">LD (60793),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58783"></span>58783</td>
+<td class="instruction">LD HL,60790</td>
+<td class="comment-1" rowspan="2">Set the flag in *<a href="60774.html#60790">Fight_Flags</a> which shows that the player is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58786"></span>58786</td>
+<td class="instruction">SET 1,(HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58788"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/attack.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/attack.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58788"></span>58788</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="62205.html#62239">Player_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58790"></span>58790</td>
+<td class="instruction">LD (62239),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58793"></span>58793</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/asm/43946.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/58660.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/58688.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/58716.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/58744.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/58818.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/58874.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/58956.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/58999.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/59207.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/59250.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/59306.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/59513.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58618.html">58618</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58706">Map</a></td>
+<td class="next">
+Next: <a href="58794.html">58794</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/E552.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

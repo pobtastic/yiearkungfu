@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 47018</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 47018. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 47018" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 47018. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47018.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47018.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 47018",
+"name": "Yie Ar Kung-Fu: Routine at 47018",
+"description": "Yie Ar Kung-Fu: Routine at 47018. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47018.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 47018"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47018.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44980.html">44980</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47018">Map</a></td>
+<td class="next">
+Next: <a href="47126.html">47126</a>
+</td>
+</tr>
+</table>
+<div class="description">47018: Title Screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="27264.html">InitialiseGame</a>, <a href="29468.html">StartGame</a>, <a href="47138.html">RedefineKeys</a> and <a href="58457.html">ReadControls</a>.
+</div>
+<div class="paragraph">
+Prints the menu, then waits for the player to choose a control method, redefine the keys or start a game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47018"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="title-screen" src="../../images/scr/title-screen.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreen</td>
+<td class="address-2"><span id="47018"></span>47018</td>
+<td class="instruction">LD HL,27296</td>
+<td class="comment-1" rowspan="2">Write <a href="27264.html#27296">CalculatorStack</a> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23651.html">STKBOT</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47021"></span>47021</td>
+<td class="instruction">LD (23651),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47024"></span>47024</td>
+<td class="instruction">LD SP,27392</td>
+<td class="comment-1" rowspan="1">Set the stack pointer to <a href="27392.html">Graphics_TempleBackdrop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47027"></span>47027</td>
+<td class="instruction">LD HL,31632</td>
+<td class="comment-1" rowspan="2">Point *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23675.html">UDG</a> at <a href="31632.html">Graphics_AttackIndicator</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47030"></span>47030</td>
+<td class="instruction">LD (23675),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47033"></span>47033</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="3">Write INK:
+WHITE,
+PAPER:
+BLACK
+
+ to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23693.html">ATTR_P</a> and *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23695.html">ATTR_T</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47035"></span>47035</td>
+<td class="instruction">LD (23693),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47038"></span>47038</td>
+<td class="instruction">LD (23695),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47041"></span>47041</td>
+<td class="instruction">CALL <a href="47585.html">WipeScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47585.html">WipeScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47044"></span>47044</td>
+<td class="instruction">CALL <a href="47200.html">PrintTitleHeaderAndFooter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47200.html">PrintTitleHeaderAndFooter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47047"></span>
+<div class="comments">
+<div class="paragraph">
+Print the title screen menu items.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47047"></span>47047</td>
+<td class="instruction">LD B,6</td>
+<td class="comment-1" rowspan="1">There are 6 menu items, set a counter using <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47049"></span>47049</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=0 (the first messaging ID in the table).</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreenMessaging_Loop</td>
+<td class="address-2"><span id="47050"></span>47050</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="2">Stash the message ID and the message count on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47051"></span>47051</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47052"></span>47052</td>
+<td class="instruction">CALL <a href="47344.html">PrintTableMessage</a></td>
+<td class="comment-1" rowspan="1">Print the current message to the screen using <a href="47344.html">PrintTableMessage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47055"></span>47055</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the message count and the message ID from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47056"></span>47056</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47057"></span>47057</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Move onto the next message ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47058"></span>47058</td>
+<td class="instruction">DJNZ <a href="47018.html#47050">TitleScreenMessaging_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the message counter by one and loop back to <a href="47018.html#47050">TitleScreenMessaging_Loop</a> until the message counter is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47060"></span>
+<div class="comments">
+<div class="paragraph">
+Handle the menu. This keeps going round until a game starts or the keys are redefined.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreen_Menu</td>
+<td class="address-2"><span id="47060"></span>47060</td>
+<td class="instruction">CALL <a href="47215.html">HighlightControls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47215.html">HighlightControls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47063"></span>47063</td>
+<td class="instruction">CALL <a href="47234.html">ReadMenuKey</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47234.html">ReadMenuKey</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47066"></span>47066</td>
+<td class="instruction">CP 49</td>
+<td class="comment-1" rowspan="2">Jump to <a href="47126.html">StartOnePlayerGame</a> if "1" was pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47068"></span>47068</td>
+<td class="instruction">JR Z,<a href="47126.html">StartOnePlayerGame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47070"></span>47070</td>
+<td class="instruction">CP 50</td>
+<td class="comment-1" rowspan="2">Jump to <a href="47130.html">StartTwoPlayerGame</a> if "2" was pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47072"></span>47072</td>
+<td class="instruction">JR Z,<a href="47130.html">StartTwoPlayerGame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47074"></span>47074</td>
+<td class="instruction">CP 54</td>
+<td class="comment-1" rowspan="2">Jump to <a href="47138.html">RedefineKeys</a> if "6" was pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47076"></span>47076</td>
+<td class="instruction">JR Z,<a href="47138.html">RedefineKeys</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47078"></span>47078</td>
+<td class="instruction">CP 51</td>
+<td class="comment-1" rowspan="2">Jump to <a href="47018.html#47092">TitleScreen_TestKempston</a> if "3" wasn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47080"></span>47080</td>
+<td class="instruction">JR NZ,<a href="47018.html#47092">TitleScreen_TestKempston</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47082"></span>
+<div class="comments">
+<div class="paragraph">
+Use the keyboard. Each control method needs the position of its menu item, its control table and the port to read.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47082"></span>47082</td>
+<td class="instruction">LD HL,22852</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22852 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47085"></span>47085</td>
+<td class="instruction">LD DE,30828</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="30828.html">Controls_Keyboard</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47088"></span>47088</td>
+<td class="instruction">LD A,254</td>
+<td class="comment-1" rowspan="1">Use port 254.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47090"></span>47090</td>
+<td class="instruction">JR <a href="47018.html#47114">TitleScreen_StoreControls</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47018.html#47114">TitleScreen_StoreControls</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47092"></span>
+<div class="comments">
+<div class="paragraph">
+Try the next control method.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreen_TestKempston</td>
+<td class="address-2"><span id="47092"></span>47092</td>
+<td class="instruction">CP 52</td>
+<td class="comment-1" rowspan="2">Jump to <a href="47018.html#47106">TitleScreen_Sinclair</a> if "4" wasn't pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47094"></span>47094</td>
+<td class="instruction">JR NZ,<a href="47018.html#47106">TitleScreen_Sinclair</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47096"></span>47096</td>
+<td class="instruction">LD HL,22916</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22916 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47099"></span>47099</td>
+<td class="instruction">LD DE,30784</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="30784.html">Controls_Kempston</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47102"></span>47102</td>
+<td class="instruction">LD A,31</td>
+<td class="comment-1" rowspan="1">Use port 31.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47104"></span>47104</td>
+<td class="instruction">JR <a href="47018.html#47114">TitleScreen_StoreControls</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47018.html#47114">TitleScreen_StoreControls</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47106"></span>
+<div class="comments">
+<div class="paragraph">
+The only key left is "5". A Sinclair joystick is read as if it was part of the keyboard, so it uses the same port.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreen_Sinclair</td>
+<td class="address-2"><span id="47106"></span>47106</td>
+<td class="instruction">LD HL,22980</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22980 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47109"></span>47109</td>
+<td class="instruction">LD DE,30740</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="30740.html">Controls_Sinclair</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47112"></span>47112</td>
+<td class="instruction">LD A,254</td>
+<td class="comment-1" rowspan="1">Use port 254.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47114"></span>
+<div class="comments">
+<div class="paragraph">
+Keep the selected control method, then go back to the menu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TitleScreen_StoreControls</td>
+<td class="address-2"><span id="47114"></span>47114</td>
+<td class="instruction">LD (47350),HL</td>
+<td class="comment-1" rowspan="1">Write the position of the menu item to *<a href="47350.html">Opponents</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47117"></span>47117</td>
+<td class="instruction">LD (60787),DE</td>
+<td class="comment-1" rowspan="1">Write the address of the control table to *<a href="60774.html#60787">Controls_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47121"></span>47121</td>
+<td class="instruction">LD (60786),A</td>
+<td class="comment-1" rowspan="1">Write the port to *<a href="60774.html#60786">Controls_Port</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47124"></span>47124</td>
+<td class="instruction">JR <a href="47018.html#47060">TitleScreen_Menu</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47018.html#47060">TitleScreen_Menu</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/asm/43409.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/asm/45900.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/bank3/56052.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/dec/asm/46278.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44980.html">44980</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47018">Map</a></td>
+<td class="next">
+Next: <a href="47126.html">47126</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/B7AA.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

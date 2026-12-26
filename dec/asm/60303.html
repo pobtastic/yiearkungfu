@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 60303</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 60303. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 60303" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 60303. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/60303.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/60303.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 60303",
+"name": "Yie Ar Kung-Fu: Routine at 60303",
+"description": "Yie Ar Kung-Fu: Routine at 60303. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/60303.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 60303"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/60303.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="60296.html">60296</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#60303">Map</a></td>
+<td class="next">
+Next: <a href="60428.html">60428</a>
+</td>
+</tr>
+</table>
+<div class="description">60303: Jump Right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="60271.html">JumpLeft</a>.
+</div>
+<div class="paragraph">
+The action for pressing up and right.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Fighter state</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">JumpRight</td>
+<td class="address-2"><span id="60303"></span>60303</td>
+<td class="instruction">BIT 0,(IX+5)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60303.html#60415">Jump_Finish</a> if the fighter is facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60307"></span>60307</td>
+<td class="instruction">JR NZ,<a href="60303.html#60415">Jump_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60309"></span>60309</td>
+<td class="instruction">LD (IX+9),8</td>
+<td class="comment-1" rowspan="1">Set the speed to move 8 pixels to the right at each step.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60313"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="60271.html">JumpLeft</a> and <a href="60296.html">JumpUp</a>.
+</div>
+<div class="paragraph">
+All of the jumps carry on from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Jump_Start</td>
+<td class="address-2"><span id="60313"></span>60313</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="2">Test which fighter this is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60316"></span>60316</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60317"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/jump.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/jump.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60317"></span>60317</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">Load the sound for a jump.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60319"></span>60319</td>
+<td class="instruction">JR NZ,<a href="60303.html#60326">Jump_OpponentSound</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="60303.html#60326">Jump_OpponentSound</a> if this is the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60321"></span>60321</td>
+<td class="instruction">LD (62239),A</td>
+<td class="comment-1" rowspan="1">Write the sound to *<a href="62205.html#62239">Player_Sound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60324"></span>60324</td>
+<td class="instruction">JR <a href="60303.html#60329">Jump_SetFrame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="60303.html#60329">Jump_SetFrame</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60326"></span>
+<div class="comments">
+<div class="paragraph">
+This is the opponent, who has their own sound.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Jump_OpponentSound</td>
+<td class="address-2"><span id="60326"></span>60326</td>
+<td class="instruction">LD (62240),A</td>
+<td class="comment-1" rowspan="1">Write the sound to *<a href="62205.html#62240">Opponent_Sound</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60329"></span>
+<div class="comments">
+<div class="paragraph">
+The sound is ready for either fighter, so start the jump.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Jump_SetFrame</td>
+<td class="address-2"><span id="60329"></span>60329</td>
+<td class="instruction">LD (IX+4),20</td>
+<td class="comment-1" rowspan="1">Set the frame to 20.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60333"></span>
+<div class="comments">
+<div class="paragraph">
+Don't let the fighter leave the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60333"></span>60333</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="2">Add the speed to the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60336"></span>60336</td>
+<td class="instruction">ADD A,(IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60339"></span>60339</td>
+<td class="instruction">CP 8</td>
+<td class="comment-1" rowspan="4">Jump to <a href="60303.html#60350">Jump_SetHeights</a> if this is past either edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60341"></span>60341</td>
+<td class="instruction">JR C,<a href="60303.html#60350">Jump_SetHeights</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60343"></span>60343</td>
+<td class="instruction">CP 208</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60345"></span>60345</td>
+<td class="instruction">JR NC,<a href="60303.html#60350">Jump_SetHeights</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60347"></span>60347</td>
+<td class="instruction">LD (IX+0),A</td>
+<td class="comment-1" rowspan="1">Store the new position.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60350"></span>
+<div class="comments">
+<div class="paragraph">
+At the edge of the screen, the fighter just jumps straight up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Jump_SetHeights</td>
+<td class="address-2"><span id="60350"></span>60350</td>
+<td class="instruction">LD A,15</td>
+<td class="comment-1" rowspan="5">Start at the beginning of <a href="60774.html#60869">Table_JumpHeights</a>, with a counter of 15 steps.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60352"></span>60352</td>
+<td class="instruction">LD HL,60869</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60355"></span>60355</td>
+<td class="instruction">LD (IX+2),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60358"></span>60358</td>
+<td class="instruction">LD (IX+7),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60361"></span>60361</td>
+<td class="instruction">LD (IX+8),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60364"></span>60364</td>
+<td class="instruction">LD HL,60370</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60146.html#60160">SetNextRoutine</a> to carry on from <a href="60303.html#60370">Jump_Loop</a> next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60367"></span>60367</td>
+<td class="instruction">JP <a href="60146.html#60160">SetNextRoutine</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60370"></span>
+<div class="comments">
+<div class="paragraph">
+Move along the jump, using the heights at <a href="60774.html#60869">Table_JumpHeights</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Jump_Loop</td>
+<td class="address-1"><span id="60370"></span>60370</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="2">Add the speed to the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60373"></span>60373</td>
+<td class="instruction">ADD A,(IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60376"></span>60376</td>
+<td class="instruction">CP 8</td>
+<td class="comment-1" rowspan="4">Jump to <a href="60303.html#60387">Jump_NextStep</a> if this is past either edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60378"></span>60378</td>
+<td class="instruction">JR C,<a href="60303.html#60387">Jump_NextStep</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60380"></span>60380</td>
+<td class="instruction">CP 208</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60382"></span>60382</td>
+<td class="instruction">JR NC,<a href="60303.html#60387">Jump_NextStep</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60384"></span>60384</td>
+<td class="instruction">LD (IX+0),A</td>
+<td class="comment-1" rowspan="1">Store the new position.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60387"></span>
+<div class="comments">
+<div class="paragraph">
+At the edge of the screen, only the height changes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Jump_NextStep</td>
+<td class="address-2"><span id="60387"></span>60387</td>
+<td class="instruction">DEC (IX+2)</td>
+<td class="comment-1" rowspan="2">Decrease the step counter by one, and jump to <a href="60303.html#60415">Jump_Finish</a> when it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60390"></span>60390</td>
+<td class="instruction">JR Z,<a href="60303.html#60415">Jump_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60392"></span>60392</td>
+<td class="instruction">LD L,(IX+7)</td>
+<td class="comment-1" rowspan="3">Fetch the next height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60395"></span>60395</td>
+<td class="instruction">LD H,(IX+8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60398"></span>60398</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60399"></span>60399</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Move on to the next height, ready for next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60400"></span>60400</td>
+<td class="instruction">LD (IX+7),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60403"></span>60403</td>
+<td class="instruction">LD (IX+8),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60406"></span>60406</td>
+<td class="instruction">LD (IX+1),A</td>
+<td class="comment-1" rowspan="1">Store the height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60409"></span>60409</td>
+<td class="instruction">LD HL,60370</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60146.html#60160">SetNextRoutine</a> to carry on from <a href="60303.html#60370">Jump_Loop</a> next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60412"></span>60412</td>
+<td class="instruction">JP <a href="60146.html#60160">SetNextRoutine</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60415"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="60271.html">JumpLeft</a>.
+</div>
+<div class="paragraph">
+The jump is over, or the fighter was facing the wrong way to start it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Jump_Finish</td>
+<td class="address-2"><span id="60415"></span>60415</td>
+<td class="instruction">LD (IX+4),0</td>
+<td class="comment-1" rowspan="1">Use the standing frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60419"></span>60419</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="2">Test which fighter this is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60422"></span>60422</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60423"></span>60423</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60068.html#60089">HoldLastFrame</a> to hold this for one trip around the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60425"></span>60425</td>
+<td class="instruction">JP <a href="60068.html#60089">HoldLastFrame</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/bank7/57936.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/dec/asm/55527.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="60296.html">60296</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#60303">Map</a></td>
+<td class="next">
+Next: <a href="60428.html">60428</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/EB8F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

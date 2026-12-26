@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Data at AE8F</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Data at AE8F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Data at AE8F" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Data at AE8F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/AE8F.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/AE8F.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Data at AE8F",
+"name": "Yie Ar Kung-Fu: Data at AE8F",
+"description": "Yie Ar Kung-Fu: Data at AE8F. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/AE8F.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at AE8F"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/AE8F.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AE6C.html">AE6C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ae8f">Map</a></td>
+<td class="next">
+Next: <a href="AFB4.html">AFB4</a>
+</td>
+</tr>
+</table>
+<div class="description">AE8F: Graphics: Star Low Throw</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The last frame for <a href="A560.html">Star</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ae8f"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 07.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_StarLowThrow</td>
+<td class="address-1"><span id="ae8f"></span>AE8F</td>
+<td class="instruction">DEFB $1D</td>
+<td class="comment-1" rowspan="1">Height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae90"></span>AE90</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae91"></span>AE91</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1">First row to draw on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae92"></span>AE92</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF,$FF,$0F,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="29"><img alt="star-8" src="../images/udgs/star-8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae9c"></span>AE9C</td>
+<td class="instruction">DEFB $F0,$FF,$FF,$FF,$FF,$10,$C0,$7C,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aea6"></span>AEA6</td>
+<td class="instruction">DEFB $FE,$3F,$FF,$FF,$FF,$0E,$21,$FF,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aeb0"></span>AEB0</td>
+<td class="instruction">DEFB $FF,$1F,$FF,$FF,$FF,$01,$1B,$FF,$80,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aeba"></span>AEBA</td>
+<td class="instruction">DEFB $FF,$87,$FF,$FF,$FF,$00,$87,$FF,$80,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aec4"></span>AEC4</td>
+<td class="instruction">DEFB $FF,$C3,$C6,$FF,$FF,$00,$43,$C6,$80,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aece"></span>AECE</td>
+<td class="instruction">DEFB $FF,$E1,$9B,$FF,$FF,$00,$21,$9B,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aed8"></span>AED8</td>
+<td class="instruction">DEFB $FF,$F0,$80,$FF,$FF,$00,$10,$80,$C0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aee2"></span>AEE2</td>
+<td class="instruction">DEFB $FF,$F8,$E0,$FF,$FF,$00,$08,$E0,$E0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aeec"></span>AEEC</td>
+<td class="instruction">DEFB $FF,$FD,$59,$5F,$FF,$00,$05,$59,$50,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aef6"></span>AEF6</td>
+<td class="instruction">DEFB $FF,$FF,$AE,$DF,$FF,$00,$03,$AE,$D0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af00"></span>AF00</td>
+<td class="instruction">DEFB $FF,$FF,$55,$8F,$FF,$00,$03,$55,$88,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af0a"></span>AF0A</td>
+<td class="instruction">DEFB $FF,$FE,$AA,$8F,$FF,$00,$02,$AA,$88,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af14"></span>AF14</td>
+<td class="instruction">DEFB $FF,$FF,$55,$87,$FF,$00,$03,$55,$84,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af1e"></span>AF1E</td>
+<td class="instruction">DEFB $FF,$FE,$AA,$C7,$FF,$00,$02,$AA,$C4,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af28"></span>AF28</td>
+<td class="instruction">DEFB $FF,$FF,$D7,$E3,$FF,$00,$3F,$D7,$A2,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af32"></span>AF32</td>
+<td class="instruction">DEFB $FF,$D5,$7D,$E3,$FF,$00,$55,$7D,$A2,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af3c"></span>AF3C</td>
+<td class="instruction">DEFB $FF,$AA,$AA,$F1,$FF,$00,$AA,$AA,$D1,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af46"></span>AF46</td>
+<td class="instruction">DEFB $FF,$55,$55,$79,$FF,$01,$55,$55,$49,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af50"></span>AF50</td>
+<td class="instruction">DEFB $FF,$AB,$AA,$F8,$FF,$01,$AB,$AA,$C8,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af5a"></span>AF5A</td>
+<td class="instruction">DEFB $FF,$57,$55,$7C,$FF,$01,$57,$55,$44,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af64"></span>AF64</td>
+<td class="instruction">DEFB $FF,$AE,$AA,$FE,$7F,$01,$AE,$AA,$82,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af6e"></span>AF6E</td>
+<td class="instruction">DEFB $FF,$5D,$57,$FE,$3F,$01,$5D,$57,$02,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af78"></span>AF78</td>
+<td class="instruction">DEFB $FF,$BA,$AF,$FF,$9F,$01,$BA,$AC,$01,$90</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af82"></span>AF82</td>
+<td class="instruction">DEFB $FF,$5D,$7F,$FF,$FF,$01,$5D,$7F,$00,$60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af8c"></span>AF8C</td>
+<td class="instruction">DEFB $FF,$BA,$AB,$FF,$FF,$01,$BA,$AB,$C0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af96"></span>AF96</td>
+<td class="instruction">DEFB $FE,$7D,$55,$3F,$FF,$02,$7D,$55,$30,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afa0"></span>AFA0</td>
+<td class="instruction">DEFB $FC,$1E,$AB,$0F,$FF,$04,$16,$AB,$08,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afaa"></span>AFAA</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF,$FF,$07,$E1,$FF,$F8,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu128k/bank3/D1D9.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AE6C.html">AE6C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ae8f">Map</a></td>
+<td class="next">
+Next: <a href="AFB4.html">AFB4</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/44687.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

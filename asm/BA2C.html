@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at BA2C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at BA2C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at BA2C" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at BA2C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/BA2C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/BA2C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at BA2C",
+"name": "Yie Ar Kung-Fu: Routine at BA2C",
+"description": "Yie Ar Kung-Fu: Routine at BA2C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/BA2C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at BA2C"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/BA2C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BA29.html">BA29</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ba2c">Map</a></td>
+<td class="next">
+Next: <a href="BA7D.html">BA7D</a>
+</td>
+</tr>
+</table>
+<div class="description">BA2C: Play Jingle</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="7418.html">PrepareStage</a>.
+</div>
+<div class="paragraph">
+Plays <a href="7274.html">Jingle_StageStart</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba2c"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/stage-start.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/stage-start.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayJingle</td>
+<td class="address-2"><span id="ba2c"></span>BA2C</td>
+<td class="instruction">LD IX,$7274</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="7274.html">Jingle_StageStart</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba30"></span>BA30</td>
+<td class="instruction">JR <a href="BA2C.html#ba3c">PlayJingle_Start</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BA2C.html#ba3c">PlayJingle_Start</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba32"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="731C.html">StartGame</a>.
+</div>
+<div class="paragraph">
+Play <a href="72AD.html">Jingle_StageWon</a>.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/stage-won.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/stage-won.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayJingle_StageWon</td>
+<td class="address-2"><span id="ba32"></span>BA32</td>
+<td class="instruction">LD IX,$72AD</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="72AD.html">Jingle_StageWon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba36"></span>BA36</td>
+<td class="instruction">JR <a href="BA2C.html#ba3c">PlayJingle_Start</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BA2C.html#ba3c">PlayJingle_Start</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba38"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="731C.html">StartGame</a>.
+</div>
+<div class="paragraph">
+Play <a href="72E6.html">Jingle_LifeLost</a>.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/life-lost.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/life-lost.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayJingle_LifeLost</td>
+<td class="address-2"><span id="ba38"></span>BA38</td>
+<td class="instruction">LD IX,$72E6</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="72E6.html">Jingle_LifeLost</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba3c"></span>
+<div class="comments">
+<div class="paragraph">
+The first byte is the number of notes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayJingle_Start</td>
+<td class="address-2"><span id="ba3c"></span>BA3C</td>
+<td class="instruction">LD C,(IX+$00)</td>
+<td class="comment-1" rowspan="1">Set a counter to the number of notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba3f"></span>BA3F</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move on to the first note.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba41"></span>
+<div class="comments">
+<div class="paragraph">
+Each note has a pitch, a duration and a number of times to repeat it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayJingle_Note_Loop</td>
+<td class="address-2"><span id="ba41"></span>BA41</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Stash the note pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba43"></span>BA43</td>
+<td class="instruction">LD L,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Fetch the pitch of the note.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba46"></span>BA46</td>
+<td class="instruction">LD H,(IX+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba49"></span>BA49</td>
+<td class="instruction">LD E,(IX+$02)</td>
+<td class="comment-1" rowspan="2">Fetch the duration of the note.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba4c"></span>BA4C</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba4e"></span>BA4E</td>
+<td class="instruction">LD B,(IX+$03)</td>
+<td class="comment-1" rowspan="1">Set a counter to the number of times to repeat the note.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba51"></span>
+<div class="comments">
+<div class="paragraph">
+Switch quickly between the note and one about an octave lower, so that it sounds like two notes at once.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayJingle_Repeat_Loop</td>
+<td class="address-2"><span id="ba51"></span>BA51</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the counters, the duration and the pitch on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba52"></span>BA52</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba53"></span>BA53</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba54"></span>BA54</td>
+<td class="instruction">CALL $03B5</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/03B5.html">BEEPER</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba57"></span>
+<div class="comments">
+<div class="paragraph">
+The ROM turns the interrupts back on. An interrupt would overwrite the old pitch, which is about to be used again after it has been taken off the stack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba57"></span>BA57</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba58"></span>BA58</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the pitch from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba59"></span>BA59</td>
+<td class="instruction">SLA L</td>
+<td class="comment-1" rowspan="2">Double the pitch value.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba5b"></span>BA5B</td>
+<td class="instruction">RL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba5d"></span>BA5D</td>
+<td class="instruction">LD DE,$000F</td>
+<td class="comment-1" rowspan="2">Add 000F to it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba60"></span>BA60</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba61"></span>BA61</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Fetch the duration, leaving it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba62"></span>BA62</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba63"></span>BA63</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="2">Move the stack pointer back, so that the original pitch is on the stack again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba64"></span>BA64</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba65"></span>BA65</td>
+<td class="instruction">CALL $03B5</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/03B5.html">BEEPER</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba68"></span>BA68</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Restore the pitch, the duration and the counters from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba69"></span>BA69</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba6a"></span>BA6A</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba6b"></span>BA6B</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="2">Decrease the repeat counter by one and loop back to <a href="BA2C.html#ba51">PlayJingle_Repeat_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba6c"></span>BA6C</td>
+<td class="instruction">JR NZ,<a href="BA2C.html#ba51">PlayJingle_Repeat_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba6e"></span>BA6E</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the note pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba70"></span>BA70</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="4">Move on to the next note.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba72"></span>BA72</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba74"></span>BA74</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba76"></span>BA76</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba78"></span>BA78</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba79"></span>BA79</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the note counter by one and loop back to <a href="BA2C.html#ba41">PlayJingle_Note_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba7a"></span>BA7A</td>
+<td class="instruction">JR NZ,<a href="BA2C.html#ba41">PlayJingle_Note_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba7c"></span>BA7C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/bank1/C0A2.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BA29.html">BA29</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ba2c">Map</a></td>
+<td class="next">
+Next: <a href="BA7D.html">BA7D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/47660.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

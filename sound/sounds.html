@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Sounds</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Sounds" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/sound/sounds.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/sound/sounds.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Sounds",
+"name": "Yie Ar Kung-Fu: Sounds",
+"description": "Yie Ar Kung-Fu: Sounds. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/sound/sounds.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Sounds"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/sound/sounds.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Sounds">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Sounds</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#stage-start">Stage Start</a></li>
+<li><a href="#stage-won">Stage Won</a></li>
+<li><a href="#life-lost">Life Lost</a></li>
+<li><a href="#attack">Attack</a></li>
+<li><a href="#hit">Hit</a></li>
+<li><a href="#jump">Jump</a></li>
+</ul>
+<div><span id="stage-start"></span></div>
+<div class="box box-1">
+<div class="box-title">Stage Start</div>
+<div class="paragraph">
+The jingle at <a href="../asm/7274.html">Jingle_StageStart</a>, which is played before a fight begins.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/stage-start.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/stage-start.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="stage-won"></span></div>
+<div class="box box-2">
+<div class="box-title">Stage Won</div>
+<div class="paragraph">
+The jingle at <a href="../asm/72AD.html">Jingle_StageWon</a>, which is played when the opponent has been beaten.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/stage-won.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/stage-won.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="life-lost"></span></div>
+<div class="box box-1">
+<div class="box-title">Life Lost</div>
+<div class="paragraph">
+The jingle at <a href="../asm/72E6.html">Jingle_LifeLost</a>, which is played when the player has been beaten.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/life-lost.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/life-lost.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="attack"></span></div>
+<div class="box box-2">
+<div class="box-title">Attack</div>
+<div class="paragraph">
+Played by <a href="../asm/F3C2.html">Handler_FightSound</a> when the player or the opponent attacks.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/attack.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/attack.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="hit"></span></div>
+<div class="box box-1">
+<div class="box-title">Hit</div>
+<div class="paragraph">
+Played by <a href="../asm/F3C2.html#f3ca">Handler_FightSound_Second</a> when an attack lands.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/hit.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/hit.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="jump"></span></div>
+<div class="box box-2">
+<div class="box-title">Jump</div>
+<div class="paragraph">
+Played by <a href="../asm/F3C2.html#f3d2">Handler_FightSound_Third</a> when the player or Blues jumps. Other opponents use it for
+their special attacks, which are <a href="../asm/F0D4.html">PerformFlyingAttack</a>, <a href="../asm/F139.html">ThrowFan</a>, <a href="../asm/F241.html">ThrowHighStar</a> and <a href="../asm/F25D.html">ThrowLowStar</a>.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/jump.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/jump.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/sound/sounds.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

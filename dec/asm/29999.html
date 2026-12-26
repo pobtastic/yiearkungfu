@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 29999</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 29999. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 29999" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 29999. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/29999.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/29999.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 29999",
+"name": "Yie Ar Kung-Fu: Routine at 29999",
+"description": "Yie Ar Kung-Fu: Routine at 29999. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/29999.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 29999"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/29999.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29720.html">29720</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29999">Map</a></td>
+<td class="next">
+Next: <a href="30213.html">30213</a>
+</td>
+</tr>
+</table>
+<div class="description">29999: Print Status Panel</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="29720.html">PrepareStage</a>.
+</div>
+<div class="paragraph">
+Prints the scores, the lives, the energy bars and the names of both fighters.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintStatusPanel</td>
+<td class="address-2"><span id="29999"></span>29999</td>
+<td class="instruction">LD A,18</td>
+<td class="comment-1" rowspan="2">Print <a href="44354.html#44582">Messaging_1Up</a> using <a href="47344.html">PrintTableMessage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30001"></span>30001</td>
+<td class="instruction">CALL <a href="47344.html">PrintTableMessage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30004"></span>30004</td>
+<td class="instruction">LD A,19</td>
+<td class="comment-1" rowspan="2">Print <a href="44354.html#44588">Messaging_HiScore</a> using <a href="47344.html">PrintTableMessage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30006"></span>30006</td>
+<td class="instruction">CALL <a href="47344.html">PrintTableMessage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30009"></span>30009</td>
+<td class="instruction">LD A,(62206)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="29999.html#30021">PrintStatusPanel_Lives</a> if this is a one player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30012"></span>30012</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30014"></span>30014</td>
+<td class="instruction">JR Z,<a href="29999.html#30021">PrintStatusPanel_Lives</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30016"></span>30016</td>
+<td class="instruction">LD A,20</td>
+<td class="comment-1" rowspan="2">Print <a href="44354.html#44599">Messaging_2Up</a> using <a href="47344.html">PrintTableMessage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30018"></span>30018</td>
+<td class="instruction">CALL <a href="47344.html">PrintTableMessage</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30021"></span>
+<div class="comments">
+<div class="paragraph">
+Print the markers for the lives of player one. They can't be seen until <a href="62241.html#62279">ShowLives</a> colours in the right number of them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintStatusPanel_Lives</td>
+<td class="address-2"><span id="30021"></span>30021</td>
+<td class="instruction">LD BC,258</td>
+<td class="comment-1" rowspan="2">Call <a href="29999.html#30029">SetPrintPosition</a> for row 2 and column 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30024"></span>30024</td>
+<td class="instruction">CALL <a href="29999.html#30029">SetPrintPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30027"></span>30027</td>
+<td class="instruction">JR <a href="29999.html#30037">PrintStatusPanel_PlayerOneLives</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="29999.html#30037">PrintStatusPanel_PlayerOneLives</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30029"></span>
+<div class="comments">
+<div class="paragraph">
+Move the print position to row <span class="register">C</span> and column <span class="register">B</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetPrintPosition</td>
+<td class="address-2"><span id="30029"></span>30029</td>
+<td class="instruction">LD A,22</td>
+<td class="comment-1" rowspan="2">Print the "AT" control code using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30031"></span>30031</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30032"></span>30032</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Print the row using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30033"></span>30033</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30034"></span>30034</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Print the column using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30035"></span>30035</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30036"></span>30036</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30037"></span>
+<div class="comments">
+<div class="paragraph">
+Leave the attributes on the screen alone while the markers are being printed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintStatusPanel_PlayerOneLives</td>
+<td class="address-2"><span id="30037"></span>30037</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23696.html">MASK_T</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30039"></span>30039</td>
+<td class="instruction">LD (23696),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30042"></span>30042</td>
+<td class="instruction">LD A,145</td>
+<td class="comment-1" rowspan="3">Print eight life markers using <a href="29999.html#30051">PrintPanelTiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30044"></span>30044</td>
+<td class="instruction">LD B,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30046"></span>30046</td>
+<td class="instruction">CALL <a href="29999.html#30051">PrintPanelTiles</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30049"></span>30049</td>
+<td class="instruction">JR <a href="29999.html#30065">PrintStatusPanel_PlayerTwoLives</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="29999.html#30065">PrintStatusPanel_PlayerTwoLives</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30051"></span>
+<div class="comments">
+<div class="paragraph">
+Print the character in <span class="register">A</span> from the status panel tiles, <span class="register">B</span> times.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintPanelTiles</td>
+<td class="address-2"><span id="30051"></span>30051</td>
+<td class="instruction">LD HL,31696</td>
+<td class="comment-1" rowspan="2">Point *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23675.html">UDG</a> at <a href="31696.html">Graphics_StatusPanelTiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30054"></span>30054</td>
+<td class="instruction">LD (23675),HL</td>
+</tr>
+<tr>
+<td class="asm-label">PrintPanelTiles_Loop</td>
+<td class="address-2"><span id="30057"></span>30057</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the tile counter and the character on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30058"></span>30058</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30059"></span>30059</td>
+<td class="instruction">RST 16</td>
+<td class="comment-1" rowspan="1">Print the character using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30060"></span>30060</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the character and the tile counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30061"></span>30061</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30062"></span>30062</td>
+<td class="instruction">DJNZ <a href="29999.html#30057">PrintPanelTiles_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the tile counter by one and loop back to <a href="29999.html#30057">PrintPanelTiles_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30064"></span>30064</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30065"></span>
+<div class="comments">
+<div class="paragraph">
+Print the life markers for player two. These are always printed, but are only coloured in for a two player game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintStatusPanel_PlayerTwoLives</td>
+<td class="address-2"><span id="30065"></span>30065</td>
+<td class="instruction">LD BC,5890</td>
+<td class="comment-1" rowspan="2">Call <a href="29999.html#30029">SetPrintPosition</a> for row 2 and column 23.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30068"></span>30068</td>
+<td class="instruction">CALL <a href="29999.html#30029">SetPrintPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30071"></span>30071</td>
+<td class="instruction">LD A,145</td>
+<td class="comment-1" rowspan="3">Print eight life markers using <a href="29999.html#30051">PrintPanelTiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30073"></span>30073</td>
+<td class="instruction">LD B,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30075"></span>30075</td>
+<td class="instruction">CALL <a href="29999.html#30051">PrintPanelTiles</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30078"></span>
+<div class="comments">
+<div class="paragraph">
+Print the energy bar for the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30078"></span>30078</td>
+<td class="instruction">LD BC,1796</td>
+<td class="comment-1" rowspan="2">Call <a href="29999.html#30029">SetPrintPosition</a> for row 4 and column 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30081"></span>30081</td>
+<td class="instruction">CALL <a href="29999.html#30029">SetPrintPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30084"></span>30084</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="31696.html">31697</a>, which adds a dividing mark on the right of the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30086"></span>30086</td>
+<td class="instruction">LD (31697),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30089"></span>30089</td>
+<td class="instruction">LD A,144</td>
+<td class="comment-1" rowspan="3">Print eight energy bar tiles using <a href="29999.html#30051">PrintPanelTiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30091"></span>30091</td>
+<td class="instruction">LD B,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30093"></span>30093</td>
+<td class="instruction">CALL <a href="29999.html#30051">PrintPanelTiles</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30096"></span>
+<div class="comments">
+<div class="paragraph">
+Print "KO" between the two bars, in the normal colours.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30096"></span>30096</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23696.html">MASK_T</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30097"></span>30097</td>
+<td class="instruction">LD (23696),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30100"></span>30100</td>
+<td class="instruction">LD A,75</td>
+<td class="comment-1" rowspan="2">Print "K" using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30102"></span>30102</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30103"></span>30103</td>
+<td class="instruction">LD A,79</td>
+<td class="comment-1" rowspan="2">Print "O" using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30105"></span>30105</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30106"></span>
+<div class="comments">
+<div class="paragraph">
+Print the energy bar for the opponent, which is a mirror image of the first one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30106"></span>30106</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23696.html">MASK_T</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30108"></span>30108</td>
+<td class="instruction">LD (23696),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30111"></span>30111</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="2">Write 128 to *<a href="31696.html">31697</a>, which moves the dividing mark to the left of the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30113"></span>30113</td>
+<td class="instruction">LD (31697),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30116"></span>30116</td>
+<td class="instruction">LD A,144</td>
+<td class="comment-1" rowspan="3">Print eight energy bar tiles using <a href="29999.html#30051">PrintPanelTiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30118"></span>30118</td>
+<td class="instruction">LD B,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30120"></span>30120</td>
+<td class="instruction">CALL <a href="29999.html#30051">PrintPanelTiles</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30123"></span>
+<div class="comments">
+<div class="paragraph">
+Go back to the normal colours. Every stage starts with the hit key set to punch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30123"></span>30123</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23696.html">MASK_T</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30124"></span>30124</td>
+<td class="instruction">LD (23696),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30127"></span>30127</td>
+<td class="instruction">LD (60792),A</td>
+<td class="comment-1" rowspan="1">Write 0 to *<a href="60774.html#60792">Attack_Type</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30130"></span>30130</td>
+<td class="instruction">CALL <a href="60682.html#60708">ShowPunchIndicator</a></td>
+<td class="comment-1" rowspan="1">Call <a href="60682.html#60708">ShowPunchIndicator</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30133"></span>
+<div class="comments">
+<div class="paragraph">
+<a href="62096.html#62167">PrintScore</a> only prints the score of the current player, so pretend to be each player in turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30133"></span>30133</td>
+<td class="instruction">LD A,(62207)</td>
+<td class="comment-1" rowspan="2">Stash *<a href="62205.html#62207">Current_Player</a> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30136"></span>30136</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30137"></span>30137</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="62205.html#62207">Current_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30139"></span>30139</td>
+<td class="instruction">LD (62207),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30142"></span>30142</td>
+<td class="instruction">CALL <a href="62096.html#62167">PrintScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="62096.html#62167">PrintScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30145"></span>30145</td>
+<td class="instruction">LD A,(62206)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="29999.html#30160">PrintStatusPanel_HighScore</a> if this is a one player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30148"></span>30148</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30150"></span>30150</td>
+<td class="instruction">JR Z,<a href="29999.html#30160">PrintStatusPanel_HighScore</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30152"></span>30152</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="2">Write 2 to *<a href="62205.html#62207">Current_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30154"></span>30154</td>
+<td class="instruction">LD (62207),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30157"></span>30157</td>
+<td class="instruction">CALL <a href="62096.html#62167">PrintScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="62096.html#62167">PrintScore</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30160"></span>
+<div class="comments">
+<div class="paragraph">
+The scores have been printed, so go back to the current player. The high score comes next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintStatusPanel_HighScore</td>
+<td class="address-2"><span id="30160"></span>30160</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore *<a href="62205.html#62207">Current_Player</a> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30161"></span>30161</td>
+<td class="instruction">LD (62207),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30164"></span>30164</td>
+<td class="instruction">LD HL,30301</td>
+<td class="comment-1" rowspan="3">Print <a href="30301.html">HighScore</a> at row 1 and column 13 using <a href="62096.html#62188">PrintScore_Digits</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30167"></span>30167</td>
+<td class="instruction">LD BC,3329</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30170"></span>30170</td>
+<td class="instruction">CALL <a href="62096.html#62188">PrintScore_Digits</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30173"></span>
+<div class="comments">
+<div class="paragraph">
+Print the name of the player, who is always Oolong.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30173"></span>30173</td>
+<td class="instruction">LD BC,259</td>
+<td class="comment-1" rowspan="2">Call <a href="29999.html#30029">SetPrintPosition</a> for row 3 and column 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30176"></span>30176</td>
+<td class="instruction">CALL <a href="29999.html#30029">SetPrintPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30179"></span>30179</td>
+<td class="instruction">LD DE,27200</td>
+<td class="comment-1" rowspan="3">Print the first name from <a href="27200.html">Table_FighterNames</a> using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3082.html">PO_MSG</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30182"></span>30182</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30183"></span>30183</td>
+<td class="instruction">CALL 3082</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30186"></span>
+<div class="comments">
+<div class="paragraph">
+Print the name of the opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30186"></span>30186</td>
+<td class="instruction">LD BC,6403</td>
+<td class="comment-1" rowspan="2">Call <a href="29999.html#30029">SetPrintPosition</a> for row 3 and column 25.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30189"></span>30189</td>
+<td class="instruction">CALL <a href="29999.html#30029">SetPrintPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30192"></span>30192</td>
+<td class="instruction">LD A,(62207)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="29999.html#30204">PrintStatusPanel_PlayerTwoOpponent</a> if *<a href="62205.html#62207">Current_Player</a> isn't player one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30195"></span>30195</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30197"></span>30197</td>
+<td class="instruction">JR NZ,<a href="29999.html#30204">PrintStatusPanel_PlayerTwoOpponent</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30199"></span>30199</td>
+<td class="instruction">LD A,(62209)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="62205.html#62209">PlayerOne_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30202"></span>30202</td>
+<td class="instruction">JR <a href="29999.html#30207">PrintStatusPanel_OpponentName</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="29999.html#30207">PrintStatusPanel_OpponentName</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30204"></span>
+<div class="comments">
+<div class="paragraph">
+It's the turn of player two, so use their opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintStatusPanel_PlayerTwoOpponent</td>
+<td class="address-2"><span id="30204"></span>30204</td>
+<td class="instruction">LD A,(62220)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="62205.html#62220">PlayerTwo_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30207"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> holds the opponent for the current player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintStatusPanel_OpponentName</td>
+<td class="address-2"><span id="30207"></span>30207</td>
+<td class="instruction">LD DE,27200</td>
+<td class="comment-1" rowspan="2">Print the matching name from <a href="27200.html">Table_FighterNames</a> using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3082.html">PO_MSG</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30210"></span>30210</td>
+<td class="instruction">JP 3082</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/asm/45870.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/asm/47092.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/asm/47458.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/asm/47495.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/dec/asm/45448.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/dec/asm/53126.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/dec/asm/53449.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29720.html">29720</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29999">Map</a></td>
+<td class="next">
+Next: <a href="30213.html">30213</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/752F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

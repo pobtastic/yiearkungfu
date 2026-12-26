@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 7635</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 7635. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 7635" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 7635. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7635.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7635.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 7635",
+"name": "Yie Ar Kung-Fu: Routine at 7635",
+"description": "Yie Ar Kung-Fu: Routine at 7635. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7635.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 7635"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7635.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7605.html">7605</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7635">Map</a></td>
+<td class="next">
+Next: <a href="765D.html">765D</a>
+</td>
+</tr>
+</table>
+<div class="description">7635: Update High Score</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="731C.html">StartGame</a>.
+</div>
+<div class="paragraph">
+Checks the scores of both players against the high score.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateHighScore</td>
+<td class="address-2"><span id="7635"></span>7635</td>
+<td class="instruction">LD HL,$F304</td>
+<td class="comment-1" rowspan="2">Call <a href="7635.html#763e">UpdateHighScore_TestScore</a> for *<a href="F2FD.html#f304">PlayerOne_Score</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7638"></span>7638</td>
+<td class="instruction">CALL <a href="7635.html#763e">UpdateHighScore_TestScore</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="763b"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on into the same check for player two. In a one player game this score is always zero, so it changes nothing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="763b"></span>763B</td>
+<td class="instruction">LD HL,$F30F</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="F2FD.html#f30f">PlayerTwo_Score</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="763e"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the score at <span class="register">HL</span> with the high score, starting with the first digit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateHighScore_TestScore</td>
+<td class="address-2"><span id="763e"></span>763E</td>
+<td class="instruction">LD DE,$765D</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="765D.html">HighScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7641"></span>7641</td>
+<td class="instruction">LD ($7664),HL</td>
+<td class="comment-1" rowspan="1">Write the address of the score to *<a href="7664.html">ScorePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7644"></span>7644</td>
+<td class="instruction">LD B,$07</td>
+<td class="comment-1" rowspan="1">Set a counter for the seven digits.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7646"></span>
+<div class="comments">
+<div class="paragraph">
+The first digit which is different decides which score is higher.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateHighScore_Loop</td>
+<td class="address-2"><span id="7646"></span>7646</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="2">Compare this digit of the high score with the same digit of the score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7647"></span>7647</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7648"></span>7648</td>
+<td class="instruction">JR Z,<a href="7635.html#764b">UpdateHighScore_TestHigher</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7635.html#764b">UpdateHighScore_TestHigher</a> if they are the same.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="764a"></span>764A</td>
+<td class="instruction">RET NC</td>
+<td class="comment-1" rowspan="1">Return if the high score is higher.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="764b"></span>
+<div class="comments">
+<div class="paragraph">
+Either both digits are the same, or the score has the higher one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateHighScore_TestHigher</td>
+<td class="address-2"><span id="764b"></span>764B</td>
+<td class="instruction">JR C,<a href="7635.html#7651">UpdateHighScore_Store</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7635.html#7651">UpdateHighScore_Store</a> if the high score is lower.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="764d"></span>764D</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="2">Move on to the next digit of both scores.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="764e"></span>764E</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="764f"></span>764F</td>
+<td class="instruction">DJNZ <a href="7635.html#7646">UpdateHighScore_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the digit counter by one and loop back to <a href="7635.html#7646">UpdateHighScore_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7651"></span>
+<div class="comments">
+<div class="paragraph">
+This is a new high score. The code also gets here if the scores are the same, but then the copy makes no difference.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateHighScore_Store</td>
+<td class="address-2"><span id="7651"></span>7651</td>
+<td class="instruction">LD HL,($7664)</td>
+<td class="comment-1" rowspan="4">Copy all seven digits of the score to *<a href="765D.html">HighScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7654"></span>7654</td>
+<td class="instruction">LD DE,$765D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7657"></span>7657</td>
+<td class="instruction">LD BC,$0007</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="765a"></span>765A</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="765c"></span>765C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/bank7/F8E4.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/asm/D06D.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7605.html">7605</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7635">Map</a></td>
+<td class="next">
+Next: <a href="765D.html">765D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/30261.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

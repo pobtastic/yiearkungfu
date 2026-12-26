@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 59596</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 59596. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 59596" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 59596. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59596.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59596.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 59596",
+"name": "Yie Ar Kung-Fu: Routine at 59596",
+"description": "Yie Ar Kung-Fu: Routine at 59596. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59596.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 59596"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59596.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59575.html">59575</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59596">Map</a></td>
+<td class="next">
+Next: <a href="59828.html">59828</a>
+</td>
+</tr>
+</table>
+<div class="description">59596: Draw Frame To Buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="59087.html">DrawFighters</a>.
+</div>
+<div class="paragraph">
+Draws a frame over the backdrop in a buffer, flipping and shifting each row as needed.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Frame address</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Ninth row of the fighter buffer</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Fighter state</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer</td>
+<td class="address-2"><span id="59596"></span>59596</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the height of the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59597"></span>59597</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59598"></span>59598</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the width of the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59599"></span>59599</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59600"></span>59600</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the first row to draw on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59601"></span>59601</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59602"></span>59602</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="59596.html#59624">DrawFrameToBuffer_Row_Loop</a> if there are no rows to skip.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59603"></span>59603</td>
+<td class="instruction">JR Z,<a href="59596.html#59624">DrawFrameToBuffer_Row_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59605"></span>
+<div class="comments">
+<div class="paragraph">
+Skip past the empty rows at the top. Each row in the buffer has eight bytes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59605"></span>59605</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the frame pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59606"></span>59606</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="8">Multiply the number of rows by eight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59607"></span>59607</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59609"></span>59609</td>
+<td class="instruction">SLA L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59611"></span>59611</td>
+<td class="instruction">RL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59613"></span>59613</td>
+<td class="instruction">SLA L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59615"></span>59615</td>
+<td class="instruction">RL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59617"></span>59617</td>
+<td class="instruction">SLA L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59619"></span>59619</td>
+<td class="instruction">RL H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59621"></span>59621</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Add this to the buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59622"></span>59622</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59623"></span>59623</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the frame pointer from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59624"></span>
+<div class="comments">
+<div class="paragraph">
+Fetch the mask for this row. It starts one column in, and the columns on either side of it are left see-through.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_Row_Loop</td>
+<td class="address-2"><span id="59624"></span>59624</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the frame size and the buffer address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59625"></span>59625</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59626"></span>59626</td>
+<td class="instruction">LD DE,60829</td>
+<td class="comment-1" rowspan="3">Set up to write 255 to all eight bytes of *<a href="60774.html#60829">Row_Mask</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59629"></span>59629</td>
+<td class="instruction">LD B,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59631"></span>59631</td>
+<td class="instruction">LD A,255</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_ClearMask_Loop</td>
+<td class="address-2"><span id="59633"></span>59633</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="2">Clear one byte of the mask, and move on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59634"></span>59634</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59635"></span>59635</td>
+<td class="instruction">DJNZ <a href="59596.html#59633">DrawFrameToBuffer_ClearMask_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="59596.html#59633">DrawFrameToBuffer_ClearMask_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59637"></span>59637</td>
+<td class="instruction">LD DE,60830</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the second byte of <a href="60774.html#60829">Row_Mask</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59640"></span>59640</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1">Keep a copy of the width in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_CopyMask_Loop</td>
+<td class="address-2"><span id="59641"></span>59641</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Copy one byte of the mask from the frame, and move on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59642"></span>59642</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59643"></span>59643</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59644"></span>59644</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59645"></span>59645</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the width counter by one and loop back to <a href="59596.html#59641">DrawFrameToBuffer_CopyMask_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59646"></span>59646</td>
+<td class="instruction">JR NZ,<a href="59596.html#59641">DrawFrameToBuffer_CopyMask_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59648"></span>59648</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="1">Restore the width.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59649"></span>
+<div class="comments">
+<div class="paragraph">
+Fetch the graphic for this row in the same way, but with empty columns on either side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59649"></span>59649</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="3">Set up to write 0 to all eight bytes of *<a href="60774.html#60837">Row_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59651"></span>59651</td>
+<td class="instruction">LD DE,60837</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59654"></span>59654</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_ClearGraphic_Loop</td>
+<td class="address-2"><span id="59655"></span>59655</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="2">Clear one byte of the graphic, and move on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59656"></span>59656</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59657"></span>59657</td>
+<td class="instruction">DJNZ <a href="59596.html#59655">DrawFrameToBuffer_ClearGraphic_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="59596.html#59655">DrawFrameToBuffer_ClearGraphic_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59659"></span>59659</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1">Keep a copy of the width in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59660"></span>59660</td>
+<td class="instruction">LD DE,60838</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the second byte of <a href="60774.html#60837">Row_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_CopyGraphic_Loop</td>
+<td class="address-2"><span id="59663"></span>59663</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Copy one byte of the graphic from the frame, and move on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59664"></span>59664</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59665"></span>59665</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59666"></span>59666</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59667"></span>59667</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the width counter by one and loop back to <a href="59596.html#59663">DrawFrameToBuffer_CopyGraphic_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59668"></span>59668</td>
+<td class="instruction">JR NZ,<a href="59596.html#59663">DrawFrameToBuffer_CopyGraphic_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59670"></span>59670</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="1">Restore the width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59671"></span>59671</td>
+<td class="instruction">BIT 0,(IX+5)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="59596.html#59728">DrawFrameToBuffer_TestShift</a> if the fighter is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59675"></span>59675</td>
+<td class="instruction">JR Z,<a href="59596.html#59728">DrawFrameToBuffer_TestShift</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59677"></span>
+<div class="comments">
+<div class="paragraph">
+The frames are all stored facing right, so flip this row. Read the bytes from right to left, and look up the mirrored version of each one in <a href="23296.html">Table_MirroredBytes</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59677"></span>59677</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the frame pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59678"></span>59678</td>
+<td class="instruction">LD HL,60836</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the last byte of <a href="60774.html#60829">Row_Mask</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59681"></span>59681</td>
+<td class="instruction">LD DE,60845</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="60774.html#60845">Row_Flipped</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59684"></span>59684</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for eight bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_FlipMask_Loop</td>
+<td class="address-2"><span id="59686"></span>59686</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the byte counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59687"></span>59687</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the mirrored version of this byte of the mask.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59688"></span>59688</td>
+<td class="instruction">LD B,91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59690"></span>59690</td>
+<td class="instruction">LD A,(BC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59691"></span>59691</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Write it to the flipped mask.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59692"></span>59692</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Move back one byte in the mask, and on to the next flipped byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59693"></span>59693</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59694"></span>59694</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the byte counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59695"></span>59695</td>
+<td class="instruction">DJNZ <a href="59596.html#59686">DrawFrameToBuffer_FlipMask_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="59596.html#59686">DrawFrameToBuffer_FlipMask_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59697"></span>59697</td>
+<td class="instruction">LD HL,60844</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the last byte of <a href="60774.html#60837">Row_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59700"></span>59700</td>
+<td class="instruction">LD DE,60853</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the second half of <a href="60774.html#60845">Row_Flipped</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59703"></span>59703</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for eight bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_FlipGraphic_Loop</td>
+<td class="address-2"><span id="59705"></span>59705</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the byte counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59706"></span>59706</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the mirrored version of this byte of the graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59707"></span>59707</td>
+<td class="instruction">LD B,91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59709"></span>59709</td>
+<td class="instruction">LD A,(BC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59710"></span>59710</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Write it to the flipped graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59711"></span>59711</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Move back one byte in the graphic, and on to the next flipped byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59712"></span>59712</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59713"></span>59713</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the byte counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59714"></span>59714</td>
+<td class="instruction">DJNZ <a href="59596.html#59705">DrawFrameToBuffer_FlipGraphic_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="59596.html#59705">DrawFrameToBuffer_FlipGraphic_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59716"></span>59716</td>
+<td class="instruction">LD HL,60845</td>
+<td class="comment-1" rowspan="4">Copy the flipped mask and graphic back to <a href="60774.html#60829">Row_Mask</a> and <a href="60774.html#60837">Row_Graphic</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59719"></span>59719</td>
+<td class="instruction">LD DE,60829</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59722"></span>59722</td>
+<td class="instruction">LD BC,16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59725"></span>59725</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59727"></span>59727</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the frame pointer from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59728"></span>
+<div class="comments">
+<div class="paragraph">
+Fighters move four pixels at a time, so they are either lined up with a column or exactly half way across one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_TestShift</td>
+<td class="address-2"><span id="59728"></span>59728</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59596.html#59757">DrawFrameToBuffer_DrawRow</a> if the fighter is lined up with a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59731"></span>59731</td>
+<td class="instruction">AND %00000111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59733"></span>59733</td>
+<td class="instruction">JR Z,<a href="59596.html#59757">DrawFrameToBuffer_DrawRow</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59735"></span>
+<div class="comments">
+<div class="paragraph">
+Shift the row four pixels to the right, by passing half of each byte on to the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59735"></span>59735</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the frame pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59736"></span>59736</td>
+<td class="instruction">LD HL,60829</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="60774.html#60829">Row_Mask</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59739"></span>59739</td>
+<td class="instruction">LD A,15</td>
+<td class="comment-1" rowspan="1">Bring in see-through pixels at the left of the mask.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59741"></span>59741</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for eight bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_ShiftMask_Loop</td>
+<td class="address-2"><span id="59743"></span>59743</td>
+<td class="instruction">RRD</td>
+<td class="comment-1" rowspan="1">Shift this byte of the mask.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59745"></span>59745</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59746"></span>59746</td>
+<td class="instruction">DJNZ <a href="59596.html#59743">DrawFrameToBuffer_ShiftMask_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="59596.html#59743">DrawFrameToBuffer_ShiftMask_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59748"></span>59748</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Bring in empty pixels at the left of the graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59749"></span>59749</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for eight bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_ShiftGraphic_Loop</td>
+<td class="address-2"><span id="59751"></span>59751</td>
+<td class="instruction">RRD</td>
+<td class="comment-1" rowspan="1">Shift this byte of the graphic.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59753"></span>59753</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59754"></span>59754</td>
+<td class="instruction">DJNZ <a href="59596.html#59751">DrawFrameToBuffer_ShiftGraphic_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="59596.html#59751">DrawFrameToBuffer_ShiftGraphic_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59756"></span>59756</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the frame pointer from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59757"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the row over the backdrop. The mask and the graphic are used in a different order for each fighter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_DrawRow</td>
+<td class="address-2"><span id="59757"></span>59757</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the buffer address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59758"></span>59758</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59596.html#59792">DrawFrameToBuffer_Opponent</a> if this is the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59761"></span>59761</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59763"></span>59763</td>
+<td class="instruction">JR Z,<a href="59596.html#59792">DrawFrameToBuffer_Opponent</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59765"></span>
+<div class="comments">
+<div class="paragraph">
+For the player, use the mask to cut a hole in the backdrop and then add the graphic.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59765"></span>59765</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the frame pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59766"></span>59766</td>
+<td class="instruction">LD HL,60829</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at <a href="60774.html#60829">Row_Mask</a>, and <span class="register">HL</span> at the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59769"></span>59769</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59770"></span>59770</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the buffer address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59771"></span>59771</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for eight bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_PlayerMask_Loop</td>
+<td class="address-2"><span id="59773"></span>59773</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Apply one byte of the mask to the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59774"></span>59774</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59775"></span>59775</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59776"></span>59776</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next byte of both.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59777"></span>59777</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59778"></span>59778</td>
+<td class="instruction">DJNZ <a href="59596.html#59773">DrawFrameToBuffer_PlayerMask_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="59596.html#59773">DrawFrameToBuffer_PlayerMask_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59780"></span>59780</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the buffer address from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59781"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">DE</span> has already moved on to <a href="60774.html#60837">Row_Graphic</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59781"></span>59781</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for eight bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_PlayerGraphic_Loop</td>
+<td class="address-2"><span id="59783"></span>59783</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Add one byte of the graphic to the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59784"></span>59784</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59785"></span>59785</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59786"></span>59786</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next byte of both.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59787"></span>59787</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59788"></span>59788</td>
+<td class="instruction">DJNZ <a href="59596.html#59783">DrawFrameToBuffer_PlayerGraphic_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="59596.html#59783">DrawFrameToBuffer_PlayerGraphic_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59790"></span>59790</td>
+<td class="instruction">JR <a href="59596.html#59820">DrawFrameToBuffer_NextRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59596.html#59820">DrawFrameToBuffer_NextRow</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59792"></span>
+<div class="comments">
+<div class="paragraph">
+For the opponent, add the graphic and then use the mask. This way, the mask can also cut black areas out of the graphic.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_Opponent</td>
+<td class="address-2"><span id="59792"></span>59792</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the frame pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59793"></span>59793</td>
+<td class="instruction">LD HL,60837</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at <a href="60774.html#60837">Row_Graphic</a>, and <span class="register">HL</span> at the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59796"></span>59796</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59797"></span>59797</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the buffer address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59798"></span>59798</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for eight bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_OpponentGraphic_Loop</td>
+<td class="address-2"><span id="59800"></span>59800</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Add one byte of the graphic to the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59801"></span>59801</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59802"></span>59802</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59803"></span>59803</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next byte of both.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59804"></span>59804</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59805"></span>59805</td>
+<td class="instruction">DJNZ <a href="59596.html#59800">DrawFrameToBuffer_OpponentGraphic_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="59596.html#59800">DrawFrameToBuffer_OpponentGraphic_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59807"></span>59807</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the buffer address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59808"></span>59808</td>
+<td class="instruction">LD DE,60829</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="60774.html#60829">Row_Mask</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59811"></span>59811</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for eight bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_OpponentMask_Loop</td>
+<td class="address-2"><span id="59813"></span>59813</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Apply one byte of the mask to the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59814"></span>59814</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59815"></span>59815</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59816"></span>59816</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next byte of both.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59817"></span>59817</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59818"></span>59818</td>
+<td class="instruction">DJNZ <a href="59596.html#59813">DrawFrameToBuffer_OpponentMask_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="59596.html#59813">DrawFrameToBuffer_OpponentMask_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59820"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFrameToBuffer_NextRow</td>
+<td class="address-2"><span id="59820"></span>59820</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the next row of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59821"></span>59821</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the frame pointer and the frame size from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59822"></span>59822</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59823"></span>59823</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one and loop back to <a href="59596.html#59624">DrawFrameToBuffer_Row_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59824"></span>59824</td>
+<td class="instruction">JP NZ,<a href="59596.html#59624">DrawFrameToBuffer_Row_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59827"></span>59827</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/asm/46552.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59575.html">59575</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59596">Map</a></td>
+<td class="next">
+Next: <a href="59828.html">59828</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/E8CC.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at B946</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at B946. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at B946" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at B946. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B946.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B946.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at B946",
+"name": "Yie Ar Kung-Fu: Routine at B946",
+"description": "Yie Ar Kung-Fu: Routine at B946. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B946.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B946"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/B946.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B91C.html">B91C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b946">Map</a></td>
+<td class="next">
+Next: <a href="B975.html">B975</a>
+</td>
+</tr>
+</table>
+<div class="description">B946: Unpack Data</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="7418.html">PrepareStage</a>.
+</div>
+<div class="paragraph">
+Unpacks a compressed backdrop. A length byte with bit 7 set is followed by one byte to repeat, otherwise it is followed by bytes to copy. Before calling this, <a href="7418.html">PrepareStage</a> changes both of the comparisons which look for the end of the buffer.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Compressed data</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Destination</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UnpackData</td>
+<td class="address-2"><span id="b946"></span>B946</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the length byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b947"></span>B947</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B946.html#b95f">UnpackData_Copy</a> if bit 7 isn't set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b949"></span>B949</td>
+<td class="instruction">JR Z,<a href="B946.html#b95f">UnpackData_Copy</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b94b"></span>
+<div class="comments">
+<div class="paragraph">
+Bit 7 is set, so write the same byte a number of times. The length is stored as one less than the real length.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b94b"></span>B94B</td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="3">Set a counter to the real length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b94d"></span>B94D</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b94e"></span>B94E</td>
+<td class="instruction">INC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b94f"></span>B94F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Fetch the byte to repeat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b950"></span>B950</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b951"></span>
+<div class="comments">
+<div class="paragraph">
+Reaching the end of the buffer is the only thing which stops the unpacking, so check for it after every byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UnpackData_Repeat_Loop</td>
+<td class="address-2"><span id="b951"></span>B951</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="2">Write the byte to the destination, and move on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b952"></span>B952</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b953"></span>B953</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the byte on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b954"></span>B954</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B946.html#b973">UnpackData_Finish</a> if this is the end of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b955"></span>B955</td>
+<td class="instruction">CP $58</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b957"></span>B957</td>
+<td class="instruction">JR Z,<a href="B946.html#b973">UnpackData_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b959"></span>B959</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the byte from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b95a"></span>B95A</td>
+<td class="instruction">DJNZ <a href="B946.html#b951">UnpackData_Repeat_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the length counter by one and loop back to <a href="B946.html#b951">UnpackData_Repeat_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b95c"></span>B95C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next length byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b95d"></span>B95D</td>
+<td class="instruction">JR <a href="B946.html#b946">UnpackData</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B946.html">UnpackData</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b95f"></span>
+<div class="comments">
+<div class="paragraph">
+Bit 7 isn't set, so copy a number of different bytes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UnpackData_Copy</td>
+<td class="address-2"><span id="b95f"></span>B95F</td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="3">Set a counter to the real length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b961"></span>B961</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b962"></span>B962</td>
+<td class="instruction">INC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b963"></span>B963</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the first byte to copy.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b964"></span>
+<div class="comments">
+<div class="paragraph">
+This also checks for the end of the buffer after every byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UnpackData_Copy_Loop</td>
+<td class="address-2"><span id="b964"></span>B964</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the next byte, and move on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b965"></span>B965</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b966"></span>B966</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="2">Write the byte to the destination, and move on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b967"></span>B967</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b968"></span>B968</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the byte on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b969"></span>B969</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B946.html#b973">UnpackData_Finish</a> if this is the end of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b96a"></span>B96A</td>
+<td class="instruction">CP $58</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b96c"></span>B96C</td>
+<td class="instruction">JR Z,<a href="B946.html#b973">UnpackData_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b96e"></span>B96E</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the byte from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b96f"></span>B96F</td>
+<td class="instruction">DJNZ <a href="B946.html#b964">UnpackData_Copy_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the length counter by one and loop back to <a href="B946.html#b964">UnpackData_Copy_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b971"></span>B971</td>
+<td class="instruction">JR <a href="B946.html#b946">UnpackData</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B946.html">UnpackData</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b973"></span>
+<div class="comments">
+<div class="paragraph">
+The buffer is full, so tidy up the stack and finish.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UnpackData_Finish</td>
+<td class="address-2"><span id="b973"></span>B973</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Remove the stashed byte from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b974"></span>B974</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu2/asm/B046.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B91C.html">B91C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b946">Map</a></td>
+<td class="next">
+Next: <a href="B975.html">B975</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/47430.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

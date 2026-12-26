@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 7605</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 7605. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 7605" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 7605. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7605.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7605.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 7605",
+"name": "Yie Ar Kung-Fu: Routine at 7605",
+"description": "Yie Ar Kung-Fu: Routine at 7605. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7605.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 7605"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/7605.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="752F.html">752F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7605">Map</a></td>
+<td class="next">
+Next: <a href="7635.html">7635</a>
+</td>
+</tr>
+</table>
+<div class="description">7605: Initialise Fighters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="7418.html">PrepareStage</a>.
+</div>
+<div class="paragraph">
+Puts both fighters at their starting positions and draws them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7605"></span>
+<div class="comments">
+<div class="paragraph">
+The player starts on the left, facing right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InitialiseFighters</td>
+<td class="address-2"><span id="7605"></span>7605</td>
+<td class="instruction">LD IX,$792C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="792C.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7609"></span>7609</td>
+<td class="instruction">LD (IX+$00),$08</td>
+<td class="comment-1" rowspan="2">Put the player on the ground at the left of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="760d"></span>760D</td>
+<td class="instruction">LD (IX+$01),$3F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7611"></span>7611</td>
+<td class="instruction">LD (IX+$04),$00</td>
+<td class="comment-1" rowspan="1">Use the standing frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7615"></span>7615</td>
+<td class="instruction">LD (IX+$05),$00</td>
+<td class="comment-1" rowspan="1">Clear all of the flags, so the player faces right.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7619"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent starts on the right, facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7619"></span>7619</td>
+<td class="instruction">LD IX,$7936</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="7936.html">OpponentState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="761d"></span>761D</td>
+<td class="instruction">LD (IX+$00),$C8</td>
+<td class="comment-1" rowspan="2">Put the opponent on the ground at the right of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7621"></span>7621</td>
+<td class="instruction">LD (IX+$01),$3F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7625"></span>7625</td>
+<td class="instruction">LD (IX+$04),$00</td>
+<td class="comment-1" rowspan="1">Use the standing frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7629"></span>7629</td>
+<td class="instruction">LD (IX+$05),$01</td>
+<td class="comment-1" rowspan="1">Only set the flag which makes the opponent face left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="762d"></span>
+<div class="comments">
+<div class="paragraph">
+Neither fighter is in the middle of an action.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="762d"></span>762D</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="ED66.html#ed76">Fight_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="762e"></span>762E</td>
+<td class="instruction">LD ($ED76),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7631"></span>7631</td>
+<td class="instruction">CALL <a href="E6CF.html">DrawFighters</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E6CF.html">DrawFighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7634"></span>7634</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/B025.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/asm/BEC1.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="752F.html">752F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7605">Map</a></td>
+<td class="next">
+Next: <a href="7635.html">7635</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/30213.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

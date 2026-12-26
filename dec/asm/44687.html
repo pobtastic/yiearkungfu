@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Data at 44687</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Data at 44687. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Data at 44687" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Data at 44687. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/44687.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/44687.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Data at 44687",
+"name": "Yie Ar Kung-Fu: Data at 44687",
+"description": "Yie Ar Kung-Fu: Data at 44687. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/44687.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 44687"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/44687.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44652.html">44652</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44687">Map</a></td>
+<td class="next">
+Next: <a href="44980.html">44980</a>
+</td>
+</tr>
+</table>
+<div class="description">44687: Graphics: Star Low Throw</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The last frame for <a href="42336.html">Star</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44687"></span>
+<div class="comments">
+<div class="paragraph">
+Frame 7.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_StarLowThrow</td>
+<td class="address-1"><span id="44687"></span>44687</td>
+<td class="instruction">DEFB 29</td>
+<td class="comment-1" rowspan="1">Height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44688"></span>44688</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44689"></span>44689</td>
+<td class="instruction">DEFB 19</td>
+<td class="comment-1" rowspan="1">First row to draw on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44690"></span>44690</td>
+<td class="instruction">DEFB 255,255,255,255,255,15,0,0,0,0</td>
+<td class="comment-1" rowspan="29"><img alt="star-8" src="../../images/udgs/star-8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44700"></span>44700</td>
+<td class="instruction">DEFB 240,255,255,255,255,16,192,124,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44710"></span>44710</td>
+<td class="instruction">DEFB 254,63,255,255,255,14,33,255,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44720"></span>44720</td>
+<td class="instruction">DEFB 255,31,255,255,255,1,27,255,128,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44730"></span>44730</td>
+<td class="instruction">DEFB 255,135,255,255,255,0,135,255,128,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44740"></span>44740</td>
+<td class="instruction">DEFB 255,195,198,255,255,0,67,198,128,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44750"></span>44750</td>
+<td class="instruction">DEFB 255,225,155,255,255,0,33,155,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44760"></span>44760</td>
+<td class="instruction">DEFB 255,240,128,255,255,0,16,128,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44770"></span>44770</td>
+<td class="instruction">DEFB 255,248,224,255,255,0,8,224,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44780"></span>44780</td>
+<td class="instruction">DEFB 255,253,89,95,255,0,5,89,80,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44790"></span>44790</td>
+<td class="instruction">DEFB 255,255,174,223,255,0,3,174,208,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44800"></span>44800</td>
+<td class="instruction">DEFB 255,255,85,143,255,0,3,85,136,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44810"></span>44810</td>
+<td class="instruction">DEFB 255,254,170,143,255,0,2,170,136,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44820"></span>44820</td>
+<td class="instruction">DEFB 255,255,85,135,255,0,3,85,132,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44830"></span>44830</td>
+<td class="instruction">DEFB 255,254,170,199,255,0,2,170,196,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44840"></span>44840</td>
+<td class="instruction">DEFB 255,255,215,227,255,0,63,215,162,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44850"></span>44850</td>
+<td class="instruction">DEFB 255,213,125,227,255,0,85,125,162,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44860"></span>44860</td>
+<td class="instruction">DEFB 255,170,170,241,255,0,170,170,209,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44870"></span>44870</td>
+<td class="instruction">DEFB 255,85,85,121,255,1,85,85,73,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44880"></span>44880</td>
+<td class="instruction">DEFB 255,171,170,248,255,1,171,170,200,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44890"></span>44890</td>
+<td class="instruction">DEFB 255,87,85,124,255,1,87,85,68,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44900"></span>44900</td>
+<td class="instruction">DEFB 255,174,170,254,127,1,174,170,130,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44910"></span>44910</td>
+<td class="instruction">DEFB 255,93,87,254,63,1,93,87,2,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44920"></span>44920</td>
+<td class="instruction">DEFB 255,186,175,255,159,1,186,172,1,144</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44930"></span>44930</td>
+<td class="instruction">DEFB 255,93,127,255,255,1,93,127,0,96</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44940"></span>44940</td>
+<td class="instruction">DEFB 255,186,171,255,255,1,186,171,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44950"></span>44950</td>
+<td class="instruction">DEFB 254,125,85,63,255,2,125,85,48,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44960"></span>44960</td>
+<td class="instruction">DEFB 252,30,171,15,255,4,22,171,8,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44970"></span>44970</td>
+<td class="instruction">DEFB 255,255,255,255,255,7,225,255,248,0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/bank3/53721.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44652.html">44652</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44687">Map</a></td>
+<td class="next">
+Next: <a href="44980.html">44980</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/AE8F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

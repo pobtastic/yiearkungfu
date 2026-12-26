@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at E5AA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at E5AA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at E5AA" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at E5AA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/E5AA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/E5AA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at E5AA",
+"name": "Yie Ar Kung-Fu: Routine at E5AA",
+"description": "Yie Ar Kung-Fu: Routine at E5AA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/E5AA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at E5AA"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/E5AA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E552.html">E552</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e5aa">Map</a></td>
+<td class="next">
+Next: <a href="E5DD.html">E5DD</a>
+</td>
+</tr>
+</table>
+<div class="description">E5AA: Stand Fighter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="E4FA.html">StartOpponentAction</a>.
+</div>
+<div class="paragraph">
+Returns a fighter to standing still, and undoes any lunge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StandFighter</td>
+<td class="address-2"><span id="e5aa"></span>E5AA</td>
+<td class="instruction">LD IX,$7936</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="7936.html">OpponentState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5ae"></span>E5AE</td>
+<td class="instruction">JR <a href="E5AA.html#e5b4">StandFighter_Reset</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E5AA.html#e5b4">StandFighter_Reset</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e5b0"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="E552.html">StartPlayerAction</a>.
+</div>
+<div class="paragraph">
+Do the same for the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StandFighter_Player</td>
+<td class="address-2"><span id="e5b0"></span>E5B0</td>
+<td class="instruction">LD IX,$792C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="792C.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e5b4"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="E64C.html">FinishOpponentAction</a>, <a href="E664.html">FinishPlayerAction</a> and <a href="EB51.html">Crouch</a>.
+</div>
+<div class="paragraph">
+Stand the fighter at <span class="register">IX</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StandFighter_Reset</td>
+<td class="address-2"><span id="e5b4"></span>E5B4</td>
+<td class="instruction">BIT 1,(IX+$05)</td>
+<td class="comment-1" rowspan="1">Test the flag which shows that the fighter has lunged.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5b8"></span>E5B8</td>
+<td class="instruction">RES 1,(IX+$05)</td>
+<td class="comment-1" rowspan="1">Clear the flag, ready for next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5bc"></span>E5BC</td>
+<td class="instruction">JR Z,<a href="E5AA.html#e5c4">StandFighter_SetFrame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E5AA.html#e5c4">StandFighter_SetFrame</a> if the flag wasn't set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5be"></span>E5BE</td>
+<td class="instruction">LD A,(IX+$03)</td>
+<td class="comment-1" rowspan="2">Move the fighter back to where they were before the lunge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5c1"></span>E5C1</td>
+<td class="instruction">LD (IX+$00),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e5c4"></span>
+<div class="comments">
+<div class="paragraph">
+The fighter is back in the right place, so stand them up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StandFighter_SetFrame</td>
+<td class="address-2"><span id="e5c4"></span>E5C4</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="2">Use the standing frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5c6"></span>E5C6</td>
+<td class="instruction">LD (IX+$04),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5c9"></span>E5C9</td>
+<td class="instruction">LD A,$3F</td>
+<td class="comment-1" rowspan="2">Put the fighter back on the ground.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5cb"></span>E5CB</td>
+<td class="instruction">LD (IX+$01),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e5ce"></span>
+<div class="comments">
+<div class="paragraph">
+The fighter can start a new action now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5ce"></span>E5CE</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="E5AA.html#e5da">StandFighter_PlayerFree</a> if this is the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5d1"></span>E5D1</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5d2"></span>E5D2</td>
+<td class="instruction">LD HL,$ED76</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5d5"></span>E5D5</td>
+<td class="instruction">JR Z,<a href="E5AA.html#e5da">StandFighter_PlayerFree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5d7"></span>E5D7</td>
+<td class="instruction">RES 0,(HL)</td>
+<td class="comment-1" rowspan="1">Clear the flag in *<a href="ED66.html#ed76">Fight_Flags</a> which shows that the opponent is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5d9"></span>E5D9</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e5da"></span>
+<div class="comments">
+<div class="paragraph">
+This is the player, who has a different flag.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StandFighter_PlayerFree</td>
+<td class="address-2"><span id="e5da"></span>E5DA</td>
+<td class="instruction">RES 1,(HL)</td>
+<td class="comment-1" rowspan="1">Clear the flag in *<a href="ED66.html#ed76">Fight_Flags</a> which shows that the player is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5dc"></span>E5DC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/bank7/E342.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E552.html">E552</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e5aa">Map</a></td>
+<td class="next">
+Next: <a href="E5DD.html">E5DD</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/58794.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 61409</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 61409. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 61409" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 61409. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/61409.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/61409.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 61409",
+"name": "Yie Ar Kung-Fu: Routine at 61409",
+"description": "Yie Ar Kung-Fu: Routine at 61409. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/61409.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 61409"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/61409.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="60883.html">60883</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61409">Map</a></td>
+<td class="next">
+Next: <a href="61611.html">61611</a>
+</td>
+</tr>
+</table>
+<div class="description">61409: Handle Hit</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="58252.html">FightLoop</a>.
+</div>
+<div class="paragraph">
+Marks where the hit landed, takes one unit of energy, and ends the fight if there is none left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HandleHit</td>
+<td class="address-2"><span id="61409"></span>61409</td>
+<td class="instruction">LD A,(60861)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="60774.html#60861">Hit_State</a> shows that nobody was hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61412"></span>61412</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61413"></span>61413</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61414"></span>
+<div class="comments">
+<div class="paragraph">
+Show the hit mark in the right colour.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61414"></span>61414</td>
+<td class="instruction">LD HL,(60865)</td>
+<td class="comment-1" rowspan="1">Fetch the attribute address from *<a href="60774.html#60865">Hit_AttributeAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61417"></span>61417</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Write the current attribute to *<a href="60774.html#60864">Hit_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61418"></span>61418</td>
+<td class="instruction">LD (60864),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61421"></span>61421</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Remove the INK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61423"></span>61423</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="4">Add *<a href="60774.html#60863">Hit_Ink</a>, and write the new attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61424"></span>61424</td>
+<td class="instruction">LD A,(60863)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61427"></span>61427</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61428"></span>61428</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61429"></span>61429</td>
+<td class="instruction">LD A,(61651)</td>
+<td class="comment-1" rowspan="5">Call <a href="61933.html">FindScreenAddress</a> for *<a href="61646.html#61651">Hit_Row</a> and *<a href="61646.html#61650">Hit_Column</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61432"></span>61432</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61433"></span>61433</td>
+<td class="instruction">LD A,(61650)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61436"></span>61436</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61437"></span>61437</td>
+<td class="instruction">CALL <a href="61933.html">FindScreenAddress</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61440"></span>61440</td>
+<td class="instruction">LD DE,31736</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="31712.html#31736">Graphics_ProjectileTiles_HitMark</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61443"></span>
+<div class="comments">
+<div class="paragraph">
+This changes the drawing instruction to "OR (HL)", so the mark is added to what is already there.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61443"></span>61443</td>
+<td class="instruction">LD A,182</td>
+<td class="comment-1" rowspan="2">Write 182 to *<a href="61850.html#61925">DrawProjectile_DrawRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61445"></span>61445</td>
+<td class="instruction">LD (61925),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61448"></span>61448</td>
+<td class="instruction">CALL <a href="61850.html#61908">DrawProjectile_Tile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61850.html#61908">DrawProjectile_Tile</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61451"></span>61451</td>
+<td class="instruction">LD A,(60861)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="61409.html#61479">HandleHit_Player</a> if the player was hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61454"></span>61454</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61456"></span>61456</td>
+<td class="instruction">JR Z,<a href="61409.html#61479">HandleHit_Player</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61458"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent was hit, so remove a unit from the end of their energy bar.
+</div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#one_hit_kills">One Hit Kills</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61458"></span>61458</td>
+<td class="instruction">LD A,(60868)</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="60774.html#60868">Opponent_Energy</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61461"></span>61461</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61462"></span>61462</td>
+<td class="instruction">LD (60868),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61465"></span>61465</td>
+<td class="instruction">LD HL,(61648)</td>
+<td class="comment-1" rowspan="2">Write INK:
+WHITE,
+PAPER:
+BLACK
+
+ to the address held by *<a href="61646.html#61648">Opponent_EnergyBar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61468"></span>61468</td>
+<td class="instruction">LD (HL),7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61470"></span>61470</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Move to the previous unit in the energy bar.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61471"></span>61471</td>
+<td class="instruction">LD (61648),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61474"></span>61474</td>
+<td class="instruction">CALL <a href="62096.html">AddPoints</a></td>
+<td class="comment-1" rowspan="1">Call <a href="62096.html">AddPoints</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61477"></span>61477</td>
+<td class="instruction">JR <a href="61409.html#61495">HandleHit_Pause</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61409.html#61495">HandleHit_Pause</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61479"></span>
+<div class="comments">
+<div class="paragraph">
+The player was hit, so do the same with their energy.
+</div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#infinite_energy">Infinite Energy</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HandleHit_Player</td>
+<td class="address-2"><span id="61479"></span>61479</td>
+<td class="instruction">LD A,(60867)</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="60774.html#60867">Player_Energy</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61482"></span>61482</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61483"></span>61483</td>
+<td class="instruction">LD (60867),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61486"></span>61486</td>
+<td class="instruction">LD HL,(61646)</td>
+<td class="comment-1" rowspan="2">Write INK:
+WHITE,
+PAPER:
+BLACK
+
+ to the address held by *<a href="61646.html">HitVariables</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61489"></span>61489</td>
+<td class="instruction">LD (HL),7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61491"></span>61491</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next unit in the energy bar.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61492"></span>61492</td>
+<td class="instruction">LD (61646),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61495"></span>
+<div class="comments">
+<div class="paragraph">
+Stop everything for a moment, so that the hit mark can be seen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HandleHit_Pause</td>
+<td class="address-2"><span id="61495"></span>61495</td>
+<td class="instruction">LD B,10</td>
+<td class="comment-1" rowspan="1">Set a counter for 10 frames.</td>
+</tr>
+<tr>
+<td class="asm-label">HandleHit_Pause_Loop</td>
+<td class="address-2"><span id="61497"></span>61497</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61498"></span>61498</td>
+<td class="instruction">DJNZ <a href="61409.html#61497">HandleHit_Pause_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the frame counter by one and loop back to <a href="61409.html#61497">HandleHit_Pause_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61500"></span>61500</td>
+<td class="instruction">LD HL,(60865)</td>
+<td class="comment-1" rowspan="3">Put back the attribute which was behind the hit mark.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61503"></span>61503</td>
+<td class="instruction">LD A,(60864)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61506"></span>61506</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61507"></span>61507</td>
+<td class="instruction">LD A,(60867)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="61409.html#61528">HandleHit_PlayerLoses</a> if the player has no energy left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61510"></span>61510</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61511"></span>61511</td>
+<td class="instruction">JR Z,<a href="61409.html#61528">HandleHit_PlayerLoses</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61513"></span>61513</td>
+<td class="instruction">LD A,(60868)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="61409.html#61578">HandleHit_PlayerWins</a> if the opponent has no energy left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61516"></span>61516</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61517"></span>61517</td>
+<td class="instruction">JR Z,<a href="61409.html#61578">HandleHit_PlayerWins</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61519"></span>
+<div class="comments">
+<div class="paragraph">
+The fight carries on. Cut short whatever both of the fighters are doing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61519"></span>61519</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="3">Write 1 to *<a href="60774.html#60802">Opponent_Timer</a> and *<a href="60774.html#60801">Player_Timer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61521"></span>61521</td>
+<td class="instruction">LD (60802),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61524"></span>61524</td>
+<td class="instruction">LD (60801),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61527"></span>61527</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61528"></span>
+<div class="comments">
+<div class="paragraph">
+The player has lost.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HandleHit_PlayerLoses</td>
+<td class="address-2"><span id="61528"></span>61528</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="62205.html">GameVariables</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61530"></span>61530</td>
+<td class="instruction">LD (62205),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61533"></span>61533</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="2">Call <a href="61611.html">DropFighter</a> for <a href="31030.html">OpponentState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61537"></span>61537</td>
+<td class="instruction">CALL <a href="61611.html">DropFighter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61540"></span>61540</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="2">Set the player to frame 2, as they have been knocked down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61544"></span>61544</td>
+<td class="instruction">LD (IX+4),2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61548"></span>61548</td>
+<td class="instruction">LD (IX+1),63</td>
+<td class="comment-1" rowspan="1">Put the player on the ground.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61552"></span>61552</td>
+<td class="instruction">LD B,15</td>
+<td class="comment-1" rowspan="1">Set a counter to draw them 15 times.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61554"></span>
+<div class="comments">
+<div class="paragraph">
+Keep switching between two frames, so that the player moves on the ground.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HandleHit_PlayerLoses_Loop</td>
+<td class="address-2"><span id="61554"></span>61554</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61555"></span>61555</td>
+<td class="instruction">CALL <a href="59087.html">DrawFighters</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59087.html">DrawFighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61558"></span>61558</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="4">Switch the player between frames 2 and 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61562"></span>61562</td>
+<td class="instruction">LD A,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61564"></span>61564</td>
+<td class="instruction">XOR (IX+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61567"></span>61567</td>
+<td class="instruction">LD (IX+4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61570"></span>61570</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="2">Wait for two frames.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61571"></span>61571</td>
+<td class="instruction">HALT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61572"></span>61572</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61573"></span>61573</td>
+<td class="instruction">DJNZ <a href="61409.html#61554">HandleHit_PlayerLoses_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="61409.html#61554">HandleHit_PlayerLoses_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61575"></span>61575</td>
+<td class="instruction">JP <a href="61409.html#61609">HandleHit_EndFight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61409.html#61609">HandleHit_EndFight</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61578"></span>
+<div class="comments">
+<div class="paragraph">
+The player has won.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HandleHit_PlayerWins</td>
+<td class="address-2"><span id="61578"></span>61578</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="62205.html">GameVariables</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61579"></span>61579</td>
+<td class="instruction">LD (62205),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61582"></span>61582</td>
+<td class="instruction">LD IX,31020</td>
+<td class="comment-1" rowspan="2">Call <a href="61611.html">DropFighter</a> for <a href="31020.html">PlayerState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61586"></span>61586</td>
+<td class="instruction">CALL <a href="61611.html">DropFighter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61589"></span>61589</td>
+<td class="instruction">LD IX,31030</td>
+<td class="comment-1" rowspan="2">Set the opponent to frame 2, as they have been knocked down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61593"></span>61593</td>
+<td class="instruction">LD (IX+4),2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61597"></span>61597</td>
+<td class="instruction">LD (IX+1),63</td>
+<td class="comment-1" rowspan="1">Put the opponent on the ground.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61601"></span>61601</td>
+<td class="instruction">CALL <a href="59087.html">DrawFighters</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59087.html">DrawFighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61604"></span>61604</td>
+<td class="instruction">LD B,60</td>
+<td class="comment-1" rowspan="1">Set a counter for 60 frames.</td>
+</tr>
+<tr>
+<td class="asm-label">HandleHit_PlayerWins_Loop</td>
+<td class="address-2"><span id="61606"></span>61606</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61607"></span>61607</td>
+<td class="instruction">DJNZ <a href="61409.html#61606">HandleHit_PlayerWins_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the frame counter by one and loop back to <a href="61409.html#61606">HandleHit_PlayerWins_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61609"></span>
+<div class="comments">
+<div class="paragraph">
+The fight is over, so leave <a href="58252.html">FightLoop</a> altogether and go back to <a href="29468.html">StartGame</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HandleHit_EndFight</td>
+<td class="address-2"><span id="61609"></span>61609</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Remove the return address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61610"></span>61610</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/asm/44327.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/dec/asm/47298.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/dec/asm/49260.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/dec/asm/50298.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="60883.html">60883</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61409">Map</a></td>
+<td class="next">
+Next: <a href="61611.html">61611</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/EFE1.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

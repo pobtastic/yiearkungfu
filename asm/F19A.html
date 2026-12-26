@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at F19A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at F19A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at F19A" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at F19A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F19A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F19A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at F19A",
+"name": "Yie Ar Kung-Fu: Routine at F19A",
+"description": "Yie Ar Kung-Fu: Routine at F19A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F19A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at F19A"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/F19A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F139.html">F139</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f19a">Map</a></td>
+<td class="next">
+Next: <a href="F1ED.html">F1ED</a>
+</td>
+</tr>
+</table>
+<div class="description">F19A: Draw Projectile</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="E6CF.html">DrawFighters</a>.
+</div>
+<div class="paragraph">
+Draws the projectile using XOR, so that drawing it again removes it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawProjectile</td>
+<td class="address-2"><span id="f19a"></span>F19A</td>
+<td class="instruction">LD DE,$7BE0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="7BE0.html">Graphics_ProjectileTiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f19d"></span>F19D</td>
+<td class="instruction">LD A,($ED6A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F19A.html#f1c4">DrawProjectile_FindAddress</a> if *<a href="ED66.html#ed6a">Projectile_State</a> shows that this is the fan.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1a0"></span>F1A0</td>
+<td class="instruction">CP $FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1a2"></span>F1A2</td>
+<td class="instruction">JR Z,<a href="F19A.html#f1c4">DrawProjectile_FindAddress</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1a4"></span>
+<div class="comments">
+<div class="paragraph">
+This is a star, which spins by switching between two tiles. Each tile is used twice in a row, so that it is removed with the same tile it was drawn with.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1a4"></span>F1A4</td>
+<td class="instruction">BIT 4,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F19A.html#f1ad">DrawProjectile_SecondStar</a> to use the second star tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1a6"></span>F1A6</td>
+<td class="instruction">JR NZ,<a href="F19A.html#f1ad">DrawProjectile_SecondStar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1a8"></span>F1A8</td>
+<td class="instruction">LD DE,$7BE8</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the first star tile, <a href="7BE0.html#7be8">Graphics_ProjectileTiles_FirstStar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ab"></span>F1AB</td>
+<td class="instruction">JR <a href="F19A.html#f1b0">DrawProjectile_CountStar</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F19A.html#f1b0">DrawProjectile_CountStar</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1ad"></span>
+<div class="comments">
+<div class="paragraph">
+Use the other tile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawProjectile_SecondStar</td>
+<td class="address-2"><span id="f1ad"></span>F1AD</td>
+<td class="instruction">LD DE,$7BF0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the second star tile, <a href="7BE0.html#7bf0">Graphics_ProjectileTiles_SecondStar</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1b0"></span>
+<div class="comments">
+<div class="paragraph">
+Count how many times this tile has been used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawProjectile_CountStar</td>
+<td class="address-2"><span id="f1b0"></span>F1B0</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="ED66.html#ed6a">Projectile_State</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1b1"></span>F1B1</td>
+<td class="instruction">LD ($ED6A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1b4"></span>F1B4</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3, which count how many times to use this tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1b6"></span>F1B6</td>
+<td class="instruction">JR NZ,<a href="F19A.html#f1c4">DrawProjectile_FindAddress</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F19A.html#f1c4">DrawProjectile_FindAddress</a> if this tile will be used again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1b8"></span>F1B8</td>
+<td class="instruction">LD A,($ED6A)</td>
+<td class="comment-1" rowspan="5">Switch *<a href="ED66.html#ed6a">Projectile_State</a> to the other tile, to be used twice.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1bb"></span>F1BB</td>
+<td class="instruction">AND %11110000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1bd"></span>F1BD</td>
+<td class="instruction">XOR %00110000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1bf"></span>F1BF</td>
+<td class="instruction">OR %00000010</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1c1"></span>F1C1</td>
+<td class="instruction">LD ($ED6A),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1c4"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">DE</span> points at the right tile for the fan or the star, so find where to draw it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawProjectile_FindAddress</td>
+<td class="address-2"><span id="f1c4"></span>F1C4</td>
+<td class="instruction">LD A,($ED67)</td>
+<td class="comment-1" rowspan="5">Call <a href="F1ED.html">FindScreenAddress</a> for *<a href="ED66.html#ed67">Projectile_Row</a> and *<a href="ED66.html">FightVariables</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1c7"></span>F1C7</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1c8"></span>F1C8</td>
+<td class="instruction">LD A,($ED66)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1cb"></span>F1CB</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1cc"></span>F1CC</td>
+<td class="instruction">CALL <a href="F1ED.html">FindScreenAddress</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1cf"></span>
+<div class="comments">
+<div class="paragraph">
+This changes the drawing instruction back to "XOR (HL)".
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1cf"></span>F1CF</td>
+<td class="instruction">LD A,$AE</td>
+<td class="comment-1" rowspan="2">Write AE to *<a href="F19A.html#f1e5">DrawProjectile_DrawRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1d1"></span>F1D1</td>
+<td class="instruction">LD ($F1E5),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1d4"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="EFE1.html">HandleHit</a>.
+</div>
+<div class="paragraph">
+Draw the tile at <span class="register">DE</span> to the screen address in <span class="register">HL</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawProjectile_Tile</td>
+<td class="address-2"><span id="f1d4"></span>F1D4</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">Set a counter for eight rows.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawProjectile_Tile_Loop</td>
+<td class="address-2"><span id="f1d6"></span>F1D6</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the row counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1d7"></span>F1D7</td>
+<td class="instruction">LD A,($ED68)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F19A.html#f1e4">DrawProjectile_Unflipped</a> if *<a href="ED66.html#ed68">Projectile_Direction</a> is set to left, which is how the tiles are stored.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1da"></span>F1DA</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1db"></span>F1DB</td>
+<td class="instruction">JR NZ,<a href="F19A.html#f1e4">DrawProjectile_Unflipped</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1dd"></span>F1DD</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="4">Fetch the mirrored version of this row, using <a href="5B00.html">Table_MirroredBytes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1de"></span>F1DE</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1df"></span>F1DF</td>
+<td class="instruction">LD B,$5B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1e1"></span>F1E1</td>
+<td class="instruction">LD A,(BC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1e2"></span>F1E2</td>
+<td class="instruction">JR <a href="F19A.html#f1e5">DrawProjectile_DrawRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F19A.html#f1e5">DrawProjectile_DrawRow</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1e4"></span>
+<div class="comments">
+<div class="paragraph">
+The tile doesn't need to be flipped.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawProjectile_Unflipped</td>
+<td class="address-2"><span id="f1e4"></span>F1E4</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1">Fetch this row of the tile.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f1e5"></span>
+<div class="comments">
+<div class="paragraph">
+The first instruction here is changed between "XOR (HL)" for a projectile and "OR (HL)" for a hit mark.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawProjectile_DrawRow</td>
+<td class="address-2"><span id="f1e5"></span>F1E5</td>
+<td class="instruction">XOR (HL)</td>
+<td class="comment-1" rowspan="2">Combine the row with the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1e6"></span>F1E6</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1e7"></span>F1E7</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Move down one row on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1e8"></span>F1E8</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Move on to the next row of the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1e9"></span>F1E9</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the row counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ea"></span>F1EA</td>
+<td class="instruction">DJNZ <a href="F19A.html#f1d6">DrawProjectile_Tile_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="F19A.html#f1d6">DrawProjectile_Tile_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f1ec"></span>F1EC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/bank7/F56C.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F139.html">F139</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f19a">Map</a></td>
+<td class="next">
+Next: <a href="F1ED.html">F1ED</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/61850.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

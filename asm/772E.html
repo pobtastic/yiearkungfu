@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Data at 772E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Data at 772E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Data at 772E" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Data at 772E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/772E.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/772E.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Data at 772E",
+"name": "Yie Ar Kung-Fu: Data at 772E",
+"description": "Yie Ar Kung-Fu: Data at 772E. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/772E.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 772E"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/772E.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="766E.html">766E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#772e">Map</a></td>
+<td class="next">
+Next: <a href="7814.html">7814</a>
+</td>
+</tr>
+</table>
+<div class="description">772E: Table: Fighters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Each fighter has a header, a list of actions and a list of routines. An action with bit 7 set uses a routine, FF does nothing, and any other action shows a single attack frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="772e"></span>
+<div class="comments">
+<div class="paragraph">
+Oolong, who is also used for Blues.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_Fighters</td>
+<td class="address-1"><span id="772e"></span>772E</td>
+<td class="instruction">DEFW <a href="7898.html">Table_FighterFrames</a></td>
+<td class="comment-1" rowspan="1">Frames: <a href="7898.html">Table_FighterFrames</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7730"></span>7730</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when close.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7731"></span>7731</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when far away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7732"></span>7732</td>
+<td class="instruction">DEFW <a href="772E.html#774d">Fighter_Oolong_Routines</a></td>
+<td class="comment-1" rowspan="1">Action routines: <a href="772E.html#774d">Fighter_Oolong_Routines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7734"></span>7734</td>
+<td class="instruction">DEFW <a href="7940.html">Table_Collisions</a></td>
+<td class="comment-1" rowspan="1">Collision data: <a href="7940.html">Table_Collisions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Oolong_Actions</td>
+<td class="address-1"><span id="7736"></span>7736</td>
+<td class="instruction">DEFB $81,$82,$83,$04,$05,$06,$07,$08</td>
+<td class="comment-1" rowspan="3">Actions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="773e"></span>773E</td>
+<td class="instruction">DEFB $09,$0A,$0B,$0C,$0D,$0E,$0F,$84</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7746"></span>7746</td>
+<td class="instruction">DEFB $80,$85,$FF,$86,$87,$88,$89</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Oolong_Routines</td>
+<td class="address-1"><span id="774d"></span>774D</td>
+<td class="instruction">DEFW <a href="EC0C.html">WalkLeft</a></td>
+<td class="comment-1" rowspan="1"><a href="EC0C.html">WalkLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="774f"></span>774F</td>
+<td class="instruction">DEFW <a href="EAA4.html">PerformUpPunch</a></td>
+<td class="comment-1" rowspan="1"><a href="EAA4.html">PerformUpPunch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7751"></span>7751</td>
+<td class="instruction">DEFW <a href="EADE.html">PerformUpKick</a></td>
+<td class="comment-1" rowspan="1"><a href="EADE.html">PerformUpKick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7753"></span>7753</td>
+<td class="instruction">DEFW <a href="EAF2.html">PerformUpRightPunch</a></td>
+<td class="comment-1" rowspan="1"><a href="EAF2.html">PerformUpRightPunch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7755"></span>7755</td>
+<td class="instruction">DEFW <a href="EB3D.html">PerformUpLeftKick</a></td>
+<td class="comment-1" rowspan="1"><a href="EB3D.html">PerformUpLeftKick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7757"></span>7757</td>
+<td class="instruction">DEFW <a href="EB6F.html">JumpLeft</a></td>
+<td class="comment-1" rowspan="1"><a href="EB6F.html">JumpLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7759"></span>7759</td>
+<td class="instruction">DEFW <a href="ECA4.html">WalkRight</a></td>
+<td class="comment-1" rowspan="1"><a href="ECA4.html">WalkRight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="775b"></span>775B</td>
+<td class="instruction">DEFW <a href="EB8F.html">JumpRight</a></td>
+<td class="comment-1" rowspan="1"><a href="EB8F.html">JumpRight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="775d"></span>775D</td>
+<td class="instruction">DEFW <a href="EB88.html">JumpUp</a></td>
+<td class="comment-1" rowspan="1"><a href="EB88.html">JumpUp</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="775f"></span>775F</td>
+<td class="instruction">DEFW <a href="EB51.html">Crouch</a></td>
+<td class="comment-1" rowspan="1"><a href="EB51.html">Crouch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7761"></span>7761</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7769"></span>7769</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="776a"></span>
+<div class="comments">
+<div class="paragraph">
+Buchu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Buchu</td>
+<td class="address-1"><span id="776a"></span>776A</td>
+<td class="instruction">DEFW <a href="7898.html#78c4">Frames_Buchu</a></td>
+<td class="comment-1" rowspan="1">Frames: <a href="7898.html#78c4">Frames_Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="776c"></span>776C</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when close.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="776d"></span>776D</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when far away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="776e"></span>776E</td>
+<td class="instruction">DEFW <a href="772E.html#7777">Fighter_Buchu_Routines</a></td>
+<td class="comment-1" rowspan="1">Action routines: <a href="772E.html#7777">Fighter_Buchu_Routines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7770"></span>7770</td>
+<td class="instruction">DEFW <a href="7940.html#79f0">Collisions_Buchu</a></td>
+<td class="comment-1" rowspan="1">Collision data: <a href="7940.html#79f0">Collisions_Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7772"></span>7772</td>
+<td class="instruction">DEFB $00,$01,$80,$FF,$81</td>
+<td class="comment-1" rowspan="1">Actions.</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Buchu_Routines</td>
+<td class="address-1"><span id="7777"></span>7777</td>
+<td class="instruction">DEFW <a href="EC0C.html">WalkLeft</a></td>
+<td class="comment-1" rowspan="1"><a href="EC0C.html">WalkLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7779"></span>7779</td>
+<td class="instruction">DEFW <a href="F0D4.html">PerformFlyingAttack</a></td>
+<td class="comment-1" rowspan="1"><a href="F0D4.html">PerformFlyingAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="777b"></span>777B</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="777e"></span>
+<div class="comments">
+<div class="paragraph">
+Star.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Star</td>
+<td class="address-1"><span id="777e"></span>777E</td>
+<td class="instruction">DEFW <a href="7898.html#78d0">Frames_Star</a></td>
+<td class="comment-1" rowspan="1">Frames: <a href="7898.html#78d0">Frames_Star</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7780"></span>7780</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when close.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7781"></span>7781</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when far away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7782"></span>7782</td>
+<td class="instruction">DEFW <a href="772E.html#778c">Fighter_Star_Routines</a></td>
+<td class="comment-1" rowspan="1">Action routines: <a href="772E.html#778c">Fighter_Star_Routines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7784"></span>7784</td>
+<td class="instruction">DEFW <a href="7940.html#7a20">Collisions_Star</a></td>
+<td class="comment-1" rowspan="1">Collision data: <a href="7940.html#7a20">Collisions_Star</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7786"></span>7786</td>
+<td class="instruction">DEFB $00,$01,$80,$FF,$81,$82</td>
+<td class="comment-1" rowspan="1">Actions.</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Star_Routines</td>
+<td class="address-1"><span id="778c"></span>778C</td>
+<td class="instruction">DEFW <a href="EC0C.html">WalkLeft</a></td>
+<td class="comment-1" rowspan="1"><a href="EC0C.html">WalkLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="778e"></span>778E</td>
+<td class="instruction">DEFW <a href="F241.html">ThrowHighStar</a></td>
+<td class="comment-1" rowspan="1"><a href="F241.html">ThrowHighStar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7790"></span>7790</td>
+<td class="instruction">DEFW <a href="F25D.html">ThrowLowStar</a></td>
+<td class="comment-1" rowspan="1"><a href="F25D.html">ThrowLowStar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7792"></span>7792</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="779a"></span>779A</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="779c"></span>
+<div class="comments">
+<div class="paragraph">
+Nuncha.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Nuncha</td>
+<td class="address-1"><span id="779c"></span>779C</td>
+<td class="instruction">DEFW <a href="7898.html#78e0">Frames_Nuncha</a></td>
+<td class="comment-1" rowspan="1">Frames: <a href="7898.html#78e0">Frames_Nuncha</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="779e"></span>779E</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when close.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="779f"></span>779F</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when far away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77a0"></span>77A0</td>
+<td class="instruction">DEFW <a href="772E.html#77a9">Fighter_Nuncha_Routines</a></td>
+<td class="comment-1" rowspan="1">Action routines: <a href="772E.html#77a9">Fighter_Nuncha_Routines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77a2"></span>77A2</td>
+<td class="instruction">DEFW <a href="7940.html#7a60">Collisions_Nuncha</a></td>
+<td class="comment-1" rowspan="1">Collision data: <a href="7940.html#7a60">Collisions_Nuncha</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77a4"></span>77A4</td>
+<td class="instruction">DEFB $00,$01,$02,$80,$FF</td>
+<td class="comment-1" rowspan="1">Actions.</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Nuncha_Routines</td>
+<td class="address-1"><span id="77a9"></span>77A9</td>
+<td class="instruction">DEFW <a href="EC0C.html">WalkLeft</a></td>
+<td class="comment-1" rowspan="1"><a href="EC0C.html">WalkLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77ab"></span>77AB</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="77b0"></span>
+<div class="comments">
+<div class="paragraph">
+Pole.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Pole</td>
+<td class="address-1"><span id="77b0"></span>77B0</td>
+<td class="instruction">DEFW <a href="7898.html#78f0">Frames_Pole</a></td>
+<td class="comment-1" rowspan="1">Frames: <a href="7898.html#78f0">Frames_Pole</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77b2"></span>77B2</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when close.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77b3"></span>77B3</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when far away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77b4"></span>77B4</td>
+<td class="instruction">DEFW <a href="772E.html#77bd">Fighter_Pole_Routines</a></td>
+<td class="comment-1" rowspan="1">Action routines: <a href="772E.html#77bd">Fighter_Pole_Routines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77b6"></span>77B6</td>
+<td class="instruction">DEFW <a href="7940.html#7aa0">Collisions_Pole</a></td>
+<td class="comment-1" rowspan="1">Collision data: <a href="7940.html#7aa0">Collisions_Pole</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77b8"></span>77B8</td>
+<td class="instruction">DEFB $00,$01,$02,$80,$FF</td>
+<td class="comment-1" rowspan="1">Actions.</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Pole_Routines</td>
+<td class="address-1"><span id="77bd"></span>77BD</td>
+<td class="instruction">DEFW <a href="EC0C.html">WalkLeft</a></td>
+<td class="comment-1" rowspan="1"><a href="EC0C.html">WalkLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77bf"></span>77BF</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="77c4"></span>
+<div class="comments">
+<div class="paragraph">
+Club.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Club</td>
+<td class="address-1"><span id="77c4"></span>77C4</td>
+<td class="instruction">DEFW <a href="7898.html#78fc">Frames_Club</a></td>
+<td class="comment-1" rowspan="1">Frames: <a href="7898.html#78fc">Frames_Club</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77c6"></span>77C6</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when close.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77c7"></span>77C7</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when far away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77c8"></span>77C8</td>
+<td class="instruction">DEFW <a href="772E.html#77d1">Fighter_Club_Routines</a></td>
+<td class="comment-1" rowspan="1">Action routines: <a href="772E.html#77d1">Fighter_Club_Routines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77ca"></span>77CA</td>
+<td class="instruction">DEFW <a href="7940.html#7ad0">Collisions_Club</a></td>
+<td class="comment-1" rowspan="1">Collision data: <a href="7940.html#7ad0">Collisions_Club</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77cc"></span>77CC</td>
+<td class="instruction">DEFB $00,$01,$02,$80,$FF</td>
+<td class="comment-1" rowspan="1">Actions.</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Club_Routines</td>
+<td class="address-1"><span id="77d1"></span>77D1</td>
+<td class="instruction">DEFW <a href="EC0C.html">WalkLeft</a></td>
+<td class="comment-1" rowspan="1"><a href="EC0C.html">WalkLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77d3"></span>77D3</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="77d8"></span>
+<div class="comments">
+<div class="paragraph">
+Fan.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Fan</td>
+<td class="address-1"><span id="77d8"></span>77D8</td>
+<td class="instruction">DEFW <a href="7898.html#7908">Frames_Fan</a></td>
+<td class="comment-1" rowspan="1">Frames: <a href="7898.html#7908">Frames_Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77da"></span>77DA</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when close.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77db"></span>77DB</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when far away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77dc"></span>77DC</td>
+<td class="instruction">DEFW <a href="772E.html#77e5">Fighter_Fan_Routines</a></td>
+<td class="comment-1" rowspan="1">Action routines: <a href="772E.html#77e5">Fighter_Fan_Routines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77de"></span>77DE</td>
+<td class="instruction">DEFW <a href="7940.html#7b00">Collisions_Fan</a></td>
+<td class="comment-1" rowspan="1">Collision data: <a href="7940.html#7b00">Collisions_Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77e0"></span>77E0</td>
+<td class="instruction">DEFB $00,$01,$80,$FF,$81</td>
+<td class="comment-1" rowspan="1">Actions.</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Fan_Routines</td>
+<td class="address-1"><span id="77e5"></span>77E5</td>
+<td class="instruction">DEFW <a href="EC0C.html">WalkLeft</a></td>
+<td class="comment-1" rowspan="1"><a href="EC0C.html">WalkLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77e7"></span>77E7</td>
+<td class="instruction">DEFW <a href="F139.html">ThrowFan</a></td>
+<td class="comment-1" rowspan="1"><a href="F139.html">ThrowFan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77e9"></span>77E9</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="77ec"></span>
+<div class="comments">
+<div class="paragraph">
+Sword.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Sword</td>
+<td class="address-1"><span id="77ec"></span>77EC</td>
+<td class="instruction">DEFW <a href="7898.html#7914">Frames_Sword</a></td>
+<td class="comment-1" rowspan="1">Frames: <a href="7898.html#7914">Frames_Sword</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77ee"></span>77EE</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when close.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77ef"></span>77EF</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when far away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77f0"></span>77F0</td>
+<td class="instruction">DEFW <a href="772E.html#77f9">Fighter_Sword_Routines</a></td>
+<td class="comment-1" rowspan="1">Action routines: <a href="772E.html#77f9">Fighter_Sword_Routines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77f2"></span>77F2</td>
+<td class="instruction">DEFW <a href="7940.html#7b30">Collisions_Sword</a></td>
+<td class="comment-1" rowspan="1">Collision data: <a href="7940.html#7b30">Collisions_Sword</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77f4"></span>77F4</td>
+<td class="instruction">DEFB $00,$01,$02,$80,$FF</td>
+<td class="comment-1" rowspan="1">Actions.</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Sword_Routines</td>
+<td class="address-1"><span id="77f9"></span>77F9</td>
+<td class="instruction">DEFW <a href="EC0C.html">WalkLeft</a></td>
+<td class="comment-1" rowspan="1"><a href="EC0C.html">WalkLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77fb"></span>77FB</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7800"></span>
+<div class="comments">
+<div class="paragraph">
+Tonfun.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Tonfun</td>
+<td class="address-1"><span id="7800"></span>7800</td>
+<td class="instruction">DEFW <a href="7898.html#7920">Frames_Tonfun</a></td>
+<td class="comment-1" rowspan="1">Frames: <a href="7898.html#7920">Frames_Tonfun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7802"></span>7802</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when close.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7803"></span>7803</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Number of actions to choose from when far away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7804"></span>7804</td>
+<td class="instruction">DEFW <a href="772E.html#780d">Fighter_Tonfun_Routines</a></td>
+<td class="comment-1" rowspan="1">Action routines: <a href="772E.html#780d">Fighter_Tonfun_Routines</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7806"></span>7806</td>
+<td class="instruction">DEFW <a href="7940.html#7b60">Collisions_Tonfun</a></td>
+<td class="comment-1" rowspan="1">Collision data: <a href="7940.html#7b60">Collisions_Tonfun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7808"></span>7808</td>
+<td class="instruction">DEFB $00,$01,$02,$80,$FF</td>
+<td class="comment-1" rowspan="1">Actions.</td>
+</tr>
+<tr>
+<td class="asm-label">Fighter_Tonfun_Routines</td>
+<td class="address-1"><span id="780d"></span>780D</td>
+<td class="instruction">DEFW <a href="EC0C.html">WalkLeft</a></td>
+<td class="comment-1" rowspan="1"><a href="EC0C.html">WalkLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="780f"></span>780F</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/BA11.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/asm/BAFC.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu2/asm/B33A.html">Yie Ar Kung Fu 2</a></li>
+<li><a href="/yiearkungfu2/asm/C127.html">Yie Ar Kung Fu 2</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="766E.html">766E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#772e">Map</a></td>
+<td class="next">
+Next: <a href="7814.html">7814</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../dec/asm/30510.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

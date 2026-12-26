@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 59865</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 59865. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 59865" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 59865. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59865.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59865.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 59865",
+"name": "Yie Ar Kung-Fu: Routine at 59865",
+"description": "Yie Ar Kung-Fu: Routine at 59865. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59865.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 59865"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/59865.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59828.html">59828</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59865">Map</a></td>
+<td class="next">
+Next: <a href="60068.html">60068</a>
+</td>
+</tr>
+</table>
+<div class="description">59865: Merge Fighters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="59087.html">DrawFighters</a>.
+</div>
+<div class="paragraph">
+Copies the part of the first fighter which overlaps the second into the second buffer. Without this, the second buffer would rub out part of the first fighter when it is copied to the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59865"></span>
+<div class="comments">
+<div class="paragraph">
+Both addresses are one row before the start of the buffer, as the code which skips the rows always moves down by at least one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters</td>
+<td class="address-2"><span id="59865"></span>59865</td>
+<td class="instruction">LD HL,31736</td>
+<td class="comment-1" rowspan="2">Write the address of the row before <a href="31744.html">FighterBuffers</a> to *<a href="60774.html#60821">Overlap_Source</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59868"></span>59868</td>
+<td class="instruction">LD (60821),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59871"></span>59871</td>
+<td class="instruction">LD HL,32248</td>
+<td class="comment-1" rowspan="2">Write the address of the row before <a href="31744.html#32256">FighterBuffers_Front</a> to *<a href="60774.html#60823">Overlap_Destination</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59874"></span>59874</td>
+<td class="instruction">LD (60823),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59877"></span>
+<div class="comments">
+<div class="paragraph">
+See how far apart the fighters are. The buffers are eight columns wide, so there's no overlap if they are eight or more columns apart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59877"></span>59877</td>
+<td class="instruction">LD A,(60805)</td>
+<td class="comment-1" rowspan="3">Subtract *<a href="60774.html#60806">Overlap_SecondColumn</a> from *<a href="60774.html#60805">Overlap_FirstColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59880"></span>59880</td>
+<td class="instruction">LD HL,60806</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59883"></span>59883</td>
+<td class="instruction">SUB (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59884"></span>59884</td>
+<td class="instruction">JR C,<a href="59865.html#59903">MergeFighters_FirstOnLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59865.html#59903">MergeFighters_FirstOnLeft</a> if the first fighter is further to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59886"></span>59886</td>
+<td class="instruction">CP 8</td>
+<td class="comment-1" rowspan="2">Return if the fighters don't overlap.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59888"></span>59888</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59889"></span>
+<div class="comments">
+<div class="paragraph">
+The first fighter is to the right, so skip some columns in the second buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59889"></span>59889</td>
+<td class="instruction">LD (60810),A</td>
+<td class="comment-1" rowspan="1">Write the number of columns to *<a href="60774.html#60810">Overlap_SecondLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59892"></span>59892</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="2">Write 8 to *<a href="60774.html#60814">Overlap_Right</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59894"></span>59894</td>
+<td class="instruction">LD (60814),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59897"></span>59897</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="60774.html#60809">Overlap_FirstLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59898"></span>59898</td>
+<td class="instruction">LD (60809),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59901"></span>59901</td>
+<td class="instruction">JR <a href="59865.html#59927">MergeFighters_Rows</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59865.html#59927">MergeFighters_Rows</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59903"></span>
+<div class="comments">
+<div class="paragraph">
+The first fighter is to the left, so skip some columns in the first buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters_FirstOnLeft</td>
+<td class="address-2"><span id="59903"></span>59903</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="60774.html#60810">Overlap_SecondLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59904"></span>59904</td>
+<td class="instruction">LD (60810),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59907"></span>59907</td>
+<td class="instruction">LD A,(60806)</td>
+<td class="comment-1" rowspan="3">Subtract *<a href="60774.html#60805">Overlap_FirstColumn</a> from *<a href="60774.html#60806">Overlap_SecondColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59910"></span>59910</td>
+<td class="instruction">LD HL,60805</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59913"></span>59913</td>
+<td class="instruction">SUB (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59914"></span>59914</td>
+<td class="instruction">CP 8</td>
+<td class="comment-1" rowspan="2">Return if the fighters don't overlap.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59916"></span>59916</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59917"></span>59917</td>
+<td class="instruction">LD (60809),A</td>
+<td class="comment-1" rowspan="1">Write the number of columns to *<a href="60774.html#60809">Overlap_FirstLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59920"></span>59920</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="4">Write the number of columns which are left to *<a href="60774.html#60814">Overlap_Right</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59921"></span>59921</td>
+<td class="instruction">LD A,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59923"></span>59923</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59924"></span>59924</td>
+<td class="instruction">LD (60814),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59927"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for the rows, in case one of the fighters is in the air.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters_Rows</td>
+<td class="address-2"><span id="59927"></span>59927</td>
+<td class="instruction">LD C,64</td>
+<td class="comment-1" rowspan="4">Find the top of the second fighter, using *<a href="60774.html#60808">Overlap_SecondHeight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59929"></span>59929</td>
+<td class="instruction">LD A,(60808)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59932"></span>59932</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59933"></span>59933</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59934"></span>59934</td>
+<td class="instruction">LD C,64</td>
+<td class="comment-1" rowspan="4">Find the top of the first fighter, using *<a href="60774.html#60807">Overlap_FirstHeight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59936"></span>59936</td>
+<td class="instruction">LD A,(60807)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59939"></span>59939</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59940"></span>59940</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59941"></span>59941</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="59865.html#59958">MergeFighters_SecondHigher</a> if the second fighter is higher.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59942"></span>59942</td>
+<td class="instruction">JR C,<a href="59865.html#59958">MergeFighters_SecondHigher</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59944"></span>
+<div class="comments">
+<div class="paragraph">
+The first fighter is higher, or they are level, so skip some rows in the first buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59944"></span>59944</td>
+<td class="instruction">LD (60811),A</td>
+<td class="comment-1" rowspan="1">Write the number of rows to *<a href="60774.html#60811">Overlap_FirstTop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59947"></span>59947</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="60774.html#60812">Overlap_SecondTop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59948"></span>59948</td>
+<td class="instruction">LD (60812),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59951"></span>59951</td>
+<td class="instruction">LD A,64</td>
+<td class="comment-1" rowspan="2">Write 64 to *<a href="60774.html#60813">Overlap_Bottom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59953"></span>59953</td>
+<td class="instruction">LD (60813),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59956"></span>59956</td>
+<td class="instruction">JR <a href="59865.html#59976">MergeFighters_FindSource</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59865.html#59976">MergeFighters_FindSource</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59958"></span>
+<div class="comments">
+<div class="paragraph">
+The second fighter is higher, so skip some rows in the second buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters_SecondHigher</td>
+<td class="address-2"><span id="59958"></span>59958</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="60774.html#60811">Overlap_FirstTop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59959"></span>59959</td>
+<td class="instruction">LD (60811),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59962"></span>59962</td>
+<td class="instruction">LD A,(60808)</td>
+<td class="comment-1" rowspan="5">Write the number of rows which overlap to *<a href="60774.html#60813">Overlap_Bottom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59965"></span>59965</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59966"></span>59966</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59967"></span>59967</td>
+<td class="instruction">SUB L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59968"></span>59968</td>
+<td class="instruction">LD (60813),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59971"></span>59971</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Write the number of rows to skip to *<a href="60774.html#60812">Overlap_SecondTop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59972"></span>59972</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59973"></span>59973</td>
+<td class="instruction">LD (60812),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59976"></span>
+<div class="comments">
+<div class="paragraph">
+Find where the overlap starts in the first buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters_FindSource</td>
+<td class="address-2"><span id="59976"></span>59976</td>
+<td class="instruction">LD HL,(60821)</td>
+<td class="comment-1" rowspan="1">Fetch the buffer address from *<a href="60774.html#60821">Overlap_Source</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59979"></span>59979</td>
+<td class="instruction">LD DE,8</td>
+<td class="comment-1" rowspan="1">There are eight bytes in each row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59982"></span>59982</td>
+<td class="instruction">LD A,(60811)</td>
+<td class="comment-1" rowspan="3">Set a counter to one more than *<a href="60774.html#60811">Overlap_FirstTop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59985"></span>59985</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59986"></span>59986</td>
+<td class="instruction">INC B</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters_FindSource_Loop</td>
+<td class="address-2"><span id="59987"></span>59987</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59988"></span>59988</td>
+<td class="instruction">DJNZ <a href="59865.html#59987">MergeFighters_FindSource_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="59865.html#59987">MergeFighters_FindSource_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59990"></span>59990</td>
+<td class="instruction">LD A,(60809)</td>
+<td class="comment-1" rowspan="2">Add *<a href="60774.html#60809">Overlap_FirstLeft</a> to the low byte of the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59993"></span>59993</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59994"></span>59994</td>
+<td class="instruction">JR NC,<a href="59865.html#59997">MergeFighters_StoreSource</a></td>
+<td class="comment-1" rowspan="2">Add any carry to the high byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59996"></span>59996</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59997"></span>
+<div class="comments">
+<div class="paragraph">
+The high byte is ready, so finish the source address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters_StoreSource</td>
+<td class="address-2"><span id="59997"></span>59997</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">Store the low byte of the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59998"></span>59998</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the source address on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59999"></span>
+<div class="comments">
+<div class="paragraph">
+Find where the overlap starts in the second buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="59999"></span>59999</td>
+<td class="instruction">LD HL,(60823)</td>
+<td class="comment-1" rowspan="1">Fetch the buffer address from *<a href="60774.html#60823">Overlap_Destination</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60002"></span>60002</td>
+<td class="instruction">LD A,(60812)</td>
+<td class="comment-1" rowspan="4">Set a counter to one more than *<a href="60774.html#60812">Overlap_SecondTop</a>, with eight bytes in each row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60005"></span>60005</td>
+<td class="instruction">LD DE,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60008"></span>60008</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60009"></span>60009</td>
+<td class="instruction">INC B</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters_FindDestination_Loop</td>
+<td class="address-2"><span id="60010"></span>60010</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60011"></span>60011</td>
+<td class="instruction">DJNZ <a href="59865.html#60010">MergeFighters_FindDestination_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="59865.html#60010">MergeFighters_FindDestination_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60013"></span>60013</td>
+<td class="instruction">LD A,(60810)</td>
+<td class="comment-1" rowspan="2">Add *<a href="60774.html#60810">Overlap_SecondLeft</a> to the low byte of the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60016"></span>60016</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60017"></span>60017</td>
+<td class="instruction">JR NC,<a href="59865.html#60020">MergeFighters_StoreDestination</a></td>
+<td class="comment-1" rowspan="2">Add any carry to the high byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60019"></span>60019</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60020"></span>
+<div class="comments">
+<div class="paragraph">
+The high byte is ready, so finish the destination address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters_StoreDestination</td>
+<td class="address-2"><span id="60020"></span>60020</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="2">Store the destination address in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60021"></span>60021</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60022"></span>60022</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the source address from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60023"></span>
+<div class="comments">
+<div class="paragraph">
+Work out the size of the overlap, and copy it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60023"></span>60023</td>
+<td class="instruction">LD A,(60811)</td>
+<td class="comment-1" rowspan="5">Set a counter to the number of rows, which is *<a href="60774.html#60813">Overlap_Bottom</a> minus *<a href="60774.html#60811">Overlap_FirstTop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60026"></span>60026</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60027"></span>60027</td>
+<td class="instruction">LD A,(60813)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60030"></span>60030</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60031"></span>60031</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60032"></span>60032</td>
+<td class="instruction">LD A,(60810)</td>
+<td class="comment-1" rowspan="5">The number of columns is *<a href="60774.html#60814">Overlap_Right</a> minus *<a href="60774.html#60810">Overlap_SecondLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60035"></span>60035</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60036"></span>60036</td>
+<td class="instruction">LD A,(60814)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60039"></span>60039</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60040"></span>60040</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60041"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the overlap one row at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters_Copy_Loop</td>
+<td class="address-2"><span id="60041"></span>60041</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the size and both addresses on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60042"></span>60042</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60043"></span>60043</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60044"></span>60044</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="2">Copy one row of the overlap.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60046"></span>60046</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60048"></span>60048</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the destination address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60049"></span>60049</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="4">Move down one row in the second buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60051"></span>60051</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60052"></span>60052</td>
+<td class="instruction">JR NC,<a href="59865.html#60055">MergeFighters_NextSourceRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60054"></span>60054</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60055"></span>
+<div class="comments">
+<div class="paragraph">
+The high byte is ready, so finish moving down. Then do the same for the first buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters_NextSourceRow</td>
+<td class="address-2"><span id="60055"></span>60055</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">Store the low byte of the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60056"></span>60056</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the source address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60057"></span>60057</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="4">Move down one row in the first buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60059"></span>60059</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60060"></span>60060</td>
+<td class="instruction">JR NC,<a href="59865.html#60063">MergeFighters_NextRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60062"></span>60062</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60063"></span>
+<div class="comments">
+<div class="paragraph">
+Both addresses are ready for the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MergeFighters_NextRow</td>
+<td class="address-2"><span id="60063"></span>60063</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">Store the low byte of the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60064"></span>60064</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the size from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60065"></span>60065</td>
+<td class="instruction">DJNZ <a href="59865.html#60041">MergeFighters_Copy_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="59865.html#60041">MergeFighters_Copy_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60067"></span>60067</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59828.html">59828</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59865">Map</a></td>
+<td class="next">
+Next: <a href="60068.html">60068</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/E9D9.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

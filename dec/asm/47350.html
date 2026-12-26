@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Game status buffer entry at 47350</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Game status buffer entry at 47350. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Game status buffer entry at 47350" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Game status buffer entry at 47350. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47350.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47350.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Game status buffer entry at 47350",
+"name": "Yie Ar Kung-Fu: Game status buffer entry at 47350",
+"description": "Yie Ar Kung-Fu: Game status buffer entry at 47350. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47350.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 47350"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/47350.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47344.html">47344</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47350">Map</a></td>
+<td class="next">
+Next: <a href="47388.html">47388</a>
+</td>
+</tr>
+</table>
+<div class="description">47350: Opponents</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The selected menu item, then the settings for each opponent. The timings are halved from stage 10 onwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponents</td>
+<td class="address-1"><span id="47350"></span>47350</td>
+<td class="instruction">DEFW 22852</td>
+<td class="comment-1" rowspan="1">Attribute buffer address of the selected control method.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47352"></span>
+<div class="comments">
+<div class="paragraph">
+Buchu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_Opponents</td>
+<td class="address-1"><span id="47352"></span>47352</td>
+<td class="instruction">DEFW <a href="30510.html#30570">Fighter_Buchu</a></td>
+<td class="comment-1" rowspan="1"><a href="30510.html#30570">Fighter_Buchu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47354"></span>47354</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">How long an attack lasts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47355"></span>47355</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">How long to wait between decisions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47356"></span>
+<div class="comments">
+<div class="paragraph">
+Star.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47356"></span>47356</td>
+<td class="instruction">DEFW <a href="30510.html#30590">Fighter_Star</a></td>
+<td class="comment-1" rowspan="1"><a href="30510.html#30590">Fighter_Star</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47358"></span>47358</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">How long an attack lasts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47359"></span>47359</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">How long to wait between decisions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47360"></span>
+<div class="comments">
+<div class="paragraph">
+Nuncha.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47360"></span>47360</td>
+<td class="instruction">DEFW <a href="30510.html#30620">Fighter_Nuncha</a></td>
+<td class="comment-1" rowspan="1"><a href="30510.html#30620">Fighter_Nuncha</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47362"></span>47362</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">How long an attack lasts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47363"></span>47363</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">How long to wait between decisions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47364"></span>
+<div class="comments">
+<div class="paragraph">
+Pole.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47364"></span>47364</td>
+<td class="instruction">DEFW <a href="30510.html#30640">Fighter_Pole</a></td>
+<td class="comment-1" rowspan="1"><a href="30510.html#30640">Fighter_Pole</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47366"></span>47366</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">How long an attack lasts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47367"></span>47367</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">How long to wait between decisions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47368"></span>
+<div class="comments">
+<div class="paragraph">
+Club.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47368"></span>47368</td>
+<td class="instruction">DEFW <a href="30510.html#30660">Fighter_Club</a></td>
+<td class="comment-1" rowspan="1"><a href="30510.html#30660">Fighter_Club</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47370"></span>47370</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">How long an attack lasts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47371"></span>47371</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">How long to wait between decisions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47372"></span>
+<div class="comments">
+<div class="paragraph">
+Fan.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47372"></span>47372</td>
+<td class="instruction">DEFW <a href="30510.html#30680">Fighter_Fan</a></td>
+<td class="comment-1" rowspan="1"><a href="30510.html#30680">Fighter_Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47374"></span>47374</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">How long an attack lasts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47375"></span>47375</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">How long to wait between decisions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47376"></span>
+<div class="comments">
+<div class="paragraph">
+Sword.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47376"></span>47376</td>
+<td class="instruction">DEFW <a href="30510.html#30700">Fighter_Sword</a></td>
+<td class="comment-1" rowspan="1"><a href="30510.html#30700">Fighter_Sword</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47378"></span>47378</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">How long an attack lasts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47379"></span>47379</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">How long to wait between decisions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47380"></span>
+<div class="comments">
+<div class="paragraph">
+Tonfun.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47380"></span>47380</td>
+<td class="instruction">DEFW <a href="30510.html#30720">Fighter_Tonfun</a></td>
+<td class="comment-1" rowspan="1"><a href="30510.html#30720">Fighter_Tonfun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47382"></span>47382</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">How long an attack lasts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47383"></span>47383</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">How long to wait between decisions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47384"></span>
+<div class="comments">
+<div class="paragraph">
+Blues.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47384"></span>47384</td>
+<td class="instruction">DEFW <a href="30510.html">Table_Fighters</a></td>
+<td class="comment-1" rowspan="1"><a href="30510.html">Table_Fighters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47386"></span>47386</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">How long an attack lasts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47387"></span>47387</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">How long to wait between decisions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent data in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/asm/48354.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47344.html">47344</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47350">Map</a></td>
+<td class="next">
+Next: <a href="47388.html">47388</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/B8F6.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

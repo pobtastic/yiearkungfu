@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Routine at 60682</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Routine at 60682. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Routine at 60682" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Routine at 60682. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/60682.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/60682.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Routine at 60682",
+"name": "Yie Ar Kung-Fu: Routine at 60682",
+"description": "Yie Ar Kung-Fu: Routine at 60682. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/60682.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 60682"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/asm/60682.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="60580.html">60580</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#60682">Map</a></td>
+<td class="next">
+Next: <a href="60739.html">60739</a>
+</td>
+</tr>
+</table>
+<div class="description">60682: Switch Attack</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="58457.html">ReadControls</a>.
+</div>
+<div class="paragraph">
+Switches between punching and kicking when the key is released.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60682"></span>
+<div class="comments">
+<div class="paragraph">
+The key is pressed, so just remember this. The flags are kept, as <a href="58457.html">ReadControls</a> still needs them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SwitchAttack</td>
+<td class="address-2"><span id="60682"></span>60682</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the flags on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60683"></span>60683</td>
+<td class="instruction">LD HL,60790</td>
+<td class="comment-1" rowspan="2">Set the flag in *<a href="60774.html#60790">Fight_Flags</a> which shows that the switch key is held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60686"></span>60686</td>
+<td class="instruction">SET 7,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60688"></span>60688</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the flags from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60689"></span>60689</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60690"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="58457.html">ReadControls</a>.
+</div>
+<div class="paragraph">
+The key isn't pressed, so switch if it has just been released.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SwitchAttack_Released</td>
+<td class="address-2"><span id="60690"></span>60690</td>
+<td class="instruction">LD HL,60790</td>
+<td class="comment-1" rowspan="3">Return if the switch key wasn't being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60693"></span>60693</td>
+<td class="instruction">BIT 7,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60695"></span>60695</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60696"></span>60696</td>
+<td class="instruction">RES 7,(HL)</td>
+<td class="comment-1" rowspan="1">Clear the flag, as it has been released.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60698"></span>60698</td>
+<td class="instruction">LD A,(60792)</td>
+<td class="comment-1" rowspan="3">Flip *<a href="60774.html#60792">Attack_Type</a> between punching and kicking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60701"></span>60701</td>
+<td class="instruction">XOR %11111111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60703"></span>60703</td>
+<td class="instruction">LD (60792),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60706"></span>60706</td>
+<td class="instruction">JR NZ,<a href="60682.html#60713">ShowKickIndicator</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="60682.html#60713">ShowKickIndicator</a> if this is now set to kick.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60708"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="29999.html">PrintStatusPanel</a>.
+</div>
+<div class="paragraph">
+Show the punch indicator.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShowPunchIndicator</td>
+<td class="address-2"><span id="60708"></span>60708</td>
+<td class="instruction">LD HL,31632</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="31632.html">Graphics_AttackIndicator</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60711"></span>60711</td>
+<td class="instruction">JR <a href="60682.html#60716">ShowIndicator</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="60682.html#60716">ShowIndicator</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60713"></span>
+<div class="comments">
+<div class="paragraph">
+Show the kick indicator instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShowKickIndicator</td>
+<td class="address-2"><span id="60713"></span>60713</td>
+<td class="instruction">LD HL,31664</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="31632.html#31664">Graphics_AttackIndicator_Kick</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60716"></span>
+<div class="comments">
+<div class="paragraph">
+Use these graphics as the UDGs, so that the indicator can be printed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShowIndicator</td>
+<td class="address-2"><span id="60716"></span>60716</td>
+<td class="instruction">LD (23675),HL</td>
+<td class="comment-1" rowspan="1">Write the address to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23675.html">UDG</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60719"></span>60719</td>
+<td class="instruction">LD A,22</td>
+<td class="comment-1" rowspan="6">Set the print position to row 2, column 14 using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60721"></span>60721</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60722"></span>60722</td>
+<td class="instruction">LD A,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60724"></span>60724</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60725"></span>60725</td>
+<td class="instruction">LD A,14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60727"></span>60727</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60728"></span>60728</td>
+<td class="instruction">LD A,144</td>
+<td class="comment-1" rowspan="1">Start with the first UDG.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60730"></span>60730</td>
+<td class="instruction">LD B,4</td>
+<td class="comment-1" rowspan="1">Set a counter for the four UDGs.</td>
+</tr>
+<tr>
+<td class="asm-label">ShowIndicator_Loop</td>
+<td class="address-2"><span id="60732"></span>60732</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="3">Print this UDG using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>, keeping a copy of it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60733"></span>60733</td>
+<td class="instruction">RST 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60734"></span>60734</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60735"></span>60735</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Move on to the next UDG.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60736"></span>60736</td>
+<td class="instruction">DJNZ <a href="60682.html#60732">ShowIndicator_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="60682.html#60732">ShowIndicator_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60738"></span>60738</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/bank7/61845.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="60580.html">60580</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#60682">Map</a></td>
+<td class="next">
+Next: <a href="60739.html">60739</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../asm/ED0A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>
