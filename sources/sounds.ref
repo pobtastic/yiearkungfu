@@ -1,0 +1,32 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:stage-start:Stage Start]
+The jingle at #R$7274, which is played before a fight begins.
+
+#AUDIO0(stage-start.wav)(#INCLUDE(StageStart))
+
+[Audio:stage-won:Stage Won]
+The jingle at #R$72AD, which is played when the opponent has been beaten.
+
+#AUDIO0(stage-won.wav)(#INCLUDE(StageWon))
+
+[Audio:life-lost:Life Lost]
+The jingle at #R$72E6, which is played when the player has been beaten.
+
+#AUDIO0(life-lost.wav)(#INCLUDE(LifeLost))
+
+[Audio:attack:Attack]
+Played by #R$F3C2 when the player or the opponent attacks.
+
+#AUDIO0(attack.wav)(#INCLUDE(Attack))
+
+[Audio:hit:Hit]
+Played by #R$F3CA when an attack lands.
+
+#AUDIO0(hit.wav)(#INCLUDE(Hit))
+
+[Audio:jump:Jump]
+Played by #R$F3D2 when the player or Blues jumps. Other opponents use it for
+their special attacks, which are #R$F0D4, #R$F139, #R$F241 and #R$F25D.
+
+#AUDIO0(jump.wav)(#INCLUDE(Jump))

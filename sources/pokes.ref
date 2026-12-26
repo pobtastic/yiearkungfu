@@ -1,0 +1,139 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Poke:Lives]
+<code>
+  <div>POKE #R$732A(#N$732B),<em>nn</em></div>
+</code>
+
+This alters the default value for the player's starting lives:
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$732A(#N$732A)</td>
+      <td class="instruction">LD #REGa,#N$05</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$732C(#N$732C)</td>
+      <td class="instruction">LD (#R$F303(#N$F303)),#REGa</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:Infinite Lives]
+<code>
+  <div>POKE #R$7393,#N$B7</div>
+  <div>POKE #R$739B,#N$B7</div>
+</code>
+
+The first POKE is for player one, and the second is for player two.
+
+This changes the line which otherwise would decrease the player's lives:
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$7393(#N$7393)</td>
+      <td class="instruction">DEC #REGa</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$7394(#N$7394)</td>
+      <td class="instruction">JR NZ,#R$73BF(#N$73BF)</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$739B(#N$739B)</td>
+      <td class="instruction">DEC #REGa</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$739C(#N$739C)</td>
+      <td class="instruction">JR NZ,#R$73C4(#N$73C4)</td>
+    </tr>
+  </tbody>
+</table>
+
+To do a logical OR instead (so lives are never decreased):
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$7393(#N$7393)</td>
+      <td class="instruction">OR #REGa</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$739B(#N$739B)</td>
+      <td class="instruction">OR #REGa</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:Infinite Energy]
+<code>
+  <div>POKE #R$F02A(#N$F02A),#N$00</div>
+</code>
+
+[Poke:Strength]
+<code>
+  <div>POKE #R$7515(#N$7516),<em>nn</em></div>
+</code>
+
+This alters the default value for the player's starting strength:
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$7515(#N$7515)</td>
+      <td class="instruction">LD #REGa,#N$08</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$7517(#N$7517)</td>
+      <td class="instruction">LD (#R$EDC3(#N$EDC3)),#REGa</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:One Hit Kills]
+<code>
+  <div>POKE #R$F015(#N$F015),#N$AF</div>
+</code>
+
+[Poke:infinite_lives_alt:Infinite Lives (alt)]
+<code>
+  <div>POKE #R$73BF(#N$73C1),#N$00</div>
+  <div>POKE #R$73C4(#N$73C6),#N$00</div>
+</code>
+
+The first POKE is for player one, and the second is for player two.
+
+[Poke:infinite_energy_128k:Infinite Energy (128K)]
+<code>
+  <div>POKE #YAKFOTHER$ABAA#$AC5B(#N$AC5B),#N$00</div>
+</code>
+
+This is only for the 128K version of the game. It removes the instruction which
+decreases the player's energy.
+
+[Poke:infinite_lives_128k:Infinite Lives (128K)]
+<code>
+  <div>POKE #YAKFOTHER$ABAA#$AC8A(#N$AC8A),#N$B6</div>
+</code>
+
+This is only for the 128K version of the game. It changes the instruction which
+decreases the player's lives to a logical OR, so they never go down.
+
+[Poke:don't_add_extra_lives_128k:Don't Add Extra Lives (128K)]
+<code>
+  <div>POKE #YAKFOTHER$AD95#$AEBC(#N$AEBC),#N$00</div>
+  <div>POKE #YAKFOTHER$C1D9@bank0#$C3BD(#N$C3BD),#N$00</div>
+</code>
+
+This is only for the 128K version of the game. It removes both of the
+instructions which add an extra life. The second address is in paged memory.
+
+[Poke:fix_crash_between_levels_128k_on_+3:Fix Crash Between Levels (128K on +3)]
+<code>
+  <div>POKE #YAKFOTHER$A91C#$A937(#N$A938),#N$BE</div>
+  <div>POKE #YAKFOTHER$A91C#$A93B(#N$A93C),#N$5E</div>
+  <div>POKE #YAKFOTHER$BE63(#N$BEFF),#N$01</div>
+  <div>POKE #YAKFOTHER$BE63(#N$BF00),#N$BF</div>
+  <div>POKE #YAKFOTHER$BE63(#N$BF01),#N$FB</div>
+  <div>POKE #YAKFOTHER$BE63(#N$BF02),#N$C9</div>
+</code>
+
+This is only for the 128K version of the game. It switches to interrupt mode 2
+between levels, with a routine at #N$BF01 which just returns.

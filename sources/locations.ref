@@ -1,0 +1,27 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Location:waterfall:Waterfall]
+The backdrop for the first four opponents, which is stored at #R$5D00.
+Opponents:
+#LIST
+{ #LINK(Graphics#buchu)(Buchu) }
+{ #LINK(Graphics#star)(Star) }
+{ #LINK(Graphics#nuncha)(Nuncha) }
+{ #LINK(Graphics#pole)(Pole) }
+LIST#
+
+#PUSHS #POKES$4000,$00,$1800#SIM(start=$6AB3,stop=$6ABE)#SIM(start=$7461,stop=$748B,sp=$6B00)#SCR$02(waterfall)#POPS
+
+[Location:temple:Temple]
+The backdrop for the last five opponents. It's made from the tile map at
+#R$6B00 and the tiles at #R$6D60.
+Opponents:
+#LIST
+{ #LINK(Graphics#club)(Club) }
+{ #LINK(Graphics#fan)(Fan) }
+{ #LINK(Graphics#sword)(Sword) }
+{ #LINK(Graphics#tonfun)(Tonfun) }
+{ #LINK(Graphics#oolong)(Blues) }
+LIST#
+
+#PUSHS #POKES$4000,$00,$1800#SIM(start=$6AB3,stop=$6ABE)#SIM(start=$7477,stop=$748B,sp=$6B00)#SCR$02(temple)#POPS
