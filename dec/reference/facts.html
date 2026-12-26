@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung-Fu: Trivia</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung-Fu: Trivia. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung-Fu: Trivia" />
+<meta property="og:description" content="Yie Ar Kung-Fu: Trivia. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu/reference/facts.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/reference/facts.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung-Fu: Trivia",
+"name": "Yie Ar Kung-Fu: Trivia",
+"description": "Yie Ar Kung-Fu: Trivia. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung-Fu",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/reference/facts.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung-Fu"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Trivia"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu/reference/facts.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Facts">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Trivia</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#rewrite">Rewritten For The 128K</a></li>
+<li><a href="#loadingScreen">Loading Screen</a></li>
+<li><a href="#missingOpponents">The Missing Opponents</a></li>
+<li><a href="#fasterOpponents">Twice As Fast</a></li>
+<li><a href="#bluesGraphics">Blues Has No Graphics</a></li>
+<li><a href="#framesWhichArent">Frames Which Aren't Frames</a></li>
+<li><a href="#randomNumbers">Random Numbers From The ROM</a></li>
+<li><a href="#livesLimit">Too Many Lives To Show</a></li>
+<li><a href="#wipeMemory">Leave No Trace</a></li>
+</ul>
+<div><span id="rewrite"></span></div>
+<div class="box box-1">
+<div class="box-title">Rewritten For The 128K</div>
+<div class="paragraph">
+The 128K version isn't an upgrade of this one. It's a rewrite, by
+<a rel="noopener nofollow" href="https://scratchpadgames.net/PastGames.html">Brian Beuken</a>.
+</div>
+</div>
+<div><span id="loadingScreen"></span></div>
+<div class="box box-2">
+<div class="box-title">Loading Screen</div>
+<div class="paragraph">
+The loading screen is by F. David Thorpe.
+</div>
+</div>
+<div><span id="missingOpponents"></span></div>
+<div class="box box-1">
+<div class="box-title">The Missing Opponents</div>
+<div class="paragraph">
+There are nine opponents in this version, but the 128K version has eleven. The
+two which are missing here are Feedle and Chain.
+</div>
+</div>
+<div><span id="fasterOpponents"></span></div>
+<div class="box box-2">
+<div class="box-title">Twice As Fast</div>
+<div class="paragraph">
+From stage 10 onwards, the opponents act twice as fast. <a href="../asm/29720.html">PrepareStage</a> halves how
+long their attacks last, and how long they wait between decisions.
+</div>
+</div>
+<div><span id="bluesGraphics"></span></div>
+<div class="box box-1">
+<div class="box-title">Blues Has No Graphics</div>
+<div class="paragraph">
+The last opponent, Blues, is the only one without any graphics. The game uses
+the same frames as <a href="../graphics/graphics.html#oolong">Oolong</a>, and even the same entry at
+<a href="../asm/30510.html">Table_Fighters</a>.
+</div>
+</div>
+<div><span id="framesWhichArent"></span></div>
+<div class="box box-2">
+<div class="box-title">Frames Which Aren't Frames</div>
+<div class="paragraph">
+Some of the opponents have fewer than eight frames, but the gaps in their lists
+aren't empty. Three of them point to things which aren't graphics at all:
+<ul class="">
+<li>Frame 6 for Star is <a href="../asm/44354.html">the table of messages</a>.</li>
+<li>Frame 6 for Nuncha is <a href="../asm/47018.html">the title screen code</a>.</li>
+<li>Frame 7 for Nuncha is in the middle of <a href="../asm/47350.html">the opponents table</a>.</li>
+</ul>
+</div>
+<div class="paragraph">
+The game never draws any of these. The messages and the code both sit in between
+the graphics for the opponents. The 128K version still has leftover copies of
+the <a href="/yiearkungfu128k/dec/bank3/53388.html">messages</a> and the <a href="/yiearkungfu128k/dec/bank3/56052.html">code</a>.
+</div>
+</div>
+<div><span id="randomNumbers"></span></div>
+<div class="box box-1">
+<div class="box-title">Random Numbers From The ROM</div>
+<div class="paragraph">
+The opponents choose what to do at random. The code at <a href="../asm/58252.html">58277</a> mixes
+the refresh register, which changes all of the time, with the next byte from the
+Spectrum's ROM. It works its way through the whole ROM, and then starts again.
+</div>
+</div>
+<div><span id="livesLimit"></span></div>
+<div class="box box-2">
+<div class="box-title">Too Many Lives To Show</div>
+<div class="paragraph">
+There's an extra life for every 20,000 points. The game can count up to 255
+lives, and <a href="../asm/62241.html">AwardExtraLife</a> makes sure that one more doesn't take them back to zero.
+There's only room to show eight, and the life being used isn't one of them.
+</div>
+</div>
+<div><span id="wipeMemory"></span></div>
+<div class="box box-1">
+<div class="box-title">Leave No Trace</div>
+<div class="paragraph">
+If the game fails to load then <a href="../asm/64512.html">WipeMemory</a> clears the memory, so that there is
+nothing left to look at. The loop has no end. It keeps going until it wipes
+itself out.
+</div>
+<div class="paragraph">
+If the game does load, the loading code doesn't last long either. The copy of
+the backdrop at <a href="../asm/62464.html">BackdropCopy</a> is written over the top of it.
+</div>
+</div>
+<footer>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
+<div><a href="../../reference/facts.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>
