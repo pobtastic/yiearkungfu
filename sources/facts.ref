@@ -1,0 +1,52 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Fact:rewrite:Rewritten For The 128K]
+The 128K version isn't an upgrade of this one. It's a rewrite, by
+<a rel="noopener nofollow" href="https://scratchpadgames.net/PastGames.html">Brian Beuken</a>.
+
+[Fact:loadingScreen:Loading Screen]
+The loading screen is by F. David Thorpe.
+
+[Fact:missingOpponents:The Missing Opponents]
+There are nine opponents in this version, but the 128K version has eleven. The
+two which are missing here are Feedle and Chain.
+
+[Fact:fasterOpponents:Twice As Fast]
+From stage #N$0A onwards, the opponents act twice as fast. #R$7418 halves how
+long their attacks last, and how long they wait between decisions.
+
+[Fact:bluesGraphics:Blues Has No Graphics]
+The last opponent, Blues, is the only one without any graphics. The game uses
+the same frames as #LINK(Graphics#oolong)(Oolong), and even the same entry at
+#R$772E.
+
+[Fact:framesWhichArent:Frames Which Aren't Frames]
+Some of the opponents have fewer than eight frames, but the gaps in their lists
+aren't empty. Three of them point to things which aren't graphics at all:
+#LIST
+{ Frame #N$06 for Star is #R$AD42(the table of messages). }
+{ Frame #N$06 for Nuncha is #R$B7AA(the title screen code). }
+{ Frame #N$07 for Nuncha is in the middle of #R$B8F6(the opponents table). }
+LIST#
+
+The game never draws any of these. The messages and the code both sit in between
+the graphics for the opponents. The 128K version still has leftover copies of
+the #YAKFOTHER$D08C@bank3(messages) and the #YAKFOTHER$DAF4@bank3(code).
+
+[Fact:randomNumbers:Random Numbers From The ROM]
+The opponents choose what to do at random. The code at #R$E38C(#N$E3A5) mixes
+the refresh register, which changes all of the time, with the next byte from the
+Spectrum's ROM. It works its way through the whole ROM, and then starts again.
+
+[Fact:livesLimit:Too Many Lives To Show]
+There's an extra life for every 20,000 points. The game can count up to #N$FF
+lives, and #R$F321 makes sure that one more doesn't take them back to zero.
+There's only room to show eight, and the life being used isn't one of them.
+
+[Fact:wipeMemory:Leave No Trace]
+If the game fails to load then #R$FC00 clears the memory, so that there is
+nothing left to look at. The loop has no end. It keeps going until it wipes
+itself out.
+
+If the game does load, the loading code doesn't last long either. The copy of
+the backdrop at #R$F400 is written over the top of it.
