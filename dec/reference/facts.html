@@ -90,6 +90,7 @@
 <li><a href="#bluesGraphics">Blues Has No Graphics</a></li>
 <li><a href="#framesWhichArent">Frames Which Aren't Frames</a></li>
 <li><a href="#randomNumbers">Random Numbers From The ROM</a></li>
+<li><a href="#extraLives">Extra Lives From The Last Game</a></li>
 <li><a href="#livesLimit">Too Many Lives To Show</a></li>
 <li><a href="#wipeMemory">Leave No Trace</a></li>
 </ul>
@@ -160,17 +161,31 @@ the refresh register, which changes all of the time, with the next byte from the
 Spectrum's ROM. It works its way through the whole ROM, and then starts again.
 </div>
 </div>
-<div><span id="livesLimit"></span></div>
+<div><span id="extraLives"></span></div>
 <div class="box box-2">
+<div class="box-title">Extra Lives From The Last Game</div>
+<div class="paragraph">
+There's an extra life for every 20,000 points, but this only works properly in
+the first game after loading. <a href="../asm/62241.html">AwardExtraLife</a> remembers which digit of the score to look
+for next, and nothing resets this when a new game starts.
+</div>
+<div class="paragraph">
+If the last extra life of a game came at 40,000 points, then the first one in
+the next game doesn't come until 60,000. If it came at 80,000 points, then the
+next game gives an extra life as soon as the player lands a hit.
+</div>
+</div>
+<div><span id="livesLimit"></span></div>
+<div class="box box-1">
 <div class="box-title">Too Many Lives To Show</div>
 <div class="paragraph">
-There's an extra life for every 20,000 points. The game can count up to 255
-lives, and <a href="../asm/62241.html">AwardExtraLife</a> makes sure that one more doesn't take them back to zero.
-There's only room to show eight, and the life being used isn't one of them.
+The game can count up to 255 lives, and <a href="../asm/62241.html">AwardExtraLife</a> makes sure that one more
+doesn't take them back to zero. There's only room to show eight, and the life
+being used isn't one of them.
 </div>
 </div>
 <div><span id="wipeMemory"></span></div>
-<div class="box box-1">
+<div class="box box-2">
 <div class="box-title">Leave No Trace</div>
 <div class="paragraph">
 If the game fails to load then <a href="../asm/64512.html">WipeMemory</a> clears the memory, so that there is
@@ -183,8 +198,8 @@ the backdrop at <a href="../asm/62464.html">BackdropCopy</a> is written over the
 </div>
 </div>
 <footer>
-<div class="release">Yie Ar Kung-Fu RAM disassembly 20261225</div>
-<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Yie Ar Kung-Fu RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1985 Imagine Software, Konami<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu/">Source code</a>.</div>
 <div><a href="../../reference/facts.html">Switch to hexadecimal</a>.</div>
