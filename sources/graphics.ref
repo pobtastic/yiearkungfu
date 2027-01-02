@@ -1,32 +1,32 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Graphics:oolong:Oolong]
 The player, who has 22 frames at #R$8000. Blues, the last opponent, uses the
 same frames.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($8008-$814C-$01-$50){,,$50,$4A}(oolong-1*)
-| #UDGARRAY5,$47,,$0A($817D-$82C1-$01-$50){,,$50,$4A}(oolong-2*)
-| #UDGARRAY5,$47,,$0A($82F2-$8396-$01-$50){,,$50,$2C}(oolong-3)
-| #UDGARRAY5,$47,,$0A($83D1-$8475-$01-$50){,,$50,$2A}(oolong-4)
-| #UDGARRAY5,$47,,$0A($84A6-$859A-$01-$50){,,$50,$34}(oolong-5)
-| #UDGARRAY5,$47,,$0A($85AD-$86A1-$01-$50){,,$50,$34}(oolong-6) }
-{ #UDGARRAY5,$47,,$0A($86B4-$87A8-$01-$50){,,$50,$3E}(oolong-7)
-| #UDGARRAY5,$47,,$0A($87ED-$8931-$01-$50){,,$50,$50}(oolong-8)
-| #UDGARRAY5,$47,,$0A($8980-$8A74-$01-$50){,,$50,$40}(oolong-9)
-| #UDGARRAY5,$47,,$0A($8AC3-$8C07-$01-$50){,,$50,$4A}(oolong-10)
-| #UDGARRAY5,$47,,$0A($8C38-$8D2C-$01-$50){,,$50,$3E}(oolong-11)
-| #UDGARRAY5,$47,,$0A($8D71-$8EB5-$01-$50){,,$50,$44}(oolong-12) }
-{ #UDGARRAY5,$47,,$0A($8EC8-$8FBC-$01-$50){,,$50,$3A}(oolong-13)
-| #UDGARRAY5,$47,,$0A($8FED-$9131-$01-$50){,,$50,$4C}(oolong-14)
-| #UDGARRAY5,$47,,$0A($916C-$9260-$01-$50){,,$50,$3E}(oolong-15)
-| #UDGARRAY5,$47,,$0A($92A5-$93E9-$01-$50){,,$50,$46}(oolong-16)
-| #UDGARRAY5,$47,,$0A($9406-$954A-$01-$50){,,$50,$4C}(oolong-17)
-| #UDGARRAY5,$47,,$0A($9585-$96C9-$01-$50){,,$50,$50}(oolong-18) }
-{ #UDGARRAY5,$47,,$0A($9718-$985C-$01-$50){,,$50,$4A}(oolong-19)
-| #UDGARRAY5,$47,,$0A($988D-$9981-$01-$50){,,$50,$40}(oolong-20)
-| #UDGARRAY6,$47,,$0C($99D1-$9B56-$01-$60){,,$60,$4A}(oolong-21)
-| #UDGARRAY5,$47,,$0A($9B8F-$9C83-$01-$50){,,$50,$3C}(oolong-22) }
+{ #UDGARRAY$05,$47,,$0A($8008-$814C-$01-$50){,,$50,$4A}(oolong-1*)
+| #UDGARRAY$05,$47,,$0A($817D-$82C1-$01-$50){,,$50,$4A}(oolong-2*)
+| #UDGARRAY$05,$47,,$0A($82F2-$8396-$01-$50){,,$50,$2C}(oolong-3)
+| #UDGARRAY$05,$47,,$0A($83D1-$8475-$01-$50){,,$50,$2A}(oolong-4)
+| #UDGARRAY$05,$47,,$0A($84A6-$859A-$01-$50){,,$50,$34}(oolong-5)
+| #UDGARRAY$05,$47,,$0A($85AD-$86A1-$01-$50){,,$50,$34}(oolong-6) }
+{ #UDGARRAY$05,$47,,$0A($86B4-$87A8-$01-$50){,,$50,$3E}(oolong-7)
+| #UDGARRAY$05,$47,,$0A($87ED-$8931-$01-$50){,,$50,$50}(oolong-8)
+| #UDGARRAY$05,$47,,$0A($8980-$8A74-$01-$50){,,$50,$40}(oolong-9)
+| #UDGARRAY$05,$47,,$0A($8AC3-$8C07-$01-$50){,,$50,$4A}(oolong-10)
+| #UDGARRAY$05,$47,,$0A($8C38-$8D2C-$01-$50){,,$50,$3E}(oolong-11)
+| #UDGARRAY$05,$47,,$0A($8D71-$8EB5-$01-$50){,,$50,$44}(oolong-12) }
+{ #UDGARRAY$05,$47,,$0A($8EC8-$8FBC-$01-$50){,,$50,$3A}(oolong-13)
+| #UDGARRAY$05,$47,,$0A($8FED-$9131-$01-$50){,,$50,$4C}(oolong-14)
+| #UDGARRAY$05,$47,,$0A($916C-$9260-$01-$50){,,$50,$3E}(oolong-15)
+| #UDGARRAY$05,$47,,$0A($92A5-$93E9-$01-$50){,,$50,$46}(oolong-16)
+| #UDGARRAY$05,$47,,$0A($9406-$954A-$01-$50){,,$50,$4C}(oolong-17)
+| #UDGARRAY$05,$47,,$0A($9585-$96C9-$01-$50){,,$50,$50}(oolong-18) }
+{ #UDGARRAY$05,$47,,$0A($9718-$985C-$01-$50){,,$50,$4A}(oolong-19)
+| #UDGARRAY$05,$47,,$0A($988D-$9981-$01-$50){,,$50,$40}(oolong-20)
+| #UDGARRAY$06,$47,,$0C($99D1-$9B56-$01-$60){,,$60,$4A}(oolong-21)
+| #UDGARRAY$05,$47,,$0A($9B8F-$9C83-$01-$50){,,$50,$3C}(oolong-22) }
 UDGTABLE#
 
 Walking:
@@ -39,12 +39,12 @@ UDGTABLE#
 The six frames at #R$9CB6.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($9CBE-$9E52-$01-$50){,,$50,$5E}(buchu-1*)
-| #UDGARRAY5,$47,,$0A($9E97-$A02B-$01-$50){,,$50,$5E}(buchu-2*)
-| #UDGARRAY5,$47,,$0A($A070-$A114-$01-$50){,,$50,$2E}(buchu-3)
-| #UDGARRAY5,$47,,$0A($A159-$A2ED-$01-$50){,,$50,$5E}(buchu-4)
-| #UDGARRAY5,$47,,$0A($A332-$A426-$01-$50){,,$50,$40}(buchu-5)
-| #UDGARRAY6,$47,,$0C($A476-$A53B-$01-$60){,,$60,$28}(buchu-6) }
+{ #UDGARRAY$05,$47,,$0A($9CBE-$9E52-$01-$50){,,$50,$5E}(buchu-1*)
+| #UDGARRAY$05,$47,,$0A($9E97-$A02B-$01-$50){,,$50,$5E}(buchu-2*)
+| #UDGARRAY$05,$47,,$0A($A070-$A114-$01-$50){,,$50,$2E}(buchu-3)
+| #UDGARRAY$05,$47,,$0A($A159-$A2ED-$01-$50){,,$50,$5E}(buchu-4)
+| #UDGARRAY$05,$47,,$0A($A332-$A426-$01-$50){,,$50,$40}(buchu-5)
+| #UDGARRAY$06,$47,,$0C($A476-$A53B-$01-$60){,,$60,$28}(buchu-6) }
 UDGTABLE#
 
 Walking:
@@ -57,13 +57,13 @@ UDGTABLE#
 The first six frames are at #R$A560, and the last one is at #R$AE8F.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($A568-$A6AC-$01-$50){,,$50,$4A}(star-1*)
-| #UDGARRAY5,$47,,$0A($A6DD-$A821-$01-$50){,,$50,$4A}(star-2*)
-| #UDGARRAY5,$47,,$0A($A852-$A8F6-$01-$50){,,$50,$22}(star-3)
-| #UDGARRAY5,$47,,$0A($A8FF-$AA43-$01-$50){,,$50,$4A}(star-4)
-| #UDGARRAY5,$47,,$0A($AA74-$ABB8-$01-$50){,,$50,$46}(star-5)
-| #UDGARRAY5,$47,,$0A($ABD5-$AD19-$01-$50){,,$50,$4A}(star-6) }
-{ #UDGARRAY5,$47,,$0A($AE97-$AF8B-$01-$50){,,$50,$3A}(star-8) }
+{ #UDGARRAY$05,$47,,$0A($A568-$A6AC-$01-$50){,,$50,$4A}(star-1*)
+| #UDGARRAY$05,$47,,$0A($A6DD-$A821-$01-$50){,,$50,$4A}(star-2*)
+| #UDGARRAY$05,$47,,$0A($A852-$A8F6-$01-$50){,,$50,$22}(star-3)
+| #UDGARRAY$05,$47,,$0A($A8FF-$AA43-$01-$50){,,$50,$4A}(star-4)
+| #UDGARRAY$05,$47,,$0A($AA74-$ABB8-$01-$50){,,$50,$46}(star-5)
+| #UDGARRAY$05,$47,,$0A($ABD5-$AD19-$01-$50){,,$50,$4A}(star-6) }
+{ #UDGARRAY$05,$47,,$0A($AE97-$AF8B-$01-$50){,,$50,$3A}(star-8) }
 UDGTABLE#
 
 Walking:
@@ -76,12 +76,12 @@ UDGTABLE#
 The six frames at #R$AFB4.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($AFBC-$B100-$01-$50){,,$50,$4C}(nuncha-1*)
-| #UDGARRAY5,$47,,$0A($B13B-$B27F-$01-$50){,,$50,$4C}(nuncha-2*)
-| #UDGARRAY5,$47,,$0A($B2BA-$B35E-$01-$50){,,$50,$2C}(nuncha-3)
-| #UDGARRAY6,$47,,$0C($B39A-$B51F-$01-$60){,,$60,$46}(nuncha-4)
-| #UDGARRAY5,$47,,$0A($B540-$B634-$01-$50){,,$50,$38}(nuncha-5)
-| #UDGARRAY5,$47,,$0A($B65B-$B79F-$01-$50){,,$50,$44}(nuncha-6) }
+{ #UDGARRAY$05,$47,,$0A($AFBC-$B100-$01-$50){,,$50,$4C}(nuncha-1*)
+| #UDGARRAY$05,$47,,$0A($B13B-$B27F-$01-$50){,,$50,$4C}(nuncha-2*)
+| #UDGARRAY$05,$47,,$0A($B2BA-$B35E-$01-$50){,,$50,$2C}(nuncha-3)
+| #UDGARRAY$06,$47,,$0C($B39A-$B51F-$01-$60){,,$60,$46}(nuncha-4)
+| #UDGARRAY$05,$47,,$0A($B540-$B634-$01-$50){,,$50,$38}(nuncha-5)
+| #UDGARRAY$05,$47,,$0A($B65B-$B79F-$01-$50){,,$50,$44}(nuncha-6) }
 UDGTABLE#
 
 Walking:
@@ -94,12 +94,12 @@ UDGTABLE#
 The six frames at #R$BA80.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($BA88-$BBCC-$01-$50){,,$50,$4A}(pole-1*)
-| #UDGARRAY5,$47,,$0A($BBFD-$BD41-$01-$50){,,$50,$4A}(pole-2*)
-| #UDGARRAY5,$47,,$0A($BD72-$BE16-$01-$50){,,$50,$2A}(pole-3)
-| #UDGARRAY5,$47,,$0A($BE47-$BF8B-$01-$50){,,$50,$4A}(pole-4)
-| #UDGARRAY6,$47,,$0C($BFBD-$C0E2-$01-$60){,,$60,$3E}(pole-5)
-| #UDGARRAY6,$47,,$0C($C134-$C2B9-$01-$60){,,$60,$4A}(pole-6) }
+{ #UDGARRAY$05,$47,,$0A($BA88-$BBCC-$01-$50){,,$50,$4A}(pole-1*)
+| #UDGARRAY$05,$47,,$0A($BBFD-$BD41-$01-$50){,,$50,$4A}(pole-2*)
+| #UDGARRAY$05,$47,,$0A($BD72-$BE16-$01-$50){,,$50,$2A}(pole-3)
+| #UDGARRAY$05,$47,,$0A($BE47-$BF8B-$01-$50){,,$50,$4A}(pole-4)
+| #UDGARRAY$06,$47,,$0C($BFBD-$C0E2-$01-$60){,,$60,$3E}(pole-5)
+| #UDGARRAY$06,$47,,$0C($C134-$C2B9-$01-$60){,,$60,$4A}(pole-6) }
 UDGTABLE#
 
 Walking:
@@ -112,12 +112,12 @@ UDGTABLE#
 The six frames at #R$C2EA.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($C2F2-$C436-$01-$50){,,$50,$4A}(club-1*)
-| #UDGARRAY5,$47,,$0A($C467-$C5AB-$01-$50){,,$50,$4A}(club-2*)
-| #UDGARRAY5,$47,,$0A($C5DC-$C680-$01-$50){,,$50,$2C}(club-3)
-| #UDGARRAY6,$47,,$0C($C6BC-$C7E1-$01-$60){,,$60,$40}(club-4)
-| #UDGARRAY5,$47,,$0A($C83E-$C932-$01-$50){,,$50,$40}(club-5)
-| #UDGARRAY5,$47,,$0A($C981-$CA75-$01-$50){,,$50,$3A}(club-6) }
+{ #UDGARRAY$05,$47,,$0A($C2F2-$C436-$01-$50){,,$50,$4A}(club-1*)
+| #UDGARRAY$05,$47,,$0A($C467-$C5AB-$01-$50){,,$50,$4A}(club-2*)
+| #UDGARRAY$05,$47,,$0A($C5DC-$C680-$01-$50){,,$50,$2C}(club-3)
+| #UDGARRAY$06,$47,,$0C($C6BC-$C7E1-$01-$60){,,$60,$40}(club-4)
+| #UDGARRAY$05,$47,,$0A($C83E-$C932-$01-$50){,,$50,$40}(club-5)
+| #UDGARRAY$05,$47,,$0A($C981-$CA75-$01-$50){,,$50,$3A}(club-6) }
 UDGTABLE#
 
 Walking:
@@ -130,12 +130,12 @@ UDGTABLE#
 The six frames at #R$CA9E.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($CAA6-$CBEA-$01-$50){,,$50,$4A}(fan-1*)
-| #UDGARRAY5,$47,,$0A($CC1B-$CD5F-$01-$50){,,$50,$4A}(fan-2*)
-| #UDGARRAY5,$47,,$0A($CD90-$CDE4-$01-$50){,,$50,$20}(fan-3)
-| #UDGARRAY5,$47,,$0A($CE33-$CF77-$01-$50){,,$50,$4A}(fan-4)
-| #UDGARRAY5,$47,,$0A($CFA8-$D0EC-$01-$50){,,$50,$4A}(fan-5)
-| #UDGARRAY5,$47,,$0A($D11D-$D261-$01-$50){,,$50,$4A}(fan-6) }
+{ #UDGARRAY$05,$47,,$0A($CAA6-$CBEA-$01-$50){,,$50,$4A}(fan-1*)
+| #UDGARRAY$05,$47,,$0A($CC1B-$CD5F-$01-$50){,,$50,$4A}(fan-2*)
+| #UDGARRAY$05,$47,,$0A($CD90-$CDE4-$01-$50){,,$50,$20}(fan-3)
+| #UDGARRAY$05,$47,,$0A($CE33-$CF77-$01-$50){,,$50,$4A}(fan-4)
+| #UDGARRAY$05,$47,,$0A($CFA8-$D0EC-$01-$50){,,$50,$4A}(fan-5)
+| #UDGARRAY$05,$47,,$0A($D11D-$D261-$01-$50){,,$50,$4A}(fan-6) }
 UDGTABLE#
 
 Walking:
@@ -148,12 +148,12 @@ UDGTABLE#
 The six frames at #R$D28A.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($D292-$D3D6-$01-$50){,,$50,$4C}(sword-1*)
-| #UDGARRAY5,$47,,$0A($D411-$D555-$01-$50){,,$50,$4C}(sword-2*)
-| #UDGARRAY5,$47,,$0A($D590-$D634-$01-$50){,,$50,$2A}(sword-3)
-| #UDGARRAY6,$47,,$0C($D666-$D7EB-$01-$60){,,$60,$46}(sword-4)
-| #UDGARRAY6,$47,,$0C($D80D-$D932-$01-$60){,,$60,$40}(sword-5)
-| #UDGARRAY6,$47,,$0C($D990-$DAB5-$01-$60){,,$60,$3E}(sword-6) }
+{ #UDGARRAY$05,$47,,$0A($D292-$D3D6-$01-$50){,,$50,$4C}(sword-1*)
+| #UDGARRAY$05,$47,,$0A($D411-$D555-$01-$50){,,$50,$4C}(sword-2*)
+| #UDGARRAY$05,$47,,$0A($D590-$D634-$01-$50){,,$50,$2A}(sword-3)
+| #UDGARRAY$06,$47,,$0C($D666-$D7EB-$01-$60){,,$60,$46}(sword-4)
+| #UDGARRAY$06,$47,,$0C($D80D-$D932-$01-$60){,,$60,$40}(sword-5)
+| #UDGARRAY$06,$47,,$0C($D990-$DAB5-$01-$60){,,$60,$3E}(sword-6) }
 UDGTABLE#
 
 Walking:
@@ -166,12 +166,12 @@ UDGTABLE#
 The six frames at #R$DAFE.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$0A($DB06-$DC4A-$01-$50){,,$50,$4E}(tonfun-1*)
-| #UDGARRAY5,$47,,$0A($DC8F-$DDD3-$01-$50){,,$50,$4E}(tonfun-2*)
-| #UDGARRAY5,$47,,$0A($DE18-$DEBC-$01-$50){,,$50,$2A}(tonfun-3)
-| #UDGARRAY5,$47,,$0A($DEED-$E031-$01-$50){,,$50,$4E}(tonfun-4)
-| #UDGARRAY6,$47,,$0C($E077-$E1FC-$01-$60){,,$60,$44}(tonfun-5)
-| #UDGARRAY6,$47,,$0C($E212-$E337-$01-$60){,,$60,$40}(tonfun-6) }
+{ #UDGARRAY$05,$47,,$0A($DB06-$DC4A-$01-$50){,,$50,$4E}(tonfun-1*)
+| #UDGARRAY$05,$47,,$0A($DC8F-$DDD3-$01-$50){,,$50,$4E}(tonfun-2*)
+| #UDGARRAY$05,$47,,$0A($DE18-$DEBC-$01-$50){,,$50,$2A}(tonfun-3)
+| #UDGARRAY$05,$47,,$0A($DEED-$E031-$01-$50){,,$50,$4E}(tonfun-4)
+| #UDGARRAY$06,$47,,$0C($E077-$E1FC-$01-$60){,,$60,$44}(tonfun-5)
+| #UDGARRAY$06,$47,,$0C($E212-$E337-$01-$60){,,$60,$40}(tonfun-6) }
 UDGTABLE#
 
 Walking:
@@ -204,6 +204,6 @@ UDGTABLE#
 Shown by #R$ED0A, for whether the hit key makes a punch or a kick.
 
 #UDGTABLE(default,centre,centre)
-{ #UDGARRAY4,$47,$04($7B90-$7BA8-$08)(punch)
-| #UDGARRAY4,$47,$04($7BB0-$7BC8-$08)(kick) }
+{ #UDGARRAY$04,$47,$04($7B90-$7BA8-$08)(punch)
+| #UDGARRAY$04,$47,$04($7BB0-$7BC8-$08)(kick) }
 UDGTABLE#

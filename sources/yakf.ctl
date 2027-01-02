@@ -1,25 +1,26 @@
-; Copyright Imagine Software 1985, Konami, 2026 ArcadeGeek LTD.
+; Copyright Imagine Software, Konami 1985, 2027 ArcadeGeek LTD.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g. Print_HighScore_Loop.
 
 > $4000 @org=$4000
 > $4000 @rom
 > $4000 @writer=:linking.YieArKungFuAsmWriter
 > $4000 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
-> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
-> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
 > $4000 @expand=#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
-> $4000 @expand=#DEF(#BOOT #PUSHS #SIM(start=$1219,stop=$128B,hl=$6AFF,sp=$6AFE)#SIM(start=$128E,stop=$12AC)#SIM(start=$FDAE,stop=$B7D7,execint=1))
+> $4000 @expand=#DEF(#BOOT #PUSHS #SIM(start=$1219,stop=$128B,hl=$6AFF,sp=$6AFE)#SIM(start=$128E,stop=$12AC)#SIM(start=$FDAE,stop=$B7D7,execint=$01))
 b $4000 Loading Screen
-D $4000 #UDGTABLE
-. { =h Yie Ar Kung-Fu Loading Screen. }
-. { #SCR$02(loading) }
-. UDGTABLE#
 @ $4000 label=Loading
+D $4000 Shown while the game is loading.
 E $4000 View the equivalent data in;
 . #LIST
 . { #YAKFOTHER$4000 }
 . { #YAKFTWO$4000 }
 . LIST#
+N $4000 #UDGTABLE
+. { =h Yie Ar Kung-Fu Loading Screen. }
+. { #SCR$02(loading) }
+. UDGTABLE#
   $4000,$1800,$20 Pixels.
   $5800,$0300,$20 Attributes.
 
@@ -426,7 +427,7 @@ N $73AE Player two is out of the game.
 N $73B7 Tell the player that their game is over. In a two player game, this
 . makes it clear which of them is out.
 N $73B7 #UDGTABLE
-. { #BOOT#SIM(start=$B816,stop=$752C,execint=1)#SIM(start=$73B7,stop=$7447,execint=1)#SCR$02(game-over)#POPS }
+. { #BOOT#SIM(start=$B816,stop=$752C,execint=$01)#SIM(start=$73B7,stop=$7447,execint=$01)#SCR$02(game-over)#POPS }
 . UDGTABLE#
 @ $73B7 label=Print_GameOver
   $73B7,$05 Print #R$AE3D using #R$B8F0.
@@ -489,8 +490,8 @@ E $7418 View the equivalent code in;
 . { #YAKFTWO$D1BA }
 . LIST#
 N $7418 #UDGTABLE
-. { #BOOT#SIM(start=$B816,stop=$7447,execint=1)#SCR$02(stage)#POPS }
-. { #BOOT#SIM(start=$B816,stop=$752C,execint=1)#SCR$02(fight)#POPS }
+. { #BOOT#SIM(start=$B816,stop=$7447,execint=$01)#SCR$02(stage)#POPS }
+. { #BOOT#SIM(start=$B816,stop=$752C,execint=$01)#SCR$02(fight)#POPS }
 . UDGTABLE#
   $7418,$03 Call #R$B9E1.
 N $741B Announce which stage this is.
@@ -514,6 +515,7 @@ N $743A Print the number of the current player, then pause for about two
   $743F,$06 Convert *#R$F2FF to an ASCII digit and print it using
 . #SKOOLKID$0010(PRINT_A_1).
   $7445,$02 Set a counter for #N$64 frames.
+N $7447 Wait here, so that there's time to read the message.
 @ $7447 label=PrintPlayer_Pause
   $7447,$01 Wait for the next frame.
   $7448,$02 Decrease the frame counter by one and loop back to #R$7447 until it
@@ -561,6 +563,7 @@ N $749A It's the turn of player two, so flash "2UP" instead.
 N $749D #REGhl points at the heading for the current player.
 @ $749D label=PrepareStage_FlashHeading
   $749D,$02 Set a counter for the three characters in the heading.
+N $749F Only the attributes change, as the heading has already been printed.
 @ $749F label=PrepareStage_FlashHeading_Loop
   $749F,$02 Write #COLOUR$87 to *#REGhl.
   $74A1,$01 Move on to the next attribute.
@@ -572,6 +575,8 @@ N $74A7 Take a clean copy of the area where the fighters move, so that they can
 . through it to go down the screen.
   $74A7,$04 Point #REGix at #R$772E, which is just past the end of #R$766E.
   $74AB,$03 Point #REGde at #R$F400.
+N $74AE Each row is copied straight after the last one, even though they aren't
+. next to each other in the screen buffer.
 @ $74AE label=PrepareStage_CopyBackdrop_Loop
   $74AE,$04 Move back to the previous entry in the table.
   $74B2,$06 Fetch the screen buffer address of this row.
@@ -664,6 +669,8 @@ N $7555 Leave the attributes on the screen alone while the markers are being
 N $7563 Print the character in #REGa from the status panel tiles, #REGb times.
 @ $7563 label=PrintPanelTiles
   $7563,$06 Point *#SKOOLKID$5C7B(UDG) at #R$7BD0.
+N $7569 The print position moves along by itself, so this prints a whole line of
+. tiles.
 @ $7569 label=PrintPanelTiles_Loop
   $7569,$02 Stash the tile counter and the character on the stack.
   $756B,$01 Print the character using #SKOOLKID$0010(PRINT_A_1).
@@ -810,7 +817,7 @@ E $766E View the equivalent data in;
 . { #YAKFOTHER$6B00 }
 . { #YAKFTWO$AD60 }
 . LIST#
-W $766E,$C0,$02
+W $766E,$C0,$10
 
 b $772E Table: Fighters
 @ $772E label=Table_Fighters
@@ -1627,10 +1634,10 @@ E $7B90 View the equivalent data in;
 . { #YAKFOTHER$FBDB@bank7 }
 . LIST#
 N $7B90 Punch.
-  $7B90,$20,$08 #UDGARRAY4,$47,$04($7B90-$7BA8-$08)(punch)
+  $7B90,$20,$08 #UDGARRAY$04,$47,$04($7B90-$7BA8-$08)(punch)
 N $7BB0 Kick.
 @ $7BB0 label=Graphics_AttackIndicator_Kick
-  $7BB0,$20,$08 #UDGARRAY4,$47,$04($7BB0-$7BC8-$08)(kick)
+  $7BB0,$20,$08 #UDGARRAY$04,$47,$04($7BB0-$7BC8-$08)(kick)
 
 b $7BD0 Graphics: Status Panel Tiles
 @ $7BD0 label=Graphics_StatusPanelTiles
@@ -1678,133 +1685,153 @@ N $8000 Frame #N$00.
   $8000,$01 Height.
   $8001,$01 Width in bytes.
   $8002,$01 First row to draw on.
-  $8003,$0172,$0A #UDGARRAY5,$47,,$0A($8008-$814C-$01-$50){,,$50,$4A}(oolong-1)
+  $8003,$0172,$0A
+. #UDGARRAY$05,$47,,$0A($8008-$814C-$01-$50){,,$50,$4A}(oolong-1)
 N $8175 Frame #N$01.
 @ $8175 label=Graphics_Oolong_FrameOne
   $8175,$01 Height.
   $8176,$01 Width in bytes.
   $8177,$01 First row to draw on.
-  $8178,$0172,$0A #UDGARRAY5,$47,,$0A($817D-$82C1-$01-$50){,,$50,$4A}(oolong-2)
+  $8178,$0172,$0A
+. #UDGARRAY$05,$47,,$0A($817D-$82C1-$01-$50){,,$50,$4A}(oolong-2)
 N $82EA Frame #N$02.
 @ $82EA label=Graphics_Oolong_FrameTwo
   $82EA,$01 Height.
   $82EB,$01 Width in bytes.
   $82EC,$01 First row to draw on.
-  $82ED,$DC,$0A #UDGARRAY5,$47,,$0A($82F2-$8396-$01-$50){,,$50,$2C}(oolong-3)
+  $82ED,$DC,$0A #UDGARRAY$05,$47,,$0A($82F2-$8396-$01-$50){,,$50,$2C}(oolong-3)
 N $83C9 Frame #N$03.
 @ $83C9 label=Graphics_Oolong_FrameThree
   $83C9,$01 Height.
   $83CA,$01 Width in bytes.
   $83CB,$01 First row to draw on.
-  $83CC,$D2,$0A #UDGARRAY5,$47,,$0A($83D1-$8475-$01-$50){,,$50,$2A}(oolong-4)
+  $83CC,$D2,$0A #UDGARRAY$05,$47,,$0A($83D1-$8475-$01-$50){,,$50,$2A}(oolong-4)
 N $849E Frame #N$04.
 @ $849E label=Graphics_Oolong_FrameFour
   $849E,$01 Height.
   $849F,$01 Width in bytes.
   $84A0,$01 First row to draw on.
-  $84A1,$0104,$0A #UDGARRAY5,$47,,$0A($84A6-$859A-$01-$50){,,$50,$34}(oolong-5)
+  $84A1,$0104,$0A
+. #UDGARRAY$05,$47,,$0A($84A6-$859A-$01-$50){,,$50,$34}(oolong-5)
 N $85A5 Frame #N$05.
 @ $85A5 label=Graphics_Oolong_FrameFive
   $85A5,$01 Height.
   $85A6,$01 Width in bytes.
   $85A7,$01 First row to draw on.
-  $85A8,$0104,$0A #UDGARRAY5,$47,,$0A($85AD-$86A1-$01-$50){,,$50,$34}(oolong-6)
+  $85A8,$0104,$0A
+. #UDGARRAY$05,$47,,$0A($85AD-$86A1-$01-$50){,,$50,$34}(oolong-6)
 N $86AC Frame #N$06.
 @ $86AC label=Graphics_Oolong_FrameSix
   $86AC,$01 Height.
   $86AD,$01 Width in bytes.
   $86AE,$01 First row to draw on.
-  $86AF,$0136,$0A #UDGARRAY5,$47,,$0A($86B4-$87A8-$01-$50){,,$50,$3E}(oolong-7)
+  $86AF,$0136,$0A
+. #UDGARRAY$05,$47,,$0A($86B4-$87A8-$01-$50){,,$50,$3E}(oolong-7)
 N $87E5 Frame #N$07.
 @ $87E5 label=Graphics_Oolong_FrameSeven
   $87E5,$01 Height.
   $87E6,$01 Width in bytes.
   $87E7,$01 First row to draw on.
-  $87E8,$0190,$0A #UDGARRAY5,$47,,$0A($87ED-$8931-$01-$50){,,$50,$50}(oolong-8)
+  $87E8,$0190,$0A
+. #UDGARRAY$05,$47,,$0A($87ED-$8931-$01-$50){,,$50,$50}(oolong-8)
 N $8978 Frame #N$08.
 @ $8978 label=Graphics_Oolong_FrameEight
   $8978,$01 Height.
   $8979,$01 Width in bytes.
   $897A,$01 First row to draw on.
-  $897B,$0140,$0A #UDGARRAY5,$47,,$0A($8980-$8A74-$01-$50){,,$50,$40}(oolong-9)
+  $897B,$0140,$0A
+. #UDGARRAY$05,$47,,$0A($8980-$8A74-$01-$50){,,$50,$40}(oolong-9)
 N $8ABB Frame #N$09.
 @ $8ABB label=Graphics_Oolong_FrameNine
   $8ABB,$01 Height.
   $8ABC,$01 Width in bytes.
   $8ABD,$01 First row to draw on.
-  $8ABE,$0172,$0A #UDGARRAY5,$47,,$0A($8AC3-$8C07-$01-$50){,,$50,$4A}(oolong-10)
+  $8ABE,$0172,$0A
+. #UDGARRAY$05,$47,,$0A($8AC3-$8C07-$01-$50){,,$50,$4A}(oolong-10)
 N $8C30 Frame #N$0A.
 @ $8C30 label=Graphics_Oolong_FrameTen
   $8C30,$01 Height.
   $8C31,$01 Width in bytes.
   $8C32,$01 First row to draw on.
-  $8C33,$0136,$0A #UDGARRAY5,$47,,$0A($8C38-$8D2C-$01-$50){,,$50,$3E}(oolong-11)
+  $8C33,$0136,$0A
+. #UDGARRAY$05,$47,,$0A($8C38-$8D2C-$01-$50){,,$50,$3E}(oolong-11)
 N $8D69 Frame #N$0B.
 @ $8D69 label=Graphics_Oolong_FrameEleven
   $8D69,$01 Height.
   $8D6A,$01 Width in bytes.
   $8D6B,$01 First row to draw on.
-  $8D6C,$0154,$0A #UDGARRAY5,$47,,$0A($8D71-$8EB5-$01-$50){,,$50,$44}(oolong-12)
+  $8D6C,$0154,$0A
+. #UDGARRAY$05,$47,,$0A($8D71-$8EB5-$01-$50){,,$50,$44}(oolong-12)
 N $8EC0 Frame #N$0C.
 @ $8EC0 label=Graphics_Oolong_FrameTwelve
   $8EC0,$01 Height.
   $8EC1,$01 Width in bytes.
   $8EC2,$01 First row to draw on.
-  $8EC3,$0122,$0A #UDGARRAY5,$47,,$0A($8EC8-$8FBC-$01-$50){,,$50,$3A}(oolong-13)
+  $8EC3,$0122,$0A
+. #UDGARRAY$05,$47,,$0A($8EC8-$8FBC-$01-$50){,,$50,$3A}(oolong-13)
 N $8FE5 Frame #N$0D.
 @ $8FE5 label=Graphics_Oolong_FrameThirteen
   $8FE5,$01 Height.
   $8FE6,$01 Width in bytes.
   $8FE7,$01 First row to draw on.
-  $8FE8,$017C,$0A #UDGARRAY5,$47,,$0A($8FED-$9131-$01-$50){,,$50,$4C}(oolong-14)
+  $8FE8,$017C,$0A
+. #UDGARRAY$05,$47,,$0A($8FED-$9131-$01-$50){,,$50,$4C}(oolong-14)
 N $9164 Frame #N$0E.
 @ $9164 label=Graphics_Oolong_FrameFourteen
   $9164,$01 Height.
   $9165,$01 Width in bytes.
   $9166,$01 First row to draw on.
-  $9167,$0136,$0A #UDGARRAY5,$47,,$0A($916C-$9260-$01-$50){,,$50,$3E}(oolong-15)
+  $9167,$0136,$0A
+. #UDGARRAY$05,$47,,$0A($916C-$9260-$01-$50){,,$50,$3E}(oolong-15)
 N $929D Frame #N$0F.
 @ $929D label=Graphics_Oolong_FrameFifteen
   $929D,$01 Height.
   $929E,$01 Width in bytes.
   $929F,$01 First row to draw on.
-  $92A0,$015E,$0A #UDGARRAY5,$47,,$0A($92A5-$93E9-$01-$50){,,$50,$46}(oolong-16)
+  $92A0,$015E,$0A
+. #UDGARRAY$05,$47,,$0A($92A5-$93E9-$01-$50){,,$50,$46}(oolong-16)
 N $93FE Frame #N$10.
 @ $93FE label=Graphics_Oolong_FrameSixteen
   $93FE,$01 Height.
   $93FF,$01 Width in bytes.
   $9400,$01 First row to draw on.
-  $9401,$017C,$0A #UDGARRAY5,$47,,$0A($9406-$954A-$01-$50){,,$50,$4C}(oolong-17)
+  $9401,$017C,$0A
+. #UDGARRAY$05,$47,,$0A($9406-$954A-$01-$50){,,$50,$4C}(oolong-17)
 N $957D Frame #N$11.
 @ $957D label=Graphics_Oolong_FrameSeventeen
   $957D,$01 Height.
   $957E,$01 Width in bytes.
   $957F,$01 First row to draw on.
-  $9580,$0190,$0A #UDGARRAY5,$47,,$0A($9585-$96C9-$01-$50){,,$50,$50}(oolong-18)
+  $9580,$0190,$0A
+. #UDGARRAY$05,$47,,$0A($9585-$96C9-$01-$50){,,$50,$50}(oolong-18)
 N $9710 Frame #N$12.
 @ $9710 label=Graphics_Oolong_FrameEighteen
   $9710,$01 Height.
   $9711,$01 Width in bytes.
   $9712,$01 First row to draw on.
-  $9713,$0172,$0A #UDGARRAY5,$47,,$0A($9718-$985C-$01-$50){,,$50,$4A}(oolong-19)
+  $9713,$0172,$0A
+. #UDGARRAY$05,$47,,$0A($9718-$985C-$01-$50){,,$50,$4A}(oolong-19)
 N $9885 Frame #N$13.
 @ $9885 label=Graphics_Oolong_FrameNineteen
   $9885,$01 Height.
   $9886,$01 Width in bytes.
   $9887,$01 First row to draw on.
-  $9888,$0140,$0A #UDGARRAY5,$47,,$0A($988D-$9981-$01-$50){,,$50,$40}(oolong-20)
+  $9888,$0140,$0A
+. #UDGARRAY$05,$47,,$0A($988D-$9981-$01-$50){,,$50,$40}(oolong-20)
 N $99C8 Frame #N$14.
 @ $99C8 label=Graphics_Oolong_FrameTwenty
   $99C8,$01 Height.
   $99C9,$01 Width in bytes.
   $99CA,$01 First row to draw on.
-  $99CB,$01BC,$0C #UDGARRAY6,$47,,$0C($99D1-$9B56-$01-$60){,,$60,$4A}(oolong-21)
+  $99CB,$01BC,$0C
+. #UDGARRAY$06,$47,,$0C($99D1-$9B56-$01-$60){,,$60,$4A}(oolong-21)
 N $9B87 Frame #N$15.
 @ $9B87 label=Graphics_Oolong_FrameTwentyOne
   $9B87,$01 Height.
   $9B88,$01 Width in bytes.
   $9B89,$01 First row to draw on.
-  $9B8A,$012C,$0A #UDGARRAY5,$47,,$0A($9B8F-$9C83-$01-$50){,,$50,$3C}(oolong-22)
+  $9B8A,$012C,$0A
+. #UDGARRAY$05,$47,,$0A($9B8F-$9C83-$01-$50){,,$50,$3C}(oolong-22)
 
 b $9CB6 Graphics: Buchu
 @ $9CB6 label=Graphics_Buchu
@@ -1817,37 +1844,37 @@ N $9CB6 Frame #N$00.
   $9CB6,$01 Height.
   $9CB7,$01 Width in bytes.
   $9CB8,$01 First row to draw on.
-  $9CB9,$01D6,$0A #UDGARRAY5,$47,,$0A($9CBE-$9E52-$01-$50){,,$50,$5E}(buchu-1)
+  $9CB9,$01D6,$0A #UDGARRAY$05,$47,,$0A($9CBE-$9E52-$01-$50){,,$50,$5E}(buchu-1)
 N $9E8F Frame #N$01.
 @ $9E8F label=Graphics_Buchu_FrameOne
   $9E8F,$01 Height.
   $9E90,$01 Width in bytes.
   $9E91,$01 First row to draw on.
-  $9E92,$01D6,$0A #UDGARRAY5,$47,,$0A($9E97-$A02B-$01-$50){,,$50,$5E}(buchu-2)
+  $9E92,$01D6,$0A #UDGARRAY$05,$47,,$0A($9E97-$A02B-$01-$50){,,$50,$5E}(buchu-2)
 N $A068 Frame #N$02.
 @ $A068 label=Graphics_Buchu_FrameTwo
   $A068,$01 Height.
   $A069,$01 Width in bytes.
   $A06A,$01 First row to draw on.
-  $A06B,$E6,$0A #UDGARRAY5,$47,,$0A($A070-$A114-$01-$50){,,$50,$2E}(buchu-3)
+  $A06B,$E6,$0A #UDGARRAY$05,$47,,$0A($A070-$A114-$01-$50){,,$50,$2E}(buchu-3)
 N $A151 Frame #N$03.
 @ $A151 label=Graphics_Buchu_FrameThree
   $A151,$01 Height.
   $A152,$01 Width in bytes.
   $A153,$01 First row to draw on.
-  $A154,$01D6,$0A #UDGARRAY5,$47,,$0A($A159-$A2ED-$01-$50){,,$50,$5E}(buchu-4)
+  $A154,$01D6,$0A #UDGARRAY$05,$47,,$0A($A159-$A2ED-$01-$50){,,$50,$5E}(buchu-4)
 N $A32A Frame #N$04.
 @ $A32A label=Graphics_Buchu_FrameFour
   $A32A,$01 Height.
   $A32B,$01 Width in bytes.
   $A32C,$01 First row to draw on.
-  $A32D,$0140,$0A #UDGARRAY5,$47,,$0A($A332-$A426-$01-$50){,,$50,$40}(buchu-5)
+  $A32D,$0140,$0A #UDGARRAY$05,$47,,$0A($A332-$A426-$01-$50){,,$50,$40}(buchu-5)
 N $A46D Frame #N$05.
 @ $A46D label=Graphics_Buchu_FrameFive
   $A46D,$01 Height.
   $A46E,$01 Width in bytes.
   $A46F,$01 First row to draw on.
-  $A470,$F0,$0C #UDGARRAY6,$47,,$0C($A476-$A53B-$01-$60){,,$60,$28}(buchu-6)
+  $A470,$F0,$0C #UDGARRAY$06,$47,,$0C($A476-$A53B-$01-$60){,,$60,$28}(buchu-6)
 
 b $A560 Graphics: Star
 @ $A560 label=Graphics_Star
@@ -1860,37 +1887,37 @@ N $A560 Frame #N$00.
   $A560,$01 Height.
   $A561,$01 Width in bytes.
   $A562,$01 First row to draw on.
-  $A563,$0172,$0A #UDGARRAY5,$47,,$0A($A568-$A6AC-$01-$50){,,$50,$4A}(star-1)
+  $A563,$0172,$0A #UDGARRAY$05,$47,,$0A($A568-$A6AC-$01-$50){,,$50,$4A}(star-1)
 N $A6D5 Frame #N$01.
 @ $A6D5 label=Graphics_Star_FrameOne
   $A6D5,$01 Height.
   $A6D6,$01 Width in bytes.
   $A6D7,$01 First row to draw on.
-  $A6D8,$0172,$0A #UDGARRAY5,$47,,$0A($A6DD-$A821-$01-$50){,,$50,$4A}(star-2)
+  $A6D8,$0172,$0A #UDGARRAY$05,$47,,$0A($A6DD-$A821-$01-$50){,,$50,$4A}(star-2)
 N $A84A Frame #N$02.
 @ $A84A label=Graphics_Star_FrameTwo
   $A84A,$01 Height.
   $A84B,$01 Width in bytes.
   $A84C,$01 First row to draw on.
-  $A84D,$AA,$0A #UDGARRAY5,$47,,$0A($A852-$A8F6-$01-$50){,,$50,$22}(star-3)
+  $A84D,$AA,$0A #UDGARRAY$05,$47,,$0A($A852-$A8F6-$01-$50){,,$50,$22}(star-3)
 N $A8F7 Frame #N$03.
 @ $A8F7 label=Graphics_Star_FrameThree
   $A8F7,$01 Height.
   $A8F8,$01 Width in bytes.
   $A8F9,$01 First row to draw on.
-  $A8FA,$0172,$0A #UDGARRAY5,$47,,$0A($A8FF-$AA43-$01-$50){,,$50,$4A}(star-4)
+  $A8FA,$0172,$0A #UDGARRAY$05,$47,,$0A($A8FF-$AA43-$01-$50){,,$50,$4A}(star-4)
 N $AA6C Frame #N$04.
 @ $AA6C label=Graphics_Star_FrameFour
   $AA6C,$01 Height.
   $AA6D,$01 Width in bytes.
   $AA6E,$01 First row to draw on.
-  $AA6F,$015E,$0A #UDGARRAY5,$47,,$0A($AA74-$ABB8-$01-$50){,,$50,$46}(star-5)
+  $AA6F,$015E,$0A #UDGARRAY$05,$47,,$0A($AA74-$ABB8-$01-$50){,,$50,$46}(star-5)
 N $ABCD Frame #N$05.
 @ $ABCD label=Graphics_Star_FrameFive
   $ABCD,$01 Height.
   $ABCE,$01 Width in bytes.
   $ABCF,$01 First row to draw on.
-  $ABD0,$0172,$0A #UDGARRAY5,$47,,$0A($ABD5-$AD19-$01-$50){,,$50,$4A}(star-6)
+  $ABD0,$0172,$0A #UDGARRAY$05,$47,,$0A($ABD5-$AD19-$01-$50){,,$50,$4A}(star-6)
 
 t $AD42 Table: Messaging
 @ $AD42 label=Table_Messaging
@@ -1990,10 +2017,11 @@ N $AE49 Message ID: #N$16.
 B $AE49,$03 PRINT AT: #N(#PEEK(#PC+$01)), #N(#PEEK(#PC+$02)).
   $AE4C,$0E,$0D:$01 "#STR(#PC)".
 N $AE5A Message ID: #N$17.
-@ $AE5A label=Messaging_PressAnyKeyFor
+@ $AE5A label=Messaging_PressKeyFor
 B $AE5A,$03 PRINT AT: #N(#PEEK(#PC+$01)), #N(#PEEK(#PC+$02)).
   $AE5D,$0D,$0C:$01 "#STR(#PC)".
-B $AE6A,$02,$01:$01 "#STR(#PC)".
+N $AE6A These two bytes come after the last message, and aren't used.
+B $AE6A,$02
 
 b $AE6C Table: Points
 @ $AE6C label=Table_Points
@@ -2035,7 +2063,7 @@ N $AE8F Frame #N$07.
   $AE8F,$01 Height.
   $AE90,$01 Width in bytes.
   $AE91,$01 First row to draw on.
-  $AE92,$0122,$0A #UDGARRAY5,$47,,$0A($AE97-$AF8B-$01-$50){,,$50,$3A}(star-8)
+  $AE92,$0122,$0A #UDGARRAY$05,$47,,$0A($AE97-$AF8B-$01-$50){,,$50,$3A}(star-8)
 
 b $AFB4 Graphics: Nuncha
 @ $AFB4 label=Graphics_Nuncha
@@ -2048,37 +2076,42 @@ N $AFB4 Frame #N$00.
   $AFB4,$01 Height.
   $AFB5,$01 Width in bytes.
   $AFB6,$01 First row to draw on.
-  $AFB7,$017C,$0A #UDGARRAY5,$47,,$0A($AFBC-$B100-$01-$50){,,$50,$4C}(nuncha-1)
+  $AFB7,$017C,$0A
+. #UDGARRAY$05,$47,,$0A($AFBC-$B100-$01-$50){,,$50,$4C}(nuncha-1)
 N $B133 Frame #N$01.
 @ $B133 label=Graphics_Nuncha_FrameOne
   $B133,$01 Height.
   $B134,$01 Width in bytes.
   $B135,$01 First row to draw on.
-  $B136,$017C,$0A #UDGARRAY5,$47,,$0A($B13B-$B27F-$01-$50){,,$50,$4C}(nuncha-2)
+  $B136,$017C,$0A
+. #UDGARRAY$05,$47,,$0A($B13B-$B27F-$01-$50){,,$50,$4C}(nuncha-2)
 N $B2B2 Frame #N$02.
 @ $B2B2 label=Graphics_Nuncha_FrameTwo
   $B2B2,$01 Height.
   $B2B3,$01 Width in bytes.
   $B2B4,$01 First row to draw on.
-  $B2B5,$DC,$0A #UDGARRAY5,$47,,$0A($B2BA-$B35E-$01-$50){,,$50,$2C}(nuncha-3)
+  $B2B5,$DC,$0A #UDGARRAY$05,$47,,$0A($B2BA-$B35E-$01-$50){,,$50,$2C}(nuncha-3)
 N $B391 Frame #N$03.
 @ $B391 label=Graphics_Nuncha_FrameThree
   $B391,$01 Height.
   $B392,$01 Width in bytes.
   $B393,$01 First row to draw on.
-  $B394,$01A4,$0C #UDGARRAY6,$47,,$0C($B39A-$B51F-$01-$60){,,$60,$46}(nuncha-4)
+  $B394,$01A4,$0C
+. #UDGARRAY$06,$47,,$0C($B39A-$B51F-$01-$60){,,$60,$46}(nuncha-4)
 N $B538 Frame #N$04.
 @ $B538 label=Graphics_Nuncha_FrameFour
   $B538,$01 Height.
   $B539,$01 Width in bytes.
   $B53A,$01 First row to draw on.
-  $B53B,$0118,$0A #UDGARRAY5,$47,,$0A($B540-$B634-$01-$50){,,$50,$38}(nuncha-5)
+  $B53B,$0118,$0A
+. #UDGARRAY$05,$47,,$0A($B540-$B634-$01-$50){,,$50,$38}(nuncha-5)
 N $B653 Frame #N$05.
 @ $B653 label=Graphics_Nuncha_FrameFive
   $B653,$01 Height.
   $B654,$01 Width in bytes.
   $B655,$01 First row to draw on.
-  $B656,$0154,$0A #UDGARRAY5,$47,,$0A($B65B-$B79F-$01-$50){,,$50,$44}(nuncha-6)
+  $B656,$0154,$0A
+. #UDGARRAY$05,$47,,$0A($B65B-$B79F-$01-$50){,,$50,$44}(nuncha-6)
 
 c $B7AA Title Screen
 @ $B7AA label=TitleScreen
@@ -2104,6 +2137,8 @@ N $B7AA #UDGTABLE
 N $B7C7 Print the title screen menu items.
   $B7C7,$02 There are #N$06 menu items, set a counter using #REGb.
   $B7C9,$01 #REGa=#N$00 (the first messaging ID in the table).
+N $B7CA Each message holds its own print position, so they only need to be
+. printed in order.
 @ $B7CA label=TitleScreenMessaging_Loop
   $B7CA,$02 Stash the message ID and the message count on the stack.
   $B7CC,$03 Print the current message to the screen using #R$B8F0.
@@ -2180,7 +2215,7 @@ E $B822 View the equivalent code in;
 . { #YAKFOTHER$F7F8@bank7 }
 . LIST#
 N $B822 #UDGTABLE
-. { #BOOT#SIM(start=$B822,stop=$B8A7,execint=1)#SCR$02(redefine-keys)#POPS }
+. { #BOOT#SIM(start=$B822,stop=$B8A7,execint=$01)#SCR$02(redefine-keys)#POPS }
 . UDGTABLE#
   $B822,$03 Call #R$B9E1.
   $B825,$03 Call #R$B860.
@@ -2189,6 +2224,7 @@ N $B82D The directions come first. Each one has five bytes in the table, but
 . only the port and the bit change.
   $B82D,$03 Point #REGhl at the first direction, at #R$7870.
   $B830,$02 Set a counter for the eight directions.
+N $B832 Ask for the directions one at a time, in the same order as the table.
 @ $B832 label=RedefineKeys_Loop
   $B832,$02 Stash the direction counter and the table position on the stack.
   $B834,$03 Call #R$B893.
@@ -2224,6 +2260,7 @@ N $B86F First, stop whichever one is flashing now.
   $B86F,$03 Point #REGhl at #N$5944 (attribute buffer).
   $B872,$03 The control methods are two rows apart in the menu.
   $B875,$02 Set a counter for the three control methods.
+N $B877 Reset all three, so there's no need to know which one was flashing.
 @ $B877 label=HighlightControls_Loop
   $B877,$02 Write #COLOUR$07 to *#REGhl.
   $B879,$01 Move down to the next control method.
@@ -2241,6 +2278,8 @@ E $B882 View the equivalent code in;
 . { #YAKFOTHER$AA6C }
 . LIST#
   $B882,$04 Write #N$00 to *#SKOOLKID$5C08(LAST_K).
+N $B886 Keep looking until one of the menu keys is pressed. Anything else is
+. ignored.
 @ $B886 label=ReadMenuKey_Loop
   $B886,$01 Wait for the next frame, when the ROM reads the keyboard.
   $B887,$03 Fetch *#SKOOLKID$5C08(LAST_K).
@@ -2253,6 +2292,7 @@ c $B893 Clear Key Prompt
 D $B893 Blanks out the prompt, then moves the print position back to its start.
   $B893,$03 Call #R$B89D.
   $B896,$02 Set a counter for #N$0F spaces.
+N $B898 The spaces cover any control name and key which are already there.
 @ $B898 label=ClearKeyPrompt_Loop
   $B898,$03 Print a space using #SKOOLKID$0010(PRINT_A_1).
   $B89B,$02 Decrease the space counter by one and loop back to #R$B898 until it
@@ -2284,6 +2324,8 @@ M $B8AE,$04 Set a counter to the row plus one.
   $B8AE,$02,b$01 Keep only bits 0-2.
   $B8B0,$02 Add one and store the result in #REGb.
   $B8B2,$02 Start with just bit 7 reset.
+N $B8B4 Each row of keys has its own bit in the port selector, and the one for
+. the row to read has to be reset.
 @ $B8B4 label=ReadNewKey_Row_Loop
   $B8B4,$01 Move the reset bit along by one row.
   $B8B5,$02 Decrease the row counter by one and loop back to #R$B8B4 until it is
@@ -2293,6 +2335,8 @@ N $B8B8 Make the bit to test, which depends on the position of the key in the
 . row.
   $B8B8,$06 Shift the position in the row down to bits 0-2.
   $B8BE,$02 Start with just bit 7 set.
+N $B8C0 Each key in the row has its own bit too, starting with bit 0 for the key
+. nearest to the edge of the keyboard.
 @ $B8C0 label=ReadNewKey_Bit_Loop
   $B8C0,$01 Move the set bit along by one key.
   $B8C1,$03 Decrease the position by one and loop back to #R$B8C0 until it is
@@ -2319,6 +2363,7 @@ N $B8E2 Show the key after the name of the control.
 N $B8E8 Pause for about a second, so there's time to let go of the key.
   $B8E8,$01 Stash the port selector and the bit on the stack.
   $B8E9,$02 Set a counter for #N$32 frames.
+N $B8EB The keyboard isn't read again until this pause is over.
 @ $B8EB label=ReadNewKey_Pause
   $B8EB,$01 Wait for the next frame.
   $B8EC,$02 Decrease the frame counter by one and loop back to #R$B8EB until it
@@ -2447,6 +2492,8 @@ D $B975 Draws the tile map at #R$6B00, using the tiles at #R$6D60.
 N $B97A The map is read from left to right, starting with the top row.
 @ $B97A label=DrawTempleBackdrop_Row_Loop
   $B97A,$02 Set a counter for the #N$20 tiles in this row.
+N $B97C Each tile is one character wide, so there's one for every column of the
+. row.
 @ $B97C label=DrawTempleBackdrop_Tile_Loop
   $B97C,$01 Stash the row and tile counters on the stack.
 N $B97D Turn the counters into a position on the screen. The top five rows are
@@ -2477,6 +2524,7 @@ N $B9A7 Find the graphic. Each tile has eight bytes.
   $B9A7,$01 Restore the tile from the stack.
   $B9A8,$03 Copy the tile to #REGhl.
   $B9AB,$02 Set a counter to double the value three times.
+N $B9AD This is the same as multiplying the tile number by eight.
 @ $B9AD label=DrawTempleBackdrop_FindTile_Loop
   $B9AD,$04 Double #REGhl.
   $B9B1,$02 Decrease the counter by one and loop back to #R$B9AD until it is
@@ -2485,6 +2533,8 @@ N $B9A7 Find the graphic. Each tile has eight bytes.
   $B9B8,$01 Restore the screen buffer address from the stack.
   $B9B9,$06 Jump to #R$B9C9 if *#R$B9E0 is set.
   $B9BF,$02 Set a counter for eight pixel rows.
+N $B9C1 The pixel rows of a tile are #N$0100 bytes apart on the screen, so only
+. the high byte of the address has to change.
 @ $B9C1 label=DrawTempleBackdrop_Draw_Loop
   $B9C1,$02 Copy a byte of the tile to the screen buffer.
   $B9C3,$02 Move on to the next byte of the tile, and down one pixel row.
@@ -2494,6 +2544,8 @@ N $B9A7 Find the graphic. Each tile has eight bytes.
 N $B9C9 Draw the tile flipped, by looking up each byte in #R$5B00.
 @ $B9C9 label=DrawTempleBackdrop_Flipped
   $B9C9,$02 Set a counter for eight pixel rows.
+N $B9CB This moves down the screen in the same way, but each byte is mirrored
+. first.
 @ $B9CB label=DrawTempleBackdrop_Flipped_Loop
   $B9CB,$01 Stash the pixel row counter on the stack.
   $B9CC,$05 Fetch the mirrored version of this byte of the tile.
@@ -2535,12 +2587,15 @@ N $B9E6 Wait for a frame at each column, so that the wipe can be seen.
   $B9E6,$03 Use #N$FFE0 to move up by one row at a time.
   $B9E9,$01 Wait for the next frame.
   $B9EA,$02 Set a counter for #N$18 rows.
+N $B9EC With the same colour for INK and PAPER, the pixels in this column can't
+. be seen.
 @ $B9EC label=WipeScreen_Row_Loop
   $B9EC,$02 Write #COLOUR$00 to *#REGhl.
   $B9EE,$01 Move up to the next row.
   $B9EF,$02 Decrease the row counter by one and loop back to #R$B9EC until it is
 . zero.
   $B9F1,$03 Set a counter for a short delay.
+N $B9F4 This slows the wipe down a little more.
 @ $B9F4 label=WipeScreen_Delay_Loop
   $B9F4,$05 Decrease the delay counter by one and loop back to #R$B9F4 until it
 . is zero.
@@ -2631,37 +2686,37 @@ N $BA80 Frame #N$00.
   $BA80,$01 Height.
   $BA81,$01 Width in bytes.
   $BA82,$01 First row to draw on.
-  $BA83,$0172,$0A #UDGARRAY5,$47,,$0A($BA88-$BBCC-$01-$50){,,$50,$4A}(pole-1)
+  $BA83,$0172,$0A #UDGARRAY$05,$47,,$0A($BA88-$BBCC-$01-$50){,,$50,$4A}(pole-1)
 N $BBF5 Frame #N$01.
 @ $BBF5 label=Graphics_Pole_FrameOne
   $BBF5,$01 Height.
   $BBF6,$01 Width in bytes.
   $BBF7,$01 First row to draw on.
-  $BBF8,$0172,$0A #UDGARRAY5,$47,,$0A($BBFD-$BD41-$01-$50){,,$50,$4A}(pole-2)
+  $BBF8,$0172,$0A #UDGARRAY$05,$47,,$0A($BBFD-$BD41-$01-$50){,,$50,$4A}(pole-2)
 N $BD6A Frame #N$02.
 @ $BD6A label=Graphics_Pole_FrameTwo
   $BD6A,$01 Height.
   $BD6B,$01 Width in bytes.
   $BD6C,$01 First row to draw on.
-  $BD6D,$D2,$0A #UDGARRAY5,$47,,$0A($BD72-$BE16-$01-$50){,,$50,$2A}(pole-3)
+  $BD6D,$D2,$0A #UDGARRAY$05,$47,,$0A($BD72-$BE16-$01-$50){,,$50,$2A}(pole-3)
 N $BE3F Frame #N$03.
 @ $BE3F label=Graphics_Pole_FrameThree
   $BE3F,$01 Height.
   $BE40,$01 Width in bytes.
   $BE41,$01 First row to draw on.
-  $BE42,$0172,$0A #UDGARRAY5,$47,,$0A($BE47-$BF8B-$01-$50){,,$50,$4A}(pole-4)
+  $BE42,$0172,$0A #UDGARRAY$05,$47,,$0A($BE47-$BF8B-$01-$50){,,$50,$4A}(pole-4)
 N $BFB4 Frame #N$04.
 @ $BFB4 label=Graphics_Pole_FrameFour
   $BFB4,$01 Height.
   $BFB5,$01 Width in bytes.
   $BFB6,$01 First row to draw on.
-  $BFB7,$0174,$0C #UDGARRAY6,$47,,$0C($BFBD-$C0E2-$01-$60){,,$60,$3E}(pole-5)
+  $BFB7,$0174,$0C #UDGARRAY$06,$47,,$0C($BFBD-$C0E2-$01-$60){,,$60,$3E}(pole-5)
 N $C12B Frame #N$05.
 @ $C12B label=Graphics_Pole_FrameFive
   $C12B,$01 Height.
   $C12C,$01 Width in bytes.
   $C12D,$01 First row to draw on.
-  $C12E,$01BC,$0C #UDGARRAY6,$47,,$0C($C134-$C2B9-$01-$60){,,$60,$4A}(pole-6)
+  $C12E,$01BC,$0C #UDGARRAY$06,$47,,$0C($C134-$C2B9-$01-$60){,,$60,$4A}(pole-6)
 
 b $C2EA Graphics: Club
 @ $C2EA label=Graphics_Club
@@ -2674,37 +2729,37 @@ N $C2EA Frame #N$00.
   $C2EA,$01 Height.
   $C2EB,$01 Width in bytes.
   $C2EC,$01 First row to draw on.
-  $C2ED,$0172,$0A #UDGARRAY5,$47,,$0A($C2F2-$C436-$01-$50){,,$50,$4A}(club-1)
+  $C2ED,$0172,$0A #UDGARRAY$05,$47,,$0A($C2F2-$C436-$01-$50){,,$50,$4A}(club-1)
 N $C45F Frame #N$01.
 @ $C45F label=Graphics_Club_FrameOne
   $C45F,$01 Height.
   $C460,$01 Width in bytes.
   $C461,$01 First row to draw on.
-  $C462,$0172,$0A #UDGARRAY5,$47,,$0A($C467-$C5AB-$01-$50){,,$50,$4A}(club-2)
+  $C462,$0172,$0A #UDGARRAY$05,$47,,$0A($C467-$C5AB-$01-$50){,,$50,$4A}(club-2)
 N $C5D4 Frame #N$02.
 @ $C5D4 label=Graphics_Club_FrameTwo
   $C5D4,$01 Height.
   $C5D5,$01 Width in bytes.
   $C5D6,$01 First row to draw on.
-  $C5D7,$DC,$0A #UDGARRAY5,$47,,$0A($C5DC-$C680-$01-$50){,,$50,$2C}(club-3)
+  $C5D7,$DC,$0A #UDGARRAY$05,$47,,$0A($C5DC-$C680-$01-$50){,,$50,$2C}(club-3)
 N $C6B3 Frame #N$03.
 @ $C6B3 label=Graphics_Club_FrameThree
   $C6B3,$01 Height.
   $C6B4,$01 Width in bytes.
   $C6B5,$01 First row to draw on.
-  $C6B6,$0180,$0C #UDGARRAY6,$47,,$0C($C6BC-$C7E1-$01-$60){,,$60,$40}(club-4)
+  $C6B6,$0180,$0C #UDGARRAY$06,$47,,$0C($C6BC-$C7E1-$01-$60){,,$60,$40}(club-4)
 N $C836 Frame #N$04.
 @ $C836 label=Graphics_Club_FrameFour
   $C836,$01 Height.
   $C837,$01 Width in bytes.
   $C838,$01 First row to draw on.
-  $C839,$0140,$0A #UDGARRAY5,$47,,$0A($C83E-$C932-$01-$50){,,$50,$40}(club-5)
+  $C839,$0140,$0A #UDGARRAY$05,$47,,$0A($C83E-$C932-$01-$50){,,$50,$40}(club-5)
 N $C979 Frame #N$05.
 @ $C979 label=Graphics_Club_FrameFive
   $C979,$01 Height.
   $C97A,$01 Width in bytes.
   $C97B,$01 First row to draw on.
-  $C97C,$0122,$0A #UDGARRAY5,$47,,$0A($C981-$CA75-$01-$50){,,$50,$3A}(club-6)
+  $C97C,$0122,$0A #UDGARRAY$05,$47,,$0A($C981-$CA75-$01-$50){,,$50,$3A}(club-6)
 
 b $CA9E Graphics: Fan
 @ $CA9E label=Graphics_Fan
@@ -2717,37 +2772,37 @@ N $CA9E Frame #N$00.
   $CA9E,$01 Height.
   $CA9F,$01 Width in bytes.
   $CAA0,$01 First row to draw on.
-  $CAA1,$0172,$0A #UDGARRAY5,$47,,$0A($CAA6-$CBEA-$01-$50){,,$50,$4A}(fan-1)
+  $CAA1,$0172,$0A #UDGARRAY$05,$47,,$0A($CAA6-$CBEA-$01-$50){,,$50,$4A}(fan-1)
 N $CC13 Frame #N$01.
 @ $CC13 label=Graphics_Fan_FrameOne
   $CC13,$01 Height.
   $CC14,$01 Width in bytes.
   $CC15,$01 First row to draw on.
-  $CC16,$0172,$0A #UDGARRAY5,$47,,$0A($CC1B-$CD5F-$01-$50){,,$50,$4A}(fan-2)
+  $CC16,$0172,$0A #UDGARRAY$05,$47,,$0A($CC1B-$CD5F-$01-$50){,,$50,$4A}(fan-2)
 N $CD88 Frame #N$02.
 @ $CD88 label=Graphics_Fan_FrameTwo
   $CD88,$01 Height.
   $CD89,$01 Width in bytes.
   $CD8A,$01 First row to draw on.
-  $CD8B,$A0,$0A #UDGARRAY5,$47,,$0A($CD90-$CDE4-$01-$50){,,$50,$20}(fan-3)
+  $CD8B,$A0,$0A #UDGARRAY$05,$47,,$0A($CD90-$CDE4-$01-$50){,,$50,$20}(fan-3)
 N $CE2B Frame #N$03.
 @ $CE2B label=Graphics_Fan_FrameThree
   $CE2B,$01 Height.
   $CE2C,$01 Width in bytes.
   $CE2D,$01 First row to draw on.
-  $CE2E,$0172,$0A #UDGARRAY5,$47,,$0A($CE33-$CF77-$01-$50){,,$50,$4A}(fan-4)
+  $CE2E,$0172,$0A #UDGARRAY$05,$47,,$0A($CE33-$CF77-$01-$50){,,$50,$4A}(fan-4)
 N $CFA0 Frame #N$04.
 @ $CFA0 label=Graphics_Fan_FrameFour
   $CFA0,$01 Height.
   $CFA1,$01 Width in bytes.
   $CFA2,$01 First row to draw on.
-  $CFA3,$0172,$0A #UDGARRAY5,$47,,$0A($CFA8-$D0EC-$01-$50){,,$50,$4A}(fan-5)
+  $CFA3,$0172,$0A #UDGARRAY$05,$47,,$0A($CFA8-$D0EC-$01-$50){,,$50,$4A}(fan-5)
 N $D115 Frame #N$05.
 @ $D115 label=Graphics_Fan_FrameFive
   $D115,$01 Height.
   $D116,$01 Width in bytes.
   $D117,$01 First row to draw on.
-  $D118,$0172,$0A #UDGARRAY5,$47,,$0A($D11D-$D261-$01-$50){,,$50,$4A}(fan-6)
+  $D118,$0172,$0A #UDGARRAY$05,$47,,$0A($D11D-$D261-$01-$50){,,$50,$4A}(fan-6)
 
 b $D28A Graphics: Sword
 @ $D28A label=Graphics_Sword
@@ -2760,37 +2815,37 @@ N $D28A Frame #N$00.
   $D28A,$01 Height.
   $D28B,$01 Width in bytes.
   $D28C,$01 First row to draw on.
-  $D28D,$017C,$0A #UDGARRAY5,$47,,$0A($D292-$D3D6-$01-$50){,,$50,$4C}(sword-1)
+  $D28D,$017C,$0A #UDGARRAY$05,$47,,$0A($D292-$D3D6-$01-$50){,,$50,$4C}(sword-1)
 N $D409 Frame #N$01.
 @ $D409 label=Graphics_Sword_FrameOne
   $D409,$01 Height.
   $D40A,$01 Width in bytes.
   $D40B,$01 First row to draw on.
-  $D40C,$017C,$0A #UDGARRAY5,$47,,$0A($D411-$D555-$01-$50){,,$50,$4C}(sword-2)
+  $D40C,$017C,$0A #UDGARRAY$05,$47,,$0A($D411-$D555-$01-$50){,,$50,$4C}(sword-2)
 N $D588 Frame #N$02.
 @ $D588 label=Graphics_Sword_FrameTwo
   $D588,$01 Height.
   $D589,$01 Width in bytes.
   $D58A,$01 First row to draw on.
-  $D58B,$D2,$0A #UDGARRAY5,$47,,$0A($D590-$D634-$01-$50){,,$50,$2A}(sword-3)
+  $D58B,$D2,$0A #UDGARRAY$05,$47,,$0A($D590-$D634-$01-$50){,,$50,$2A}(sword-3)
 N $D65D Frame #N$03.
 @ $D65D label=Graphics_Sword_FrameThree
   $D65D,$01 Height.
   $D65E,$01 Width in bytes.
   $D65F,$01 First row to draw on.
-  $D660,$01A4,$0C #UDGARRAY6,$47,,$0C($D666-$D7EB-$01-$60){,,$60,$46}(sword-4)
+  $D660,$01A4,$0C #UDGARRAY$06,$47,,$0C($D666-$D7EB-$01-$60){,,$60,$46}(sword-4)
 N $D804 Frame #N$04.
 @ $D804 label=Graphics_Sword_FrameFour
   $D804,$01 Height.
   $D805,$01 Width in bytes.
   $D806,$01 First row to draw on.
-  $D807,$0180,$0C #UDGARRAY6,$47,,$0C($D80D-$D932-$01-$60){,,$60,$40}(sword-5)
+  $D807,$0180,$0C #UDGARRAY$06,$47,,$0C($D80D-$D932-$01-$60){,,$60,$40}(sword-5)
 N $D987 Frame #N$05.
 @ $D987 label=Graphics_Sword_FrameFive
   $D987,$01 Height.
   $D988,$01 Width in bytes.
   $D989,$01 First row to draw on.
-  $D98A,$0174,$0C #UDGARRAY6,$47,,$0C($D990-$DAB5-$01-$60){,,$60,$3E}(sword-6)
+  $D98A,$0174,$0C #UDGARRAY$06,$47,,$0C($D990-$DAB5-$01-$60){,,$60,$3E}(sword-6)
 
 b $DAFE Graphics: Tonfun
 @ $DAFE label=Graphics_Tonfun
@@ -2803,37 +2858,42 @@ N $DAFE Frame #N$00.
   $DAFE,$01 Height.
   $DAFF,$01 Width in bytes.
   $DB00,$01 First row to draw on.
-  $DB01,$0186,$0A #UDGARRAY5,$47,,$0A($DB06-$DC4A-$01-$50){,,$50,$4E}(tonfun-1)
+  $DB01,$0186,$0A
+. #UDGARRAY$05,$47,,$0A($DB06-$DC4A-$01-$50){,,$50,$4E}(tonfun-1)
 N $DC87 Frame #N$01.
 @ $DC87 label=Graphics_Tonfun_FrameOne
   $DC87,$01 Height.
   $DC88,$01 Width in bytes.
   $DC89,$01 First row to draw on.
-  $DC8A,$0186,$0A #UDGARRAY5,$47,,$0A($DC8F-$DDD3-$01-$50){,,$50,$4E}(tonfun-2)
+  $DC8A,$0186,$0A
+. #UDGARRAY$05,$47,,$0A($DC8F-$DDD3-$01-$50){,,$50,$4E}(tonfun-2)
 N $DE10 Frame #N$02.
 @ $DE10 label=Graphics_Tonfun_FrameTwo
   $DE10,$01 Height.
   $DE11,$01 Width in bytes.
   $DE12,$01 First row to draw on.
-  $DE13,$D2,$0A #UDGARRAY5,$47,,$0A($DE18-$DEBC-$01-$50){,,$50,$2A}(tonfun-3)
+  $DE13,$D2,$0A #UDGARRAY$05,$47,,$0A($DE18-$DEBC-$01-$50){,,$50,$2A}(tonfun-3)
 N $DEE5 Frame #N$03.
 @ $DEE5 label=Graphics_Tonfun_FrameThree
   $DEE5,$01 Height.
   $DEE6,$01 Width in bytes.
   $DEE7,$01 First row to draw on.
-  $DEE8,$0186,$0A #UDGARRAY5,$47,,$0A($DEED-$E031-$01-$50){,,$50,$4E}(tonfun-4)
+  $DEE8,$0186,$0A
+. #UDGARRAY$05,$47,,$0A($DEED-$E031-$01-$50){,,$50,$4E}(tonfun-4)
 N $E06E Frame #N$04.
 @ $E06E label=Graphics_Tonfun_FrameFour
   $E06E,$01 Height.
   $E06F,$01 Width in bytes.
   $E070,$01 First row to draw on.
-  $E071,$0198,$0C #UDGARRAY6,$47,,$0C($E077-$E1FC-$01-$60){,,$60,$44}(tonfun-5)
+  $E071,$0198,$0C
+. #UDGARRAY$06,$47,,$0C($E077-$E1FC-$01-$60){,,$60,$44}(tonfun-5)
 N $E209 Frame #N$05.
 @ $E209 label=Graphics_Tonfun_FrameFive
   $E209,$01 Height.
   $E20A,$01 Width in bytes.
   $E20B,$01 First row to draw on.
-  $E20C,$0180,$0C #UDGARRAY6,$47,,$0C($E212-$E337-$01-$60){,,$60,$40}(tonfun-6)
+  $E20C,$0180,$0C
+. #UDGARRAY$06,$47,,$0C($E212-$E337-$01-$60){,,$60,$40}(tonfun-6)
 
 c $E38C Fight Loop
 @ $E38C label=FightLoop
@@ -3412,9 +3472,9 @@ N $E818 Now move the projectile, if there is one.
   $E819,$05 Return if *#R$ED6A shows that there is no projectile.
   $E81E,$03 Fetch the position in the path from *#R$ED6B.
   $E821,$03 Fetch *#R$ED66.
-N $E824 Bit 7 in the path sends the projectile back the other way, which only
-. the fan does. The jump here is changed between "JR NZ" and "JR Z" by #R$F155,
-. depending on which way the opponent was facing.
+N $E824 #HTML(Bit 7 in the path sends the projectile back the other way, which
+. only the fan does. The jump here is changed between <code>JR NZ</code> and
+. <code>JR Z</code> by #R$F155, depending on which way the opponent was facing.)
   $E824,$02 Test bit 7 of the path.
 @ $E826 label=MoveProjectile_TestDirection
   $E826,$02 Jump to #R$E82B if the projectile is moving to the left.
@@ -3453,6 +3513,8 @@ R $E84A HL Fighter buffer
   $E84D,$04 Write the stack pointer to *#R$ED93.
   $E851,$04 Set the stack pointer to the position in #R$766E, using *#R$ED99.
   $E855,$02 Set a counter for #N$40 rows.
+N $E857 The table starts with the bottom row, so this works its way up the
+. screen.
 @ $E857 label=CopyBufferToScreen_Loop
   $E857,$01 Fetch the screen buffer address of this row, and move up to the next
 . one.
@@ -3493,6 +3555,8 @@ R $E892 O:HL Address of the backdrop copy
   $E892,$08 Work out how many rows there are above the buffer for this fighter.
   $E89A,$02 Set a counter to double the value five times, as each row has #N$20
 . bytes.
+N $E89C This is the same as multiplying the number of rows by #N$20 to find the
+. start of the row.
 @ $E89C label=FindBackdrop_Loop
   $E89C,$04 Double #REGhl.
   $E8A0,$02 Decrease the counter by one and loop back to #R$E89C until it is
@@ -3515,6 +3579,8 @@ R $E8B7 HL Address of the backdrop copy
 R $E8B7 DE Fighter buffer
   $E8B7,$02 Set a counter for #N$40 rows.
   $E8B9,$02 There are #N$08 bytes to copy from each row.
+N $E8BB Each row of the copy is the full width of the screen, but the buffer
+. only takes the part behind the fighter.
 @ $E8BB label=CopyBackdropToBuffer_Loop
   $E8BB,$02 Stash the row counter and the backdrop address on the stack.
   $E8BD,$04 Copy the row to the buffer.
@@ -3552,12 +3618,16 @@ N $E8E8 Fetch the mask for this row. It starts one column in, and the columns on
 @ $E8E8 label=DrawFrameToBuffer_Row_Loop
   $E8E8,$02 Stash the frame size and the buffer address on the stack.
   $E8EA,$07 Set up to write #N$FF to all eight bytes of *#R$ED9D.
+N $E8F1 A set bit in the mask lets the backdrop show through, so this starts
+. with nothing covered up.
 @ $E8F1 label=DrawFrameToBuffer_ClearMask_Loop
   $E8F1,$02 Clear one byte of the mask, and move on.
   $E8F3,$02 Decrease the counter by one and loop back to #R$E8F1 until it is
 . zero.
   $E8F5,$03 Point #REGde at the second byte of #R$ED9D.
   $E8F8,$01 Keep a copy of the width in #REGb.
+N $E8F9 Frames are narrower than the buffer, so only copy as many bytes as the
+. frame has.
 @ $E8F9 label=DrawFrameToBuffer_CopyMask_Loop
   $E8F9,$04 Copy one byte of the mask from the frame, and move on.
   $E8FD,$03 Decrease the width counter by one and loop back to #R$E8F9 until it
@@ -3566,12 +3636,15 @@ N $E8E8 Fetch the mask for this row. It starts one column in, and the columns on
 N $E901 Fetch the graphic for this row in the same way, but with empty columns
 . on either side.
   $E901,$06 Set up to write #N$00 to all eight bytes of *#R$EDA5.
+N $E907 A reset bit in the graphic draws nothing, so any columns which aren't
+. used stay empty.
 @ $E907 label=DrawFrameToBuffer_ClearGraphic_Loop
   $E907,$02 Clear one byte of the graphic, and move on.
   $E909,$02 Decrease the counter by one and loop back to #R$E907 until it is
 . zero.
   $E90B,$01 Keep a copy of the width in #REGb.
   $E90C,$03 Point #REGde at the second byte of #R$EDA5.
+N $E90F The graphic bytes come straight after the mask bytes in the frame.
 @ $E90F label=DrawFrameToBuffer_CopyGraphic_Loop
   $E90F,$04 Copy one byte of the graphic from the frame, and move on.
   $E913,$03 Decrease the width counter by one and loop back to #R$E90F until it
@@ -3584,6 +3657,7 @@ N $E91D The frames are all stored facing right, so flip this row. Read the bytes
   $E91E,$03 Point #REGhl at the last byte of #R$ED9D.
   $E921,$03 Point #REGde at #R$EDAD.
   $E924,$02 Set a counter for eight bytes.
+N $E926 The byte on the right is read first, and becomes the one on the left.
 @ $E926 label=DrawFrameToBuffer_FlipMask_Loop
   $E926,$01 Stash the byte counter on the stack.
   $E927,$04 Fetch the mirrored version of this byte of the mask.
@@ -3595,6 +3669,7 @@ N $E91D The frames are all stored facing right, so flip this row. Read the bytes
   $E931,$03 Point #REGhl at the last byte of #R$EDA5.
   $E934,$03 Point #REGde at the second half of #R$EDAD.
   $E937,$02 Set a counter for eight bytes.
+N $E939 This is the same again, but for the graphic.
 @ $E939 label=DrawFrameToBuffer_FlipGraphic_Loop
   $E939,$01 Stash the byte counter on the stack.
   $E93A,$04 Fetch the mirrored version of this byte of the graphic.
@@ -3618,6 +3693,8 @@ N $E957 Shift the row four pixels to the right, by passing half of each byte on
   $E958,$03 Point #REGhl at #R$ED9D.
   $E95B,$02 Bring in see-through pixels at the left of the mask.
   $E95D,$02 Set a counter for eight bytes.
+N $E95F The half which is pushed out of each byte is kept in #REGa, ready for
+. the next one.
 @ $E95F label=DrawFrameToBuffer_ShiftMask_Loop
   $E95F,$02 Shift this byte of the mask.
   $E961,$01 Move on to the next byte.
@@ -3625,6 +3702,8 @@ N $E957 Shift the row four pixels to the right, by passing half of each byte on
 . is zero.
   $E964,$01 Bring in empty pixels at the left of the graphic.
   $E965,$02 Set a counter for eight bytes.
+N $E967 The graphic comes straight after the mask, so #REGhl already points at
+. it.
 @ $E967 label=DrawFrameToBuffer_ShiftGraphic_Loop
   $E967,$02 Shift this byte of the graphic.
   $E969,$01 Move on to the next byte.
@@ -3642,6 +3721,8 @@ N $E975 For the player, use the mask to cut a hole in the backdrop and then add
   $E976,$04 Point #REGde at #R$ED9D, and #REGhl at the buffer.
   $E97A,$01 Stash the buffer address on the stack.
   $E97B,$02 Set a counter for eight bytes.
+N $E97D A reset bit in the mask clears the backdrop, to make room for the
+. fighter.
 @ $E97D label=DrawFrameToBuffer_PlayerMask_Loop
   $E97D,$03 Apply one byte of the mask to the buffer.
   $E980,$02 Move on to the next byte of both.
@@ -3650,6 +3731,7 @@ N $E975 For the player, use the mask to cut a hole in the backdrop and then add
   $E984,$01 Restore the buffer address from the stack.
 N $E985 #REGde has already moved on to #R$EDA5.
   $E985,$02 Set a counter for eight bytes.
+N $E987 The space for the fighter is empty now, so the graphic fits into it.
 @ $E987 label=DrawFrameToBuffer_PlayerGraphic_Loop
   $E987,$03 Add one byte of the graphic to the buffer.
   $E98A,$02 Move on to the next byte of both.
@@ -3663,6 +3745,8 @@ N $E990 For the opponent, add the graphic and then use the mask. This way, the
   $E991,$04 Point #REGde at #R$EDA5, and #REGhl at the buffer.
   $E995,$01 Stash the buffer address on the stack.
   $E996,$02 Set a counter for eight bytes.
+N $E998 Only the set bits are added, so the backdrop still shows everywhere
+. else.
 @ $E998 label=DrawFrameToBuffer_OpponentGraphic_Loop
   $E998,$03 Add one byte of the graphic to the buffer.
   $E99B,$02 Move on to the next byte of both.
@@ -3671,6 +3755,8 @@ N $E990 For the opponent, add the graphic and then use the mask. This way, the
   $E99F,$01 Restore the buffer address from the stack.
   $E9A0,$03 Point #REGde at #R$ED9D.
   $E9A3,$02 Set a counter for eight bytes.
+N $E9A5 A set bit in the mask leaves the buffer alone, and a reset bit clears
+. it.
 @ $E9A5 label=DrawFrameToBuffer_OpponentMask_Loop
   $E9A5,$03 Apply one byte of the mask to the buffer.
   $E9A8,$02 Move on to the next byte of both.
@@ -3755,6 +3841,7 @@ N $EA48 Find where the overlap starts in the first buffer.
   $EA48,$03 Fetch the buffer address from *#R$ED95.
   $EA4B,$03 There are eight bytes in each row.
   $EA4E,$05 Set a counter to one more than *#R$ED8B.
+N $EA53 Skip the rows which are above the overlap.
 @ $EA53 label=MergeFighters_FindSource_Loop
   $EA53,$01 Move down one row.
   $EA54,$02 Decrease the row counter by one and loop back to #R$EA53 until it is
@@ -3769,6 +3856,7 @@ N $EA5F Find where the overlap starts in the second buffer.
   $EA5F,$03 Fetch the buffer address from *#R$ED97.
   $EA62,$08 Set a counter to one more than *#R$ED8C, with eight bytes in each
 . row.
+N $EA6A Skip the rows above the overlap in this buffer too.
 @ $EA6A label=MergeFighters_FindDestination_Loop
   $EA6A,$01 Move down one row.
   $EA6B,$02 Decrease the row counter by one and loop back to #R$EA6A until it is
@@ -4154,6 +4242,7 @@ N $ED2C Use these graphics as the UDGs, so that the indicator can be printed.
 . #SKOOLKID$0010(PRINT_A_1).
   $ED38,$02 Start with the first UDG.
   $ED3A,$02 Set a counter for the four UDGs.
+N $ED3C The four UDGs sit side by side to make up the whole indicator.
 @ $ED3C label=ShowIndicator_Loop
   $ED3C,$03 Print this UDG using #SKOOLKID$0010(PRINT_A_1), keeping a copy of
 . it on the stack.
@@ -4346,7 +4435,8 @@ N $EE1A The projectile hasn't hit anything, so look at the two fighters.
   $EE24,$07 Fetch the current frame of the opponent.
   $EE2B,$09 Move on to the collision data for this frame, which is eight bytes
 . for each one.
-  $EE34,$03 Copy the address to #REGix (using the stack).
+  $EE34,$03 Point #REGix at the collision data for this frame (using the
+. stack).
   $EE37,$03 Fetch how far the opponent can reach.
   $EE3A,$03 Fetch the heights for the opponent.
   $EE3D,$03 Call #R$EE42.
@@ -4359,7 +4449,8 @@ N $EE42 Compare the attacking and defending heights. #REGe holds the heights for
   $EE43,$0A Fetch the address of the collision data for the player.
   $EE4D,$07 Fetch the current frame of the player.
   $EE54,$09 Move on to the collision data for this frame.
-  $EE5D,$03 Copy the address to #REGix (using the stack).
+  $EE5D,$03 Point #REGix at the collision data for this frame (using the
+. stack).
   $EE60,$01 Restore the reach of the opponent from the stack.
   $EE61,$03 Fetch how far the player can reach.
   $EE64,$03 Fetch the heights for the player.
@@ -4525,6 +4616,8 @@ N $EFB3 Find the attribute for the hit mark. There are #N$20 attributes in each
 @ $EFB3 label=FindHitPosition_Attribute
   $EFB3,$02 Extend the row to #REGhl.
   $EFB5,$02 Set a counter to double the value five times.
+N $EFB7 This is the same as multiplying the row by #N$20 to find where it
+. starts.
 @ $EFB7 label=FindHitPosition_Attribute_Loop
   $EFB7,$04 Double #REGhl.
   $EFBB,$02 Decrease the counter by one and loop back to #R$EFB7 until it is
@@ -4542,8 +4635,8 @@ N $EFCB The mark for a projectile goes where the projectile was, so work out the
   $EFDA,$05 Write #N$02 to *#R$EDBD, as the player was hit.
   $EFDF,$02 Jump to #R$EFB3.
 
-c $EFE1 Handle Hit
-@ $EFE1 label=HandleHit
+c $EFE1 Handler: Hit
+@ $EFE1 label=Handler_Hit
 D $EFE1 Marks where the hit landed, takes one unit of energy, and ends the fight
 . if there is none left.
 E $EFE1 View the equivalent code in;
@@ -4561,8 +4654,8 @@ N $EFE6 Show the hit mark in the right colour.
   $EFEF,$06 Add *#R$EDBF, and write the new attribute.
   $EFF5,$0B Call #R$F1ED for *#R$F0D3 and *#R$F0D2.
   $F000,$03 Point #REGde at #R$7BF8.
-N $F003 This changes the drawing instruction to "OR (HL)", so the mark is added
-. to what is already there.
+N $F003 #HTML(This changes the drawing instruction to <code>OR (HL)</code>, so
+. the mark is added to what is already there.)
   $F003,$05 Write #N$B6 to *#R$F1E5.
   $F008,$03 Call #R$F1D4.
   $F00B,$07 Jump to #R$F027 if the player was hit.
@@ -4575,14 +4668,15 @@ N $F012 See #POKE(one_hit_kills,One Hit Kills).
   $F025,$02 Jump to #R$F037.
 N $F027 The player was hit, so do the same with their energy.
 N $F027 See #POKE(infinite_energy,Infinite Energy).
-@ $F027 label=HandleHit_Player
+@ $F027 label=Handler_Hit_Player
   $F027,$07 Decrease *#R$EDC3 by one.
   $F02E,$05 Write #COLOUR$07 to the address held by *#R$F0CE.
   $F033,$04 Move to the next unit in the energy bar.
 N $F037 Stop everything for a moment, so that the hit mark can be seen.
-@ $F037 label=HandleHit_Pause
+@ $F037 label=Handler_Hit_Pause
   $F037,$02 Set a counter for #N$0A frames.
-@ $F039 label=HandleHit_Pause_Loop
+N $F039 Neither of the fighters moves during this pause.
+@ $F039 label=Handler_Hit_Pause_Loop
   $F039,$01 Wait for the next frame.
   $F03A,$02 Decrease the frame counter by one and loop back to #R$F039 until it
 . is zero.
@@ -4593,7 +4687,7 @@ N $F04F The fight carries on. Cut short whatever both of the fighters are doing.
   $F04F,$08 Write #N$01 to *#R$ED82 and *#R$ED81.
   $F057,$01 Return.
 N $F058 The player has lost.
-@ $F058 label=HandleHit_PlayerLoses
+@ $F058 label=Handler_Hit_PlayerLoses
   $F058,$05 Write #N$FF to *#R$F2FD.
   $F05D,$07 Call #R$F0AB for #R$7936.
   $F064,$08 Set the player to frame #N($02), as they have been knocked down.
@@ -4601,7 +4695,7 @@ N $F058 The player has lost.
   $F070,$02 Set a counter to draw them #N$0F times.
 N $F072 Keep switching between two frames, so that the player moves on the
 . ground.
-@ $F072 label=HandleHit_PlayerLoses_Loop
+@ $F072 label=Handler_Hit_PlayerLoses_Loop
   $F072,$01 Stash the counter on the stack.
   $F073,$03 Call #R$E6CF.
   $F076,$0C Switch the player between frames #N$02 and #N$03.
@@ -4611,19 +4705,20 @@ N $F072 Keep switching between two frames, so that the player moves on the
 . zero.
   $F087,$03 Jump to #R$F0A9.
 N $F08A The player has won.
-@ $F08A label=HandleHit_PlayerWins
+@ $F08A label=Handler_Hit_PlayerWins
   $F08A,$04 Write #N$00 to *#R$F2FD.
   $F08E,$07 Call #R$F0AB for #R$792C.
   $F095,$08 Set the opponent to frame #N($02), as they have been knocked down.
   $F09D,$04 Put the opponent on the ground.
   $F0A1,$03 Call #R$E6CF.
   $F0A4,$02 Set a counter for #N$3C frames.
-@ $F0A6 label=HandleHit_PlayerWins_Loop
+N $F0A6 Leave the opponent on the ground for just over a second.
+@ $F0A6 label=Handler_Hit_PlayerWins_Loop
   $F0A6,$01 Wait for the next frame.
   $F0A7,$02 Decrease the frame counter by one and loop back to #R$F0A6 until it
 . is zero.
 N $F0A9 The fight is over, so leave #R$E38C altogether and go back to #R$731C.
-@ $F0A9 label=HandleHit_EndFight
+@ $F0A9 label=Handler_Hit_EndFight
   $F0A9,$01 Remove the return address from the stack.
   $F0AA,$01 Return.
 
@@ -4731,8 +4826,8 @@ N $F155 Start the projectile next to the opponent.
 @ $F155 label=PlaceProjectile
   $F155,$06 Jump to #R$F169 if the opponent is facing left.
   $F15B,$04 Write #N$00 to *#R$ED68.
-N $F15F This makes the jump in #R$E818 a "JR NZ", so the projectile moves to the
-. right.
+N $F15F #HTML(This makes the jump in #R$E818 a <code>JR NZ</code>, so the
+. projectile moves to the right.)
   $F15F,$05 Write #N$20 to *#R$E826.
 N $F164 The value in #REGa is also how far in front of the opponent to start, in
 . pixels.
@@ -4741,8 +4836,8 @@ N $F164 The value in #REGa is also how far in front of the opponent to start, in
 N $F169 The opponent is facing left.
 @ $F169 label=PlaceProjectile_Left
   $F169,$05 Write #N$01 to *#R$ED68.
-N $F16E This makes the jump in #R$E818 a "JR Z", so the projectile moves to the
-. left.
+N $F16E #HTML(This makes the jump in #R$E818 a <code>JR Z</code>, so the
+. projectile moves to the left.)
   $F16E,$05 Write #N$28 to *#R$E826.
   $F173,$05 Add #N$08 to the position of the opponent.
 N $F178 #REGa holds the starting position of the projectile, in pixels.
@@ -4794,11 +4889,14 @@ N $F1C4 #REGde points at the right tile for the fan or the star, so find where
 . to draw it.
 @ $F1C4 label=DrawProjectile_FindAddress
   $F1C4,$0B Call #R$F1ED for *#R$ED67 and *#R$ED66.
-N $F1CF This changes the drawing instruction back to "XOR (HL)".
+N $F1CF #HTML(This changes the drawing instruction back to
+. <code>XOR (HL)</code>.)
   $F1CF,$05 Write #N$AE to *#R$F1E5.
 N $F1D4 Draw the tile at #REGde to the screen address in #REGhl.
 @ $F1D4 label=DrawProjectile_Tile
   $F1D4,$02 Set a counter for eight rows.
+N $F1D6 The direction is checked again for every row, as the tiles are only
+. stored facing left.
 @ $F1D6 label=DrawProjectile_Tile_Loop
   $F1D6,$01 Stash the row counter on the stack.
   $F1D7,$06 Jump to #R$F1E4 if *#R$ED68 is set to left, which is how the tiles
@@ -4808,8 +4906,9 @@ N $F1D4 Draw the tile at #REGde to the screen address in #REGhl.
 N $F1E4 The tile doesn't need to be flipped.
 @ $F1E4 label=DrawProjectile_Unflipped
   $F1E4,$01 Fetch this row of the tile.
-N $F1E5 The first instruction here is changed between "XOR (HL)" for a
-. projectile and "OR (HL)" for a hit mark.
+N $F1E5 #HTML(The first instruction here is changed between
+. <code>XOR (HL)</code> for a projectile and <code>OR (HL)</code> for a hit
+. mark.)
 @ $F1E5 label=DrawProjectile_DrawRow
   $F1E5,$02 Combine the row with the screen.
   $F1E7,$01 Move down one row on the screen.
@@ -4946,6 +5045,8 @@ N $F2EC Print the seven digits at #REGhl.
 @ $F2EC label=PrintScore_Digits
   $F2EC,$07 Move to the print position using #SKOOLKID$0010(PRINT_A_1).
   $F2F3,$02 Set a counter for the seven digits.
+N $F2F5 Zeros at the start are printed too, so the score is always the same
+. width.
 @ $F2F5 label=PrintScore_Digits_Loop
   $F2F5,$04 Convert this digit to a character, and print it using
 . #SKOOLKID$0010(PRINT_A_1).
@@ -5002,7 +5103,9 @@ B $F320,$01 Sound to play for the opponent.
 
 c $F321 Award Extra Life
 @ $F321 label=AwardExtraLife
-D $F321 Gives the current player an extra life for every 20,000 points.
+D $F321 Gives the current player an extra life for every 20,000 points. The
+. digits to look for at #R$F31D and #R$F31E aren't reset for a new game, so the
+. first extra life can come at the wrong score.
 E $F321 View the equivalent code in;
 . #LIST
 . { #YAKFOTHER$C1D9@bank0 }
@@ -5033,6 +5136,7 @@ N $F353 #REGa holds the number of lives, up to the limit.
 @ $F353 label=ShowLives_PlayerOne
   $F353,$04 Take away the life being used, and jump to #R$F35C if there are none
 . left to show.
+N $F357 The markers are already on the screen, so they only need some colour.
 @ $F357 label=ShowLives_PlayerOne_Loop
   $F357,$02 Write #COLOUR$32 to the attribute buffer.
   $F359,$01 Move one column to the right.
@@ -5049,6 +5153,7 @@ N $F36E #REGa holds the number of lives, up to the limit.
 @ $F36E label=ShowLives_PlayerTwo
   $F36E,$03 Take away the life being used, and return if there are none left to
 . show.
+N $F371 The marker nearest to the edge of the screen is coloured in first.
 @ $F371 label=ShowLives_PlayerTwo_Loop
   $F371,$02 Write #COLOUR$32 to the attribute buffer.
   $F373,$01 Move one column to the left.
@@ -5124,6 +5229,7 @@ N $F3DB Each byte of the ROM sets the speaker on or off, and the delay between
   $F3DC,$01 Fetch the next byte from the ROM.
   $F3DD,$02,b$01 Keep only bits 3-4, which control the sound.
   $F3DF,$02 Send this to the speaker, which also keeps the border #INK$00.
+N $F3E1 A longer delay between changes to the speaker makes a lower sound.
 @ $F3E1 label=Handler_FightSound_Delay_Loop
   $F3E1,$03 Decrease the delay by one and loop back to #R$F3E1 until it is zero.
   $F3E4,$01 Restore the length and the delay from the stack.
@@ -5219,6 +5325,8 @@ N $FC3B Wait for any signal at all. Everything starts again from here if the
 @ $FC3B label=LoadBlock_FindSignal
   $FC3B,$05 Call #R$FC0C, and jump back to #R$FC3B until there is a change.
   $FC40,$03 Set a counter for a delay of about a second.
+N $FC43 Nothing sets #REGb first, but this only changes the length of the first
+. trip.
 @ $FC43 label=LoadBlock_Delay_Loop
   $FC43,$02 Decrease #REGb by one and loop back to #R$FC43 until it is zero.
   $FC45,$05 Decrease the delay by one and loop back to #R$FC43 until it is zero.
@@ -5241,6 +5349,8 @@ N $FC6D The start of a block is made of groups of long pulses, in a pattern
 N $FC71 #REGiy points at the current group in the pattern.
 @ $FC71 label=LoadBlock_NextGroup
   $FC71,$03 Fetch the number of long pulses to look for.
+N $FC74 Every pulse in the group has to be long, or the search for the pattern
+. starts again.
 @ $FC74 label=LoadBlock_LongPulse_Loop
   $FC74,$09 Time one pulse using #R$FC0C, and jump back to #R$FC3B if the signal
 . has stopped.
@@ -5276,7 +5386,7 @@ N $FCB0 Read the next bit, which is made of two pulses.
 N $FCB2 The first bit joins here, as it uses a slightly shorter delay.
 @ $FCB2 label=LoadBlock_ReadMarkerBit
   $FCB2,$04 Call #R$FC0C, and return if the signal has stopped.
-  $FCB6,$02 Store the time in the shadow #REGaf, although nothing uses it.
+  $FCB6,$02 Store the time in #REGaf', although nothing uses it.
   $FCB8,$06 Time the second pulse using #R$FC0C, and return if the signal has
 . stopped.
   $FCBE,$02 This has no effect.
@@ -5311,7 +5421,7 @@ N $FCEC Read the next bit, which is made of two pulses.
 N $FCEE The first bit of each byte joins here, as it uses a shorter delay.
 @ $FCEE label=LoadBlock_ReadBit
   $FCEE,$04 Call #R$FC0C, and return if the signal has stopped.
-  $FCF2,$02 Store the time in the shadow #REGaf, although nothing uses it.
+  $FCF2,$02 Store the time in #REGaf', although nothing uses it.
   $FCF4,$06 Time the second pulse using #R$FC0C, and return if the signal has
 . stopped.
   $FCFA,$02 This has no effect.
@@ -5340,6 +5450,7 @@ E $FD11 View the equivalent code in;
   $FD11,$03 Call #R$FC27.
   $FD14,$03 Point #REGhl at #R$8000.
   $FD17,$02 Set a counter for #N$FF measurements.
+N $FD19 Each measurement takes up one byte, with the newest at the end.
 @ $FD19 label=TestTapeSignal_Loop
   $FD19,$01 Stash the counter on the stack.
   $FD1A,$03 Call #R$FD26.
@@ -5360,6 +5471,7 @@ E $FD26 View the equivalent code in;
 . LIST#
   $FD26,$03 Start with no changes, and the signal off.
   $FD29,$02 Set a counter to read the signal #N$FF times.
+N $FD2B The more changes there are, the higher the pitch of the signal.
 @ $FD2B label=MeasureTapeSignal_Loop
   $FD2B,$04 Read the signal from the tape.
   $FD2F,$02,b$01 Keep only bit 6.
@@ -5391,6 +5503,7 @@ E $FD42 View the equivalent code in;
   $FD42,$03 Start the total at #N($0000,$04,$04).
   $FD45,$03 Point #REGde at the first measurement, at #R$8000.
   $FD48,$02 Set a counter for #N$32 measurements.
+N $FD4A These are the oldest measurements, from just after the short block.
 @ $FD4A label=CompareMeasurements_First_Loop
   $FD4A,$01 Stash the counter on the stack.
   $FD4B,$05 Add this measurement to the total.
@@ -5403,6 +5516,7 @@ N $FD55 Do the same for the last #N$32 measurements.
   $FD55,$03 Start the total at #N($0000,$04,$04).
   $FD58,$03 Point #REGde at the first one of these, at #R$8000(#N$80CD).
   $FD5B,$02 Set a counter for #N$32 measurements.
+N $FD5D These are the newest measurements.
 @ $FD5D label=CompareMeasurements_Last_Loop
   $FD5D,$01 Stash the counter on the stack.
   $FD5E,$05 Add this measurement to the total.
@@ -5444,6 +5558,8 @@ E $FD85 View the equivalent code in;
 N $FD88 Hide the bottom two rows of the screen.
   $FD88,$02 Set a counter for #N$40 attributes.
   $FD8A,$03 Point #REGhl at #N$5AC0 (attribute buffer).
+N $FD8D With the same colour for INK and PAPER, anything in these rows can't be
+. seen.
 @ $FD8D label=StartTapeLoader_Loop
   $FD8D,$02 Write #COLOUR$00 to the attribute buffer.
   $FD8F,$01 Move on to the next attribute.

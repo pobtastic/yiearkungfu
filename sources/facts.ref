@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Fact:rewrite:Rewritten For The 128K]
 The 128K version isn't an upgrade of this one. It's a rewrite, by
@@ -38,10 +38,19 @@ The opponents choose what to do at random. The code at #R$E38C(#N$E3A5) mixes
 the refresh register, which changes all of the time, with the next byte from the
 Spectrum's ROM. It works its way through the whole ROM, and then starts again.
 
+[Fact:extraLives:Extra Lives From The Last Game]
+There's an extra life for every 20,000 points, but this only works properly in
+the first game after loading. #R$F321 remembers which digit of the score to look
+for next, and nothing resets this when a new game starts.
+
+If the last extra life of a game came at 40,000 points, then the first one in
+the next game doesn't come until 60,000. If it came at 80,000 points, then the
+next game gives an extra life as soon as the player lands a hit.
+
 [Fact:livesLimit:Too Many Lives To Show]
-There's an extra life for every 20,000 points. The game can count up to #N$FF
-lives, and #R$F321 makes sure that one more doesn't take them back to zero.
-There's only room to show eight, and the life being used isn't one of them.
+The game can count up to #N$FF lives, and #R$F321 makes sure that one more
+doesn't take them back to zero. There's only room to show eight, and the life
+being used isn't one of them.
 
 [Fact:wipeMemory:Leave No Trace]
 If the game fails to load then #R$FC00 clears the memory, so that there is

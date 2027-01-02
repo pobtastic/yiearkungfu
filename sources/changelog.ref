@@ -1,7 +1,14 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Page:Changelog]
 SectionType=BulletPoints
+
+[Changelog:20270102]
+-
+
+- Added a fact about extra lives carrying over from the last game.
+- Explained what every loop does.
+- Corrected the notes on extra lives, and on two unused bytes at #R$AE6A.
 
 [Changelog:20240417]
 -
